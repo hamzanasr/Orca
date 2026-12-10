@@ -364,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'lazurdi': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
             { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
-            { id: 'creek', name: 'داخل خور أبحر (480 ريال/ساعة - 580 بالويكند)', duration: 1 }
+            { id: 'creek', name: 'داخل خور أبحر (580 ريال/ساعة)', duration: 1 }
         ],
         'yamaha-jet': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 2,480 ريال)', basePriceWeekday: 2480, basePriceWeekend: 2680, duration: 6 },
@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Jet boats (max 6 guests, flat price, weekend +200 on island trips): hourly creek rate
     // by day (minimum 1 hour)
     const jetBoatCreekRates = {
-        'lazurdi':    { weekday: 480, weekend: 580 },
+        'lazurdi':    { weekday: 580, weekend: 580 },
         'yamaha-jet': { weekday: 780, weekend: 880 }
     };
 
@@ -459,8 +459,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const creekHalfHourRates = {
             'orca-7':                [396, 246],
             'qimat-al-fawz-pentos':  [450, 250],
-            'baby-yacht-orax-40':    [680, 350],
-            'baby-yacht-ambassador': [580, 280],
+            'baby-yacht-orax-40':    [750, 400],
+            'baby-yacht-ambassador': [680, 396],
             'large-yacht':           [480, 250],
             'al-ameed':              [380, 250],
             'norseen-large':         [480, 250]
@@ -1151,7 +1151,7 @@ const vesselDisplayNamesEn = {
     'large-yacht': 'Royal Luxury Yacht',
     'aqua': 'Aqua Luxury Yacht',
     'baby-yacht-ambassador': 'Baby Yacht Ambassador',
-    'baby-yacht-orax-40': 'Baby Yacht Orax 40',
+    'baby-yacht-orax-40': 'Baby Yacht Oryx 40',
     'al-jawhari': 'Al-Jawhari VIP Yacht',
     'mori': 'Moorie VIP Yacht',
     'atlas': 'Atlas Wa Bas Yacht',
@@ -1224,7 +1224,7 @@ const vesselDisplayNames = {
         'qimat-al-fawz-pentos': 'يخت بينتوس VIP (مرسى الأحلام)',
         'qimat-al-fawz': 'قارب قمة الفوز (موديل 2025)',
         'baby-yacht-ambassador': 'بيبي يخت امباسادور 36 قدم',
-        'baby-yacht-orax-40': 'بيبي يخت اوراكس 40 قدم',
+        'baby-yacht-orax-40': 'بيبي يخت اوريكس 40 قدم',
         'large-yacht': 'اليخت الكبير الفاخر (30 شخص)',
         'aqua': 'يخت أكوا الفاخر (حتى 70 شخصاً)',
         'al-ameed': 'قارب العميد (11 شخص)',
@@ -2040,7 +2040,7 @@ const fleetDetailsData = {
         "marina": "مرسى البحر الأحمر",
         "keyFeature": "صالون مكيف وغرفة نوم ومطبخ",
         "featureIcon": "fa-solid fa-couch",
-        "startingPrice": "580",
+        "startingPrice": "680",
         "priceUnit": "ر.س / ساعة",
         "priceSubtext": "أو 1,980 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
@@ -2056,7 +2056,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> أسعار الرحلات الحصرية</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 أسبوع | 2,280 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">صيد ترولنق (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,180 أسبوع | 2,480 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">جولة استمتاع داخل الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>580 ريال/ساعة | 280 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-ambassador\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-ambassador')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-ambassador')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> أسعار الرحلات الحصرية</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 أسبوع | 2,280 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">صيد ترولنق (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,180 أسبوع | 2,480 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">جولة استمتاع داخل الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>680 ريال/ساعة | 396 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-ambassador\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-ambassador')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-ambassador')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2090,14 +2090,14 @@ const fleetDetailsData = {
     },
     "baby-orax-40": {
         "key": "baby-orax-40",
-        "name": "بيبي يخت اوراكس 40 قدم",
+        "name": "بيبي يخت اوريكس 40 قدم",
         "badge": "جديد | 40 قدم",
         "catTag": "بيبي يخت فاخر",
         "capacity": "حتى 10 ضيوف",
         "marina": "مرسى البحر الأحمر",
         "keyFeature": "يخت 40 قدم بتشطيبات راقية",
         "featureIcon": "fa-solid fa-gem",
-        "startingPrice": "680",
+        "startingPrice": "750",
         "priceUnit": "ر.س / ساعة",
         "priceSubtext": "أو 3,080 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
@@ -2113,44 +2113,44 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>3,080 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">استمتاع في الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>680 ريال/ساعة | 350 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-orax-40\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-orax-40')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-orax-40')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>3,080 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">استمتاع في الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>750 ريال/ساعة | 400 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-orax-40\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-orax-40')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-orax-40')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
                 "src": "images/اوراكس 40 قدم/1.webp",
-                "alt": "اوراكس 40 قدم 1"
+                "alt": "اوريكس 40 قدم 1"
             },
             {
                 "src": "images/اوراكس 40 قدم/2.webp",
-                "alt": "اوراكس 40 قدم 2"
+                "alt": "اوريكس 40 قدم 2"
             },
             {
                 "src": "images/اوراكس 40 قدم/3.webp",
-                "alt": "اوراكس 40 قدم 3"
+                "alt": "اوريكس 40 قدم 3"
             },
             {
                 "src": "images/اوراكس 40 قدم/4.webp",
-                "alt": "اوراكس 40 قدم 4"
+                "alt": "اوريكس 40 قدم 4"
             },
             {
                 "src": "images/اوراكس 40 قدم/5.webp",
-                "alt": "اوراكس 40 قدم 5"
+                "alt": "اوريكس 40 قدم 5"
             },
             {
                 "src": "images/اوراكس 40 قدم/6.webp",
-                "alt": "اوراكس 40 قدم 6"
+                "alt": "اوريكس 40 قدم 6"
             },
             {
                 "src": "images/اوراكس 40 قدم/7.webp",
-                "alt": "اوراكس 40 قدم 7"
+                "alt": "اوريكس 40 قدم 7"
             },
             {
                 "src": "images/اوراكس 40 قدم/8.webp",
-                "alt": "اوراكس 40 قدم 8"
+                "alt": "اوريكس 40 قدم 8"
             },
             {
                 "src": "images/اوراكس 40 قدم/9.webp",
-                "alt": "اوراكس 40 قدم 9"
+                "alt": "اوريكس 40 قدم 9"
             }
         ],
         "detailLink": "boats/baby-orax-40",
@@ -2966,7 +2966,7 @@ const fleetDetailsData = {
             },
             {
                 "src": "images/اوراكس 40 قدم/1.webp",
-                "alt": "بيبي يخت اوراكس 40"
+                "alt": "بيبي يخت اوريكس 40"
             },
             {
                 "src": "images/الجوهري/1.webp",
@@ -3453,7 +3453,7 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise",
-                "val": "580 SAR / hr",
+                "val": "680 SAR / hr (396 half hr)",
                 "icon": "fa-solid fa-ship"
             },
             {
@@ -3480,7 +3480,7 @@ const fleetDetailsDataEn = {
                 "text": "Optional Fresh On-Board BBQ Meal (+600 SAR)."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-ship\" style=\"color: var(--gold);\"></i> Ambassador 36 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,580 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Trolling Fishing Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,180 Wkday | 2,480 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>580 SAR / hr (280 half hr)</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Optional Fresh BBQ Meal Add-on</span></div>\n            <div class=\"trip-price\"><strong>+600 SAR</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-ship\" style=\"color: var(--gold);\"></i> Ambassador 36 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,580 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Trolling Fishing Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,180 Wkday | 2,480 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>680 SAR / hr (396 half hr)</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Optional Fresh BBQ Meal Add-on</span></div>\n            <div class=\"trip-price\"><strong>+600 SAR</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3514,7 +3514,7 @@ const fleetDetailsDataEn = {
     },
     "baby-orax-40": {
         "key": "baby-orax-40",
-        "name": "Baby Yacht Orax (40 FT)",
+        "name": "Baby Yacht Oryx (40 FT)",
         "catTag": "Luxury Baby Yacht",
         "badge": "Brand New 40 FT",
         "capacity": "Up to 10 Guests",
@@ -3524,7 +3524,7 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise",
-                "val": "680 SAR / hr (350 half hr)",
+                "val": "750 SAR / hr (400 half hr)",
                 "icon": "fa-solid fa-ship"
             },
             {
@@ -3551,44 +3551,44 @@ const fleetDetailsDataEn = {
                 "text": "Private Restroom and Fresh Water Shower."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gem\" style=\"color: var(--gold);\"></i> Orax 40 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,080 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>680 SAR / hr (350 half hr)</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gem\" style=\"color: var(--gold);\"></i> Oryx 40 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,080 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>750 SAR / hr (400 half hr)</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
                 "src": "images/اوراكس 40 قدم/1.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 1"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 1"
             },
             {
                 "src": "images/اوراكس 40 قدم/2.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 2"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 2"
             },
             {
                 "src": "images/اوراكس 40 قدم/3.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 3"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 3"
             },
             {
                 "src": "images/اوراكس 40 قدم/4.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 4"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 4"
             },
             {
                 "src": "images/اوراكس 40 قدم/5.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 5"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 5"
             },
             {
                 "src": "images/اوراكس 40 قدم/6.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 6"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 6"
             },
             {
                 "src": "images/اوراكس 40 قدم/7.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 7"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 7"
             },
             {
                 "src": "images/اوراكس 40 قدم/8.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 8"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 8"
             },
             {
                 "src": "images/اوراكس 40 قدم/9.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 9"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 9"
             }
         ],
         "detailLink": "boats/baby-orax-40",
