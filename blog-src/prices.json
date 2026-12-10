@@ -7,7 +7,7 @@
   "jood-007":        { "creek": 480, "bayada": {"tiers": [[6,1880],[11,2080]]}, "abuTair": {"tiers": [[6,2180],[11,2380]]} },
   "tam":             { "creek": 580, "cap": 10, "bayada": {"tiers": [[6,1880],[10,2280]]}, "abuTair": {"tiers": [[6,2080],[10,2480]]} },
   "nardo":           { "creek": 680, "bayada": {"tiers": [[7,3680],[14,3980]]}, "abuTair": {"tiers": [[7,3980],[14,4280]]} },
-  "qimat-al-fawz":   { "creek": 350, "half": 180, "bayada": {"p": 1280, "incl": 6, "extra": 100}, "abuTair": {"p": 1580, "incl": 6, "extra": 100}, "fishing": {"p": 1580, "incl": 6, "extra": 100}, "fishingNote": "صيد 8 ساعات" },
+  "qimat-al-fawz":   { "creek": 350, "half": 180, "bayada": {"p": 1480, "incl": 6, "extra": 100}, "abuTair": {"p": 1780, "incl": 6, "extra": 100}, "fishing": {"p": 1580, "incl": 6, "extra": 100}, "fishingNote": "صيد 6 ساعات" },
   "seven-1":         { "creek": 350, "half": 180, "bayada": {"p": 1280, "incl": 6, "extra": 100}, "abuTair": {"p": 1580, "incl": 6, "extra": 100}, "fishing": {"p": 1580, "incl": 6, "extra": 100}, "fishingNote": "صيد 8 ساعات" },
   "seven-2":         { "creek": 350, "half": 180, "bayada": {"p": 1280, "incl": 6, "extra": 100}, "abuTair": {"p": 1580, "incl": 6, "extra": 100}, "fishing": {"p": 1580, "incl": 6, "extra": 100}, "fishingNote": "صيد 8 ساعات" },
   "seven-3":         { "creek": 350, "half": 180, "bayada": {"p": 1280, "incl": 6, "extra": 100}, "abuTair": {"p": 1580, "incl": 6, "extra": 100}, "fishing": {"p": 1580, "incl": 6, "extra": 100}, "fishingNote": "صيد 8 ساعات" },
