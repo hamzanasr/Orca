@@ -446,10 +446,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (jetBoatCreekRates[vessel]) {
             return jetBoatCreekRates[vessel][day === 'weekend' ? 'weekend' : 'weekday'] * Math.max(1, hours);
         }
-        if (vessel === 'orca-7') {
-            if (hours <= 0.5) return 200;
-            return 296 * hours;
-        }
         if (vessel === 'nardo') {
             if (hours <= 0.5) return 340;
             return 680 + Math.max(0, hours - 1) * 580;
@@ -457,42 +453,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (vessel === 'tam' || vessel === 'barbaros') {
             return 580 * Math.max(1, hours); // 580 per hour, minimum 1 full hour
         }
-        if (vessel === 'qimat-al-fawz-pentos') {
-            if (hours <= 0.5) return 250;
-            return 450; // 1 hour full is 450
-        }
-        if (vessel === 'baby-yacht-orax-40') {
-            if (hours <= 0.5) return 350;
-            return 680; // 680 per hour
-        }
-        if (vessel === 'baby-yacht-ambassador') {
-            if (hours <= 0.5) return 280;
-            return 580; // 580 per hour
-        }
-        if (vessel.startsWith('baby-yacht') || vessel === 'large-yacht') {
-            if (hours <= 0.5) return 250;
-            if (hours <= 1.0) return 480;
-            if (hours <= 1.5) return 730;
-            return 960; // 2 hours
-        } else if (vessel === 'al-ameed') {
-            // 380 per hour, 250 per half hour
-            if (hours <= 0.5) return 250;
-            if (hours <= 1.0) return 380;
-            if (hours <= 1.5) return 630;
-            return 760; // 2 hours
-        } else if (vessel === 'norseen-large') {
-            // 480 per hour, 250 per half hour
-            if (hours <= 0.5) return 250;
-            if (hours <= 1.0) return 480;
-            if (hours <= 1.5) return 730;
-            return 960; // 2 hours
-        } else {
-            // Regular boats: qimat-al-fawz, seven series (1, 2, 3), shaheen, bahr, al-noor-al-azraq, etc.
-            if (hours <= 0.5) return 180;
-            if (hours <= 1.0) return 350;
-            if (hours <= 1.5) return 530;
-            return 700; // 2 hours
-        }
+        // [hourly rate, half-hour rate]: each full hour at the hourly rate,
+        // plus the half-hour rate for a remaining half hour
+        const creekHalfHourRates = {
+            'orca-7':                [296, 200],
+            'qimat-al-fawz-pentos':  [450, 250],
+            'baby-yacht-orax-40':    [680, 350],
+            'baby-yacht-ambassador': [580, 280],
+            'large-yacht':           [480, 250],
+            'al-ameed':              [380, 250],
+            'norseen-large':         [480, 250]
+        };
+        const [hourly, half] = creekHalfHourRates[vessel]
+            || (vessel.startsWith('baby-yacht') ? [480, 250] : [350, 180]); // regular boats: seven series, shaheen, bahr, al-noor...
+        const fullHours = Math.floor(hours);
+        return fullHours * hourly + (hours - fullHours >= 0.5 ? half : 0);
     }
 
     // Aliased vessels that share "seven-boat" pricing configuration
@@ -907,31 +882,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Calculate base price dynamically using getCreekPrice helper
             basePrice = getCreekPrice(vessel, creekHrs, day);
 
-            if (vessel === 'nardo' || vessel === 'tam' || vessel === 'barbaros' || vessel === 'orca-7' || jetBoatCreekRates[vessel] || amanaCreekRates[vessel]) {
-                // Flat creek tour rate covering full capacity
-                guestExtra = 0;
-            }
-            else if (vessel.startsWith('baby-yacht')) {
-                // Extra guests above 6 -> 100 SAR per person
-                if (guests > 6) {
-                    guestExtra += (guests - 6) * 100;
-                }
-            } 
-            else if (vessel === 'al-ameed' || largeBoatAliases.includes(vessel)) {
-                // Extra guests above 6 -> 100 SAR per person
-                if (guests > 6) {
-                    guestExtra += (guests - 6) * 100;
-                }
-            }
-            else {
-                // Seven series, Shaheen, Bahr, Al-Noor: base covers 6 guests
-                // Norseen and other regular boats: base covers 7 guests
-                // Extra guests above the base -> 100 SAR per person
-                const creekBaseGuests = (vessel === 'seven-boat' || sevenAliases.includes(vessel)) ? 6 : 7;
-                if (guests > creekBaseGuests) {
-                    guestExtra += (guests - creekBaseGuests) * 100;
-                }
-            }
+            // Creek tours are a flat boat price: no extra-guest fees on any boat
+            guestExtra = 0;
         }
         else if (vessel === 'orca-7') {
             basePrice = selectedTrip.basePriceWeekday;
@@ -1588,7 +1540,7 @@ const vesselDisplayNames = {
             if (selectedVesselTitle) selectedVesselTitle.textContent = 'رحلات المقاعد الفردية المشتركة';
             if (vesselBannerIcon) vesselBannerIcon.className = 'fa-solid fa-users';
         } else {
-            const activeVessel = vesselId || 'qimat-al-fawz-pentos';
+            const activeVessel = vesselId || 'orca-7';
             if (bookingModeInput) bookingModeInput.value = 'group';
             if (vesselTypeInput) vesselTypeInput.value = activeVessel;
             if (groupBookingForm) groupBookingForm.classList.remove('hidden');
