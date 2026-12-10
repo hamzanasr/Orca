@@ -105,6 +105,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bookorca.com/boats/sea-ray"/>
   </url>
   <url>
+    <loc>https://bookorca.com/boats/casa</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bookorca.com/boats/casa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookorca.com/en/boats/casa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookorca.com/boats/casa"/>
+  </url>
+  <url>
     <loc>https://bookorca.com/boats/baby-orax-40</loc>
     <lastmod>2026-10-10</lastmod>
     <priority>0.8</priority>
@@ -391,6 +399,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://bookorca.com/boats/sea-ray"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bookorca.com/en/boats/sea-ray"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bookorca.com/boats/sea-ray"/>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/boats/casa</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bookorca.com/boats/casa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookorca.com/en/boats/casa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookorca.com/boats/casa"/>
   </url>
   <url>
     <loc>https://bookorca.com/en/boats/baby-orax-40</loc>

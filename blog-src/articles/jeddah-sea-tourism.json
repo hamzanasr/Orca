@@ -78,7 +78,7 @@
         { "t": "calc", "kind": "hours", "title": "حاسبة: كم تكلف جولة الخور؟", "people": 6, "presets": [
           { "label": "قمة الفوز", "rate": 350, "half": 180 },
           { "label": "بينتوس VIP", "rate": 450, "half": 250 },
-          { "label": "الجوهري VIP", "rate": 480 },
+          { "label": "جود 007", "rate": 480 },
           { "label": "موري VIP", "rate": 980 }
         ] }
       ]

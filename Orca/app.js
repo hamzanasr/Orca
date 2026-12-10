@@ -422,10 +422,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const amanaBayadahTiers = [[6, 1880], [8, 2080], [11, 2080]]; // [max guests, price]
     const amanaAddonPrices = { tow: 200, scooter: 380 };
     // Hourly creek rate (minimum 1 hour) and party decoration price for Al-Amana boats
-    const amanaCreekRates = { 'mori': 980, 'atlas': 480, 'jood-007': 480, 'al-jawhari': 480, 'speed-al-jawhari': 480 };
+    const amanaCreekRates = { 'mori': 980, 'atlas': 480, 'jood-007': 480, 'al-jawhari': 580, 'speed-al-jawhari': 480 };
     const decorPrices     = { 'mori': 300, 'atlas': 250, 'jood-007': 250, 'al-jawhari': 250, 'speed-al-jawhari': 250 };
     tripOptions['jood-007'] = JSON.parse(JSON.stringify(tripOptions['atlas']));
-    tripOptions['al-jawhari'] = JSON.parse(JSON.stringify(tripOptions['atlas']));
+    // Al-Jawhari: flat prices for any group up to 11 guests, same price on weekends
+    const amanaFlatPrices = { 'al-jawhari': { bayadah: 2480, abuTair: 2780 } };
+    tripOptions['al-jawhari'] = [
+        { id: 'bayadah-6', name: 'رحلة جزيرة بياضة (6 ساعات - 2,480 ريال)', duration: 6 },
+        { id: 'abu-tair-6', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,780 ريال)', duration: 6 },
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (580 ريال/ساعة)', duration: 1 }
+    ];
 
     // Orca 7 sport boat: base covers 6 guests (+100 each, max 10; sport fishing max 6),
     // extra hours 180 SAR each (minimum 2), weekend +200 on island trips only,
@@ -506,11 +512,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Abu Tair = Bayadah + a flat surcharge; creek trips hourly with their own minimum
     const newYachts = {
         'fares-777':    { max: 11, baseGuests: 6, extraGuest: 100, jetSki: 500 },
-        'my-lady':      { max: 11 },
+        'my-lady':      { max: 11, decor: 600, decorLabel: 'باقة التزيين: كيك ومشروبات وباقة ورد', decorLabelEn: 'Decoration package: cake, drinks & flower bouquet' },
         'asr-al-bihar': { max: 14, hourly: 1880, creekMin: 1, islandMin: 6, abuTairAdd: 1000, decor: 1400 },
         'dolphin':      { max: 28, maxCreek: 70, hourly: 3700, creekMin: 2, islandMin: 6, abuTairAdd: 2000 },
         'hyper-elite':  { max: 170, hourly: 6900, creekMin: 1 },
-        'sea-ray':      { max: 17, hourly: 2800, creekMin: 1, islandMin: 6, abuTairAdd: 1500, decor: 2000 }
+        'sea-ray':      { max: 17, hourly: 2800, creekMin: 1, islandMin: 6, abuTairAdd: 1500, decor: 2000 },
+        'casa':         { max: 18, maxCreek: 30, hourly: 2000, creekMin: 1, islandMin: 6, abuTairAdd: 2000 }
     };
     const fmt = n => n.toLocaleString('en-US');
     tripOptions['fares-777'] = [
@@ -519,9 +526,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
     ];
     tripOptions['my-lady'] = [
+        { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 2,480 ريال)', basePriceWeekday: 2480, basePriceWeekend: 2480, duration: 6 },
+        { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,780 ريال)', basePriceWeekday: 2780, basePriceWeekend: 2780, duration: 6 },
         { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
     ];
-    ['asr-al-bihar', 'dolphin', 'hyper-elite', 'sea-ray'].forEach(v => {
+    ['asr-al-bihar', 'dolphin', 'hyper-elite', 'sea-ray', 'casa'].forEach(v => {
         const y = newYachts[v];
         const list = [];
         if (y.islandMin) {
@@ -745,8 +754,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (decor && yachtDecorSelect && yachtDecorSelect.options[1]) {
             yachtDecorSelect.options[1].textContent = isEn
-                ? `Party decoration with cake & drinks (+${fmt(y.decor)} SAR)`
-                : `تزيين للحفلة شامل كيك ومشروبات (+${fmt(y.decor)} ريال)`;
+                ? `${y.decorLabelEn || 'Party decoration with cake & drinks'} (+${fmt(y.decor)} SAR)`
+                : `${y.decorLabel || 'تزيين للحفلة شامل كيك ومشروبات'} (+${fmt(y.decor)} ريال)`;
         }
     }
 
@@ -987,7 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
             basePrice = y.hourly * hrs + (tripId.startsWith('abu-tair') ? y.abuTairAdd : 0);
             durationText = hrs === 1 ? 'ساعة' : `${hrs} ساعات`;
         }
-        else if (vessel === 'fares-777' && tripId !== 'creek') {
+        else if ((vessel === 'fares-777' || vessel === 'my-lady') && tripId !== 'creek') {
             const y = newYachts[vessel];
             basePrice = (day === 'weekend') ? selectedTrip.basePriceWeekend : selectedTrip.basePriceWeekday;
             durationText = '6 ساعات';
@@ -1128,10 +1137,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         else if (amanaTierBoats[vessel]) {
-            const tier = amanaBayadahTiers.find(t => guests <= t[0]) || amanaBayadahTiers[amanaBayadahTiers.length - 1];
-            basePrice = tier[1] + (tripId === 'abu-tair-6' ? 300 : 0);
+            const flat = amanaFlatPrices[vessel];
+            if (flat) {
+                basePrice = (tripId === 'abu-tair-6') ? flat.abuTair : flat.bayadah;
+            } else {
+                const tier = amanaBayadahTiers.find(t => guests <= t[0]) || amanaBayadahTiers[amanaBayadahTiers.length - 1];
+                basePrice = tier[1] + (tripId === 'abu-tair-6' ? 300 : 0);
+            }
             durationText = '6 ساعات';
-            if (day === 'weekend') {
+            if (day === 'weekend' && !flat) {
                 weekendExtra = 200;
             }
             if (addTowSelect && addTowSelect.value === 'yes') {
@@ -1321,6 +1335,7 @@ const vesselDisplayNamesEn = {
     'dolphin': 'Dolphin Yacht',
     'hyper-elite': 'Hyper Elite Yacht',
     'sea-ray': 'Sea Ray Yacht',
+    'casa': 'Casa Yacht',
     'individual': 'Shared Individual Seat Trips'
 };
 
@@ -1391,6 +1406,7 @@ const vesselDisplayNames = {
         'dolphin': 'يخت دولفين',
         'hyper-elite': 'يخت هايبر إليت (حتى 170 شخصاً)',
         'sea-ray': 'يخت سيراي (17 شخص)',
+        'casa': 'يخت كازا (18 شخص، 30 في الخور)',
         'individual': 'رحلات المقاعد الفردية المشتركة'
     };
 
@@ -1549,7 +1565,8 @@ const vesselDisplayNames = {
                     customDetails += isEn ? `\n🚤 Jet Ski: *Yes (+${newYachts[vessel].jetSki} SAR)*` : `\n🚤 جت سكي: *نعم (+${newYachts[vessel].jetSki} ريال)*`;
                 }
                 if (newYachts[vessel].decor && yachtDecorSelect && yachtDecorSelect.value === 'yes') {
-                    customDetails += isEn ? `\n🎈 Party Decoration (cake & drinks): *Yes (+${fmt(newYachts[vessel].decor)} SAR)*` : `\n🎈 تزيين الحفلة (شامل كيك ومشروبات): *نعم (+${fmt(newYachts[vessel].decor)} ريال)*`;
+                    const dy = newYachts[vessel];
+                    customDetails += isEn ? `\n🎈 ${dy.decorLabelEn || 'Party Decoration (cake & drinks)'}: *Yes (+${fmt(dy.decor)} SAR)*` : `\n🎈 ${dy.decorLabel || 'تزيين الحفلة (شامل كيك ومشروبات)'}: *نعم (+${fmt(dy.decor)} ريال)*`;
                 }
                 if (specialRequestsInput && specialRequestsInput.value.trim() !== '') {
                     customDetails += isEn ? `\n✨ Special Requests: *${specialRequestsInput.value.trim()}*` : `\n✨ طلبات خاصة: *${specialRequestsInput.value.trim()}*`;
@@ -1902,6 +1919,7 @@ const fleetDetailsData = {
     "dolphin": { "key": "dolphin", "name": "يخت دولفين", "detailLink": "boats/dolphin", "calcVessel": "dolphin" },
     "hyper-elite": { "key": "hyper-elite", "name": "يخت هايبر إليت", "detailLink": "boats/hyper-elite", "calcVessel": "hyper-elite" },
     "sea-ray": { "key": "sea-ray", "name": "يخت سيراي", "detailLink": "boats/sea-ray", "calcVessel": "sea-ray" },
+    "casa": { "key": "casa", "name": "يخت كازا", "detailLink": "boats/casa", "calcVessel": "casa" },
     "atlas": { "key": "atlas", "name": "يخت أطلس وبس", "detailLink": "boats/atlas", "calcVessel": "atlas" },
     "jood-007": { "key": "jood-007", "name": "بيبي يخت جود 007", "detailLink": "boats/jood-007", "calcVessel": "jood-007" },
     "speed-al-jawhari": { "key": "speed-al-jawhari", "name": "سبيد بوت الجوهري", "detailLink": "boats/speed-al-jawhari", "calcVessel": "speed-al-jawhari" },
@@ -2341,9 +2359,9 @@ const fleetDetailsData = {
         "marina": "نادي الأمانة لليخوت",
         "keyFeature": "فخامة وجلسات استرخاء",
         "featureIcon": "fa-solid fa-sun",
-        "startingPrice": "460",
+        "startingPrice": "580",
         "priceUnit": "ر.س / ساعة",
-        "priceSubtext": "أو 1,880 ر.س لجزيرة بياضة (6س)",
+        "priceSubtext": "أو 2,480 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
             "🌟 فخامة وراحة خاصة مع جلسة تشميس أمامية وألعاب مائية بنادي الأمانة لليخوت!",
             "تصميم راقٍ يجمع بين الخصوصية التامة للعائلات والمجموعات، مع ألعاب مائية متنوعة وجلسات تيك مظللة."
@@ -2362,7 +2380,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: نادي الأمانة لليخوت — أبحر الجنوبية"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-tags\" style=\"color: var(--gold);\"></i> باقات وأسعار يخت الجوهري</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">من 5 إلى 6 أشخاص: 1,880 ريال | كل شخص إضافي: 100 ريال حتى 11 ضيفاً (+200 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>1,880 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">إضافة 300 ريال على بياضة (2,180 ريال لـ 5-6 أشخاص) + 100 ريال لكل شخص إضافي (+200 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,180 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 460 ريال | نصف ساعة 230 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>230 – 460 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\" style=\"background: rgba(201,162,39,0.06); margin: 6px -12px -12px -12px; padding: 10px 12px; border-radius: 0 0 var(--radius-md) var(--radius-md);\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\" style=\"color: var(--navy); font-weight: 700;\"><i class=\"fa-solid fa-bolt\" style=\"color: var(--gold);\"></i> إضافة لعبة سحب الموزة (Banana Boat)</span>\r\n                                        <small class=\"weekend-note\">لعبة سحب مائية ممتعة للمجموعة في البحر المفتوح</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+ 250 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-jawhari\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-jawhari')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-jawhari')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-tags\" style=\"color: var(--gold);\"></i> باقات وأسعار يخت الجوهري</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">سعر واحد حتى 11 ضيفاً، بدون زيادة في الويكند</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,480 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">سعر واحد حتى 11 ضيفاً، بدون زيادة في الويكند</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,780 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">580 ريال للساعة</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>580 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\" style=\"background: rgba(201,162,39,0.06); margin: 6px -12px -12px -12px; padding: 10px 12px; border-radius: 0 0 var(--radius-md) var(--radius-md);\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\" style=\"color: var(--navy); font-weight: 700;\"><i class=\"fa-solid fa-bolt\" style=\"color: var(--gold);\"></i> إضافة لعبة سحب الموزة (Banana Boat)</span>\r\n                                        <small class=\"weekend-note\">لعبة سحب مائية ممتعة للمجموعة في البحر المفتوح</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+ 250 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-jawhari\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-jawhari')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-jawhari')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3240,6 +3258,7 @@ const fleetDetailsDataEn = {
     "dolphin": { "key": "dolphin", "name": "Dolphin Yacht", "detailLink": "boats/dolphin", "calcVessel": "dolphin" },
     "hyper-elite": { "key": "hyper-elite", "name": "Hyper Elite Yacht", "detailLink": "boats/hyper-elite", "calcVessel": "hyper-elite" },
     "sea-ray": { "key": "sea-ray", "name": "Sea Ray Yacht", "detailLink": "boats/sea-ray", "calcVessel": "sea-ray" },
+    "casa": { "key": "casa", "name": "Casa Yacht", "detailLink": "boats/casa", "calcVessel": "casa" },
     "atlas": { "key": "atlas", "name": "Atlas Wa Bas Yacht", "detailLink": "boats/atlas", "calcVessel": "atlas" },
     "jood-007": { "key": "jood-007", "name": "Baby Yacht Jood 007", "detailLink": "boats/jood-007", "calcVessel": "jood-007" },
     "speed-al-jawhari": { "key": "speed-al-jawhari", "name": "Al-Jawhari Speedboat", "detailLink": "boats/speed-al-jawhari", "calcVessel": "speed-al-jawhari" },
@@ -3788,17 +3807,17 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise",
-                "val": "460 SAR / hr",
+                "val": "580 SAR / hr",
                 "icon": "fa-solid fa-ship"
             },
             {
                 "label": "Bayada / Khor Saud (6h)",
-                "val": "1,880 SAR",
+                "val": "2,480 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
             {
                 "label": "Abu Tair Island (6h)",
-                "val": "2,180 SAR",
+                "val": "2,780 SAR",
                 "icon": "fa-solid fa-compass"
             }
         ],
@@ -3819,7 +3838,7 @@ const fleetDetailsDataEn = {
                 "text": "Departure Marina: Al-Amanah Yacht Club (South Obhur)."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Al-Jawhari VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span><small class=\"weekend-note\">5-6 guests: 1,880 SAR | +100 SAR/extra guest up to 11 (+200 SAR weekend)</small></div>\n            <div class=\"trip-price\"><strong>1,880 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span><small class=\"weekend-note\">5-6 guests: 2,180 SAR | +100 SAR/extra guest up to 11 (+200 SAR weekend)</small></div>\n            <div class=\"trip-price\"><strong>2,180 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Extra Hours Add-on</span><small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small></div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>460 SAR / hr (230 half hr)</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Towable Banana Boat Water Toy</span><small class=\"weekend-note\">Available as an add-on in open sea cruises</small></div>\n            <div class=\"trip-price\"><strong>+250 SAR</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Al-Jawhari VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span><small class=\"weekend-note\">One price up to 11 guests, no weekend surcharge</small></div>\n            <div class=\"trip-price\"><strong>2,480 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span><small class=\"weekend-note\">One price up to 11 guests, no weekend surcharge</small></div>\n            <div class=\"trip-price\"><strong>2,780 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Extra Hours Add-on</span><small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small></div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>580 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Towable Banana Boat Water Toy</span><small class=\"weekend-note\">Available as an add-on in open sea cruises</small></div>\n            <div class=\"trip-price\"><strong>+250 SAR</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
