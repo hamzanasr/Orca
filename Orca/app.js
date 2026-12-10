@@ -354,12 +354,12 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'creek', name: 'جولة الخور / شرم أبحر (480 ريال/ساعة)', duration: 1 }
         ],
         'orca-7': [
-            { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,380 ريال)', basePriceWeekday: 1380, basePriceWeekend: 1580, duration: 6 },
-            { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,680 ريال)', basePriceWeekday: 1680, basePriceWeekend: 1880, duration: 6 },
-            { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,380 ريال)', basePriceWeekday: 1380, basePriceWeekend: 1580, duration: 6 },
-            { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,380 ريال حتى 10 أشخاص)', basePriceWeekday: 1380, basePriceWeekend: 1380, duration: 6 },
+            { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
+            { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,080 ريال)', basePriceWeekday: 2080, basePriceWeekend: 2280, duration: 6 },
+            { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
+            { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,880 ريال حتى 10 أشخاص)', basePriceWeekday: 1880, basePriceWeekend: 1880, duration: 6 },
             { id: 'sport-fishing', name: 'صيد رياضي (6 ساعات - 1,480 ريال حتى 6 أشخاص)', basePriceWeekday: 1480, basePriceWeekend: 1480, duration: 6 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (200 ريال نصف ساعة / 296 ريال الساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (246 ريال نصف ساعة / 396 ريال الساعة)', duration: 1 }
         ],
         'lazurdi': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
@@ -427,9 +427,10 @@ document.addEventListener('DOMContentLoaded', () => {
     tripOptions['jood-007'] = JSON.parse(JSON.stringify(tripOptions['atlas']));
     tripOptions['al-jawhari'] = JSON.parse(JSON.stringify(tripOptions['atlas']));
 
-    // Orca 7 sport boat: base covers 6 guests (+90 each, max 10; sport fishing max 6),
-    // extra hours 140 SAR each (minimum 2), weekend +200 on island trips only
-    const orca7 = { baseGuests: 6, extraGuest: 90, extraHour: 140, weekendTrips: ['bayadah', 'abu-tair', 'khor-saud'] };
+    // Orca 7 sport boat: base covers 6 guests (+100 each, max 10; sport fishing max 6),
+    // extra hours 180 SAR each (minimum 2), weekend +200 on island trips only,
+    // swimming add-on 280 SAR on fishing trips
+    const orca7 = { baseGuests: 6, extraGuest: 100, extraHour: 180, swim: 280, weekendTrips: ['bayadah', 'abu-tair', 'khor-saud'], fishingTrips: ['fishing-6', 'sport-fishing'] };
     const orca7PartyPrices = { decor: 200, full: 400 };
     // Jet boats (max 6 guests, flat price, weekend +200 on island trips): hourly creek rate
     // by day (minimum 1 hour)
@@ -456,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // [hourly rate, half-hour rate]: each full hour at the hourly rate,
         // plus the half-hour rate for a remaining half hour
         const creekHalfHourRates = {
-            'orca-7':                [296, 200],
+            'orca-7':                [396, 246],
             'qimat-al-fawz-pentos':  [450, 250],
             'baby-yacht-orax-40':    [680, 350],
             'baby-yacht-ambassador': [580, 280],
@@ -656,6 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const orca7AddonsGroup = document.getElementById('orca7AddonsGroup');
     const orcaExtraHoursSelect = document.getElementById('orcaExtraHours');
     const orcaPartySelect = document.getElementById('orcaParty');
+    const orcaSwimSelect = document.getElementById('orcaSwim');
     function orca7AllowsExtraHours(tripId) {
         return tripId !== 'creek' && tripId !== 'sport-fishing';
     }
@@ -665,6 +667,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const row = document.getElementById('orcaExtraHoursRow');
         if (row) row.classList.toggle('hidden', !allow);
         if (!allow && orcaExtraHoursSelect) orcaExtraHoursSelect.value = '0';
+        const fishing = orca7.fishingTrips.includes(tripTypeSelect.value);
+        const swimRow = document.getElementById('orcaSwimRow');
+        if (swimRow) swimRow.classList.toggle('hidden', !fishing);
+        if (!fishing && orcaSwimSelect) orcaSwimSelect.value = 'no';
     }
 
     // Populate Group Form Options
@@ -895,6 +901,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const extraHrs = (orcaExtraHoursSelect && orca7AllowsExtraHours(tripId)) ? parseInt(orcaExtraHoursSelect.value) || 0 : 0;
             guestExtra += extraHrs * orca7.extraHour;
+            if (orca7.fishingTrips.includes(tripId) && orcaSwimSelect && orcaSwimSelect.value === 'yes') {
+                guestExtra += orca7.swim;
+            }
             durationText = `${selectedTrip.duration + extraHrs} ساعات`;
         }
         else if (jetBoatCreekRates[vessel]) {
@@ -1359,6 +1368,11 @@ const vesselDisplayNames = {
 ⏱ Extra Hours: *${extraHrs} (+${extraHrs * orca7.extraHour} SAR)*` : `
 ⏱ ساعات إضافية: *${extraHrs} (+${extraHrs * orca7.extraHour} ريال)*`;
                     }
+                    if (orca7.fishingTrips.includes(tripId) && orcaSwimSelect && orcaSwimSelect.value === 'yes') {
+                        customDetails += isEn ? `
+🏊 Swimming: *Yes (+${orca7.swim} SAR)*` : `
+🏊 السباحة: *نعم (+${orca7.swim} ريال)*`;
+                    }
                     if (orcaPartySelect && orca7PartyPrices[orcaPartySelect.value]) {
                         const partyName = orcaPartySelect.options[orcaPartySelect.selectedIndex].text;
                         customDetails += isEn ? `
@@ -1458,7 +1472,7 @@ const vesselDisplayNames = {
     }
 
     // Al-Amana and Orca 7 add-ons
-    [addDecorSelect, addTowSelect, addScooterSelect, orcaExtraHoursSelect, orcaPartySelect].forEach(sel => {
+    [addDecorSelect, addTowSelect, addScooterSelect, orcaExtraHoursSelect, orcaPartySelect, orcaSwimSelect].forEach(sel => {
         if (sel) sel.addEventListener('change', calculatePrice);
     });
 
