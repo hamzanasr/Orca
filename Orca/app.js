@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 2,280 ريال)', basePriceWeekday: 2280, basePriceWeekend: 2480, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 2,480 ريال)', basePriceWeekday: 2480, basePriceWeekend: 2680, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 2,680 ريال)', basePriceWeekday: 2680, basePriceWeekend: 2880, duration: 12 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
         ],
         'aqua': [
             { id: 'bayadah-6', name: 'رحلة جزيرة بياضة (6 ساعات - 29,980 ريال حتى 25 شخصاً)', duration: 6 },
@@ -333,12 +333,12 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات)', basePriceWeekday: 1980, basePriceWeekend: 2280, duration: 6 },
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,280 ريال)', basePriceWeekday: 2280, basePriceWeekend: 2580, duration: 6 },
             { id: 'trolling', name: 'صيد ترولنق (6 ساعات)', basePriceWeekday: 2180, basePriceWeekend: 2480, duration: 6 },
-            { id: 'creek', name: 'جولة الخور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور (0.5 – 6 ساعات)', duration: 1 }
         ],
         'baby-yacht-orax-40': [
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات - 3,080 ريال)', basePriceWeekday: 3080, basePriceWeekend: 3080, duration: 6 },
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 3,380 ريال)', basePriceWeekday: 3380, basePriceWeekend: 3380, duration: 6 },
-            { id: 'creek', name: 'جولة الخور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور (0.5 – 6 ساعات)', duration: 1 }
         ],
         'mori': [
             { id: 'bayadah-6', name: 'رحلة جزيرة بياضة (6 ساعات - 6,980 ريال حتى 10 أشخاص)', duration: 6 },
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 2080, duration: 6 },
             { id: 'mix', name: 'مكس صيد + بياضة (6 ساعات - 1,950 ريال)', basePriceWeekday: 1950, basePriceWeekend: 2250, duration: 6 },
             { id: 'fishing', name: 'رحلة صيد فقط (وسط الأسبوع 12 ساعة / الويكند 10 ساعات)', basePriceWeekday: 1780, basePriceWeekend: 2080, duration: 12 },
-            { id: 'creek', name: 'رحلة خور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'رحلة خور (0.5 – 6 ساعات)', duration: 1 }
         ],
                 'seven-boat': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,280 ريال)', basePriceWeekday: 1280, basePriceWeekend: 1280, duration: 6 },
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 12 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
         ],
         'norseen-large': [
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
@@ -393,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات)', basePriceWeekday: 2080, basePriceWeekend: 2280, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات)', basePriceWeekday: 2280, basePriceWeekend: 2480, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة)', basePriceWeekday: 2480, basePriceWeekend: 2680, duration: 12 },
-            { id: 'creek', name: 'رحلة خور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'رحلة خور (0.5 – 6 ساعات)', duration: 1 }
         ],
                 'qimat-al-fawz': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,280 ريال)', basePriceWeekday: 1280, basePriceWeekend: 1280, duration: 6 },
@@ -402,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 12 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
         ],
         'boat-51': [
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات)', basePriceWeekday: 1180, basePriceWeekend: 1280, duration: 8 },
@@ -463,7 +463,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'baby-yacht-ambassador': [680, 396],
             'large-yacht':           [480, 250],
             'al-ameed':              [380, 250],
-            'norseen-large':         [480, 250]
+            'norseen-large':         [480, 250],
+            'fares-777':             [680, 350],
+            'my-lady':               [580, 300]
         };
         const [hourly, half] = creekHalfHourRates[vessel]
             || (vessel.startsWith('baby-yacht') ? [480, 250] : [350, 180]); // regular boats: seven series, shaheen, bahr, al-noor...
@@ -497,8 +499,39 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 8 },
         { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 10 },
         { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 2,180 ريال)', basePriceWeekday: 2180, basePriceWeekend: 2180, duration: 12 },
-        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
     ];
+
+    // New yachts. Hourly yachts: island trips 6 hours minimum (more hours allowed),
+    // Abu Tair = Bayadah + a flat surcharge; creek trips hourly with their own minimum
+    const newYachts = {
+        'fares-777':    { max: 11, baseGuests: 6, extraGuest: 100, jetSki: 500 },
+        'my-lady':      { max: 11 },
+        'asr-al-bihar': { max: 14, hourly: 1880, creekMin: 1, islandMin: 6, abuTairAdd: 1000, decor: 1400 },
+        'dolphin':      { max: 28, maxCreek: 70, hourly: 3700, creekMin: 2, islandMin: 6, abuTairAdd: 2000 },
+        'hyper-elite':  { max: 170, hourly: 6900, creekMin: 1 },
+        'sea-ray':      { max: 17, hourly: 2800, creekMin: 1, islandMin: 6, abuTairAdd: 1500, decor: 2000 }
+    };
+    const fmt = n => n.toLocaleString('en-US');
+    tripOptions['fares-777'] = [
+        { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 2,580 ريال)', basePriceWeekday: 2580, basePriceWeekend: 2780, duration: 6 },
+        { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,880 ريال)', basePriceWeekday: 2880, basePriceWeekend: 3080, duration: 6 },
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
+    ];
+    tripOptions['my-lady'] = [
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
+    ];
+    ['asr-al-bihar', 'dolphin', 'hyper-elite', 'sea-ray'].forEach(v => {
+        const y = newYachts[v];
+        const list = [];
+        if (y.islandMin) {
+            list.push({ id: 'bayadah-hourly', name: `رحلة جزيرة بياضة (${fmt(y.hourly)} ريال/ساعة - 6 ساعات كحد أدنى)` });
+            list.push({ id: 'abu-tair-hourly', name: `رحلة جزيرة أبو طير (${fmt(y.hourly)} ريال/ساعة - 6 ساعات كحد أدنى + ${fmt(y.abuTairAdd)} ريال لبعد المسافة)` });
+        }
+        const creekMinText = y.creekMin === 2 ? 'ساعتين كحد أدنى' : 'ساعة كحد أدنى';
+        list.push({ id: 'creek-hourly', name: `رحلة الخور (${fmt(y.hourly)} ريال/ساعة - ${creekMinText})` });
+        tripOptions[v] = list;
+    });
 
     // Khor Saud: every boat with a Bayadah trip also offers Khor Saud at the same
     // price and duration (boats that list Khor Saud with their own price keep it)
@@ -521,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'tam':                    { max: 11, label: '11 ضيفاً' },
         'barbaros':               { max: 11, label: '11 ضيفاً' },
         'al-jawhari':             { max: 11, label: '11 ضيفاً' },
-        'mori':                   { max: 15, label: '15 ضيفاً' },
+        'mori':                   { max: 18, label: '18 ضيفاً' },
         'atlas':                  { max: 11, label: '11 ضيفاً' },
         'jood-007':               { max: 11, label: '11 ضيفاً' },
         'speed-al-jawhari':       { max: 8,  label: '8 ضيوف' },
@@ -536,6 +569,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'norseen-large':          { max: 14, label: '14 ضيفاً' },
         'boat-51':                { max: 8,  label: '8 ضيوف (يشمل 6 أشخاص)' }
     };
+    Object.keys(newYachts).forEach(v => {
+        capacities[v] = { max: newYachts[v].max, label: `${newYachts[v].max} شخصاً` };
+    });
     sevenAliases.forEach(alias => {
         capacities[alias] = { max: 9, label: '9 ضيوف' };
     });
@@ -551,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tripId === 'creek' || tripId === 'creek-hourly') {
             return totalCost; // 100% deposit for short Creek trips
         }
-        if (vessel === 'barbaros' || vessel === 'qimat-al-fawz-pentos' || vessel === 'large-yacht' || vessel === 'aqua' || vessel === 'nardo' || vessel === 'tam' || amanaCreekRates[vessel]) {
+        if (vessel === 'barbaros' || vessel === 'qimat-al-fawz-pentos' || vessel === 'large-yacht' || vessel === 'aqua' || vessel === 'nardo' || vessel === 'tam' || amanaCreekRates[vessel] || newYachts[vessel]) {
             return totalCost * 0.50; // 50% deposit
         }
         if (vessel.startsWith('baby-yacht')) {
@@ -684,6 +720,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const orcaExtraHoursSelect = document.getElementById('orcaExtraHours');
     const orcaPartySelect = document.getElementById('orcaParty');
     const orcaSwimSelect = document.getElementById('orcaSwim');
+    // New yachts add-ons: jet ski on Fares 777 Khor Saud trips, party decoration (cake + drinks) on Asr Al-Bihar and Sea Ray
+    const newYachtAddonsGroup = document.getElementById('newYachtAddonsGroup');
+    const yachtJetSkiSelect = document.getElementById('yachtJetSki');
+    const yachtDecorSelect = document.getElementById('yachtDecor');
+    function newYachtJetSki(vessel, tripId) {
+        return !!(newYachts[vessel] && newYachts[vessel].jetSki && tripId.startsWith('khor-saud'));
+    }
+    function updateNewYachtAddons() {
+        const vessel = vesselTypeSelect.value;
+        const y = newYachts[vessel];
+        const jet = !!y && newYachtJetSki(vessel, tripTypeSelect.value);
+        const decor = !!(y && y.decor);
+        if (newYachtAddonsGroup) newYachtAddonsGroup.classList.toggle('hidden', !(jet || decor));
+        const jetRow = document.getElementById('yachtJetSkiRow');
+        const decorRow = document.getElementById('yachtDecorRow');
+        if (jetRow) jetRow.classList.toggle('hidden', !jet);
+        if (decorRow) decorRow.classList.toggle('hidden', !decor);
+        if (!jet && yachtJetSkiSelect) yachtJetSkiSelect.value = 'no';
+        if (!decor && yachtDecorSelect) yachtDecorSelect.value = 'no';
+        const isEn = document.documentElement.lang === 'en';
+        if (jet && yachtJetSkiSelect && yachtJetSkiSelect.options[1]) {
+            yachtJetSkiSelect.options[1].textContent = isEn ? `Add a jet ski (+${y.jetSki} SAR)` : `إضافة جت سكي (+${y.jetSki} ريال)`;
+        }
+        if (decor && yachtDecorSelect && yachtDecorSelect.options[1]) {
+            yachtDecorSelect.options[1].textContent = isEn
+                ? `Party decoration with cake & drinks (+${fmt(y.decor)} SAR)`
+                : `تزيين للحفلة شامل كيك ومشروبات (+${fmt(y.decor)} ريال)`;
+        }
+    }
+
     function orca7AllowsExtraHours(tripId) {
         return tripId !== 'creek' && tripId !== 'sport-fishing';
     }
@@ -749,6 +815,13 @@ document.addEventListener('DOMContentLoaded', () => {
             southernMarinaGroup.classList.add('hidden');
             if (packageGroup) packageGroup.classList.add('hidden');
             if (specialRequestsGroup) specialRequestsGroup.classList.remove('hidden');
+        } else if (newYachts[vessel]) {
+            yachtHoursGroup.classList.toggle('hidden', !newYachts[vessel].hourly);
+            if (babyYachtOptions) babyYachtOptions.classList.add('hidden');
+            if (amanaAddonsGroup) amanaAddonsGroup.classList.add('hidden');
+            southernMarinaGroup.classList.add('hidden');
+            if (packageGroup) packageGroup.classList.add('hidden');
+            if (specialRequestsGroup) specialRequestsGroup.classList.remove('hidden');
         } else if (vessel === 'large-yacht' || vessel === 'aqua') {
             yachtHoursGroup.classList.remove('hidden');
             if (babyYachtOptions) babyYachtOptions.classList.add('hidden');
@@ -793,16 +866,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const yachtHoursLabelDefault = yachtHoursLabel ? yachtHoursLabel.innerHTML : '';
     function updateYachtHours() {
         const vessel = vesselTypeSelect.value;
-        if (!yachtHoursInput || (vessel !== 'large-yacht' && vessel !== 'aqua')) return;
-        const minHrs = vessel === 'aqua' ? 3 : 2;
+        const ny = (newYachts[vessel] && newYachts[vessel].hourly) ? newYachts[vessel] : null;
+        if (!yachtHoursInput || (vessel !== 'large-yacht' && vessel !== 'aqua' && !ny)) return;
+        let minHrs = vessel === 'aqua' ? 3 : 2;
+        let maxHrs = 12;
+        if (ny) {
+            const creek = tripTypeSelect.value === 'creek-hourly';
+            minHrs = creek ? ny.creekMin : ny.islandMin;
+            maxHrs = creek ? 6 : 12;
+        }
         yachtHoursInput.min = String(minHrs);
-        if (parseFloat(yachtHoursInput.value) < minHrs) {
-            yachtHoursInput.value = String(minHrs);
-            if (yachtHoursVal) yachtHoursVal.textContent = String(minHrs);
+        yachtHoursInput.max = String(maxHrs);
+        const curHrs = parseFloat(yachtHoursInput.value);
+        if (curHrs < minHrs || curHrs > maxHrs) {
+            const v = String(curHrs < minHrs ? minHrs : maxHrs);
+            yachtHoursInput.value = v;
+            if (yachtHoursVal) yachtHoursVal.textContent = v;
         }
         if (yachtHoursLabel) {
             const isEn = document.documentElement.lang === 'en';
-            yachtHoursLabel.innerHTML = vessel === 'aqua'
+            const minAr = minHrs === 1 ? 'ساعة' : minHrs === 2 ? 'ساعتين' : `${minHrs} ساعات`;
+            yachtHoursLabel.innerHTML = ny
+                ? (isEn ? `<i class="fa-solid fa-clock"></i> Trip Hours (Min. ${minHrs} ${minHrs === 1 ? 'Hour' : 'Hours'})` : `<i class="fa-solid fa-clock"></i> عدد ساعات الرحلة (${minAr} كحد أدنى)`)
+                : vessel === 'aqua'
                 ? (isEn ? '<i class="fa-solid fa-clock"></i> Creek Cruise Hours (Min. 3 Hours)' : '<i class="fa-solid fa-clock"></i> عدد ساعات رحلة الخور (3 ساعات كحد أدنى)')
                 : yachtHoursLabelDefault;
         }
@@ -832,6 +918,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 maxGuests = 35;
                 maxGuestsLabel = '35 شخصاً (الحد الأقصى للرحلة)';
             }
+        } else if (newYachts[vessel] && newYachts[vessel].maxCreek && tripId === 'creek-hourly') {
+            maxGuests = newYachts[vessel].maxCreek;
+            maxGuestsLabel = `${maxGuests} شخصاً (رحلات الخور)`;
         } else if (vessel === 'orca-7' && tripId === 'sport-fishing') {
             maxGuests = 6;
             maxGuestsLabel = '6 أشخاص (صيد رياضي)';
@@ -871,6 +960,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateAmanaAddons();
         updateOrca7Addons();
         updateYachtHours();
+        updateNewYachtAddons();
 
         const vessel = vesselTypeSelect.value;
         const tripId = tripTypeSelect.value;
@@ -890,7 +980,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectedTrip) return;
 
         // 1. Base cost & weekend extra calculations
-        if (vessel === 'aqua') {
+        if (newYachts[vessel] && newYachts[vessel].hourly) {
+            const y = newYachts[vessel];
+            const minHrs = tripId === 'creek-hourly' ? y.creekMin : y.islandMin;
+            const hrs = Math.max(minHrs, parseFloat(yachtHoursInput.value));
+            basePrice = y.hourly * hrs + (tripId.startsWith('abu-tair') ? y.abuTairAdd : 0);
+            durationText = hrs === 1 ? 'ساعة' : `${hrs} ساعات`;
+        }
+        else if (vessel === 'fares-777' && tripId !== 'creek') {
+            const y = newYachts[vessel];
+            basePrice = (day === 'weekend') ? selectedTrip.basePriceWeekend : selectedTrip.basePriceWeekday;
+            durationText = '6 ساعات';
+            if (guests > y.baseGuests) {
+                guestExtra += (guests - y.baseGuests) * y.extraGuest;
+            }
+        }
+        else if (vessel === 'aqua') {
             if (tripId === 'creek-hourly') {
                 const hrs = Math.max(3, parseFloat(yachtHoursInput.value));
                 basePrice = 6500 * hrs;
@@ -1015,7 +1120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         else if (vessel === 'mori') {
-            // Price covers up to 10 guests, +150 SAR per extra guest (max 15)
+            // Price covers up to 10 guests, +150 SAR per extra guest (max 18)
             basePrice = (tripId === 'abu-tair-6') ? 7480 : 6980;
             durationText = '6 ساعات';
             if (guests > 10) {
@@ -1090,13 +1195,21 @@ document.addEventListener('DOMContentLoaded', () => {
             guestExtra += decorPrices[vessel];
         }
 
+        // New yachts add-ons
+        if (newYachtJetSki(vessel, tripId) && yachtJetSkiSelect && yachtJetSkiSelect.value === 'yes') {
+            guestExtra += newYachts[vessel].jetSki;
+        }
+        if (newYachts[vessel] && newYachts[vessel].decor && yachtDecorSelect && yachtDecorSelect.value === 'yes') {
+            guestExtra += newYachts[vessel].decor;
+        }
+
         // Orca 7 party package (decoration only, or decoration + cake + drinks)
         if (vessel === 'orca-7' && orcaPartySelect && orca7PartyPrices[orcaPartySelect.value]) {
             guestExtra += orca7PartyPrices[orcaPartySelect.value];
         }
 
         // 2. VIP & VVIP Package additions (if not large-yacht, not southern boats, not Al-Amana boats, not nardo, not tam, not barbaros, not orca-7/jet boats)
-        if (vessel !== 'large-yacht' && vessel !== 'aqua' && vessel !== 'boat-51' && !amanaCreekRates[vessel] && vessel !== 'nardo' && vessel !== 'tam' && vessel !== 'barbaros' && vessel !== 'orca-7' && !jetBoatCreekRates[vessel] && !southernBoatAliases.includes(vessel)) {
+        if (vessel !== 'large-yacht' && vessel !== 'aqua' && vessel !== 'boat-51' && !amanaCreekRates[vessel] && vessel !== 'nardo' && vessel !== 'tam' && vessel !== 'barbaros' && vessel !== 'orca-7' && !jetBoatCreekRates[vessel] && !southernBoatAliases.includes(vessel) && !newYachts[vessel]) {
             if (pkg === 'vip') {
                 packageExtra = 300;
             } else if (pkg === 'vvip') {
@@ -1202,6 +1315,12 @@ const vesselDisplayNamesEn = {
     'ghazal-obhur': 'Ghazal Obhur Boat (Southern Marinas)',
     'bin-shuraiq': 'Bin Shuraiq Boat (Southern Marinas)',
     'shawq-al-layl': 'Shawq Al-Layl Boat (Southern Marinas)',
+    'fares-777': 'Baby Yacht Fares 777',
+    'my-lady': 'Mini Yacht My Lady',
+    'asr-al-bihar': 'Asr Al-Bihar Yacht',
+    'dolphin': 'Dolphin Yacht',
+    'hyper-elite': 'Hyper Elite Yacht',
+    'sea-ray': 'Sea Ray Yacht',
     'individual': 'Shared Individual Seat Trips'
 };
 
@@ -1221,7 +1340,7 @@ const tripNamesEn = {
     'fishing-8': 'Deep-Sea Fishing (8 Hours)',
     'fishing-10': 'Deep-Sea Fishing (10 Hours)',
     'fishing-12': 'Deep-Sea Fishing (12 Hours)',
-    'creek': 'Obhur Creek Sightseeing Tour (0.5 – 2 Hours)',
+    'creek': 'Obhur Creek Sightseeing Tour (0.5 – 6 Hours)',
     'mix': 'Fishing & Bayadah Island Mix (10-12 Hours)',
     'fishing': 'Deep-Sea Fishing Trip (10-12 Hours)',
     'trolling': 'Trolling Fishing Cruise (6 Hours)',
@@ -1241,7 +1360,7 @@ const vesselDisplayNames = {
         'tam': 'يخت تام الفاخر (11 شخص)',
         'barbaros': 'قارب بارباروسا VIP (نادي الأمانة)',
         'al-jawhari': 'يخت الجوهري (11 شخص)',
-        'mori': 'يخت موري VIP (15 شخص)',
+        'mori': 'يخت موري VIP (18 شخص)',
         'atlas': 'يخت أطلس وبس (11 شخص)',
         'jood-007': 'بيبي يخت جود 007 (11 شخص)',
         'speed-al-jawhari': 'سبيد بوت الجوهري',
@@ -1266,6 +1385,12 @@ const vesselDisplayNames = {
         'ghazal-obhur': 'قارب غزال أبحر (جنوب جدة)',
         'bin-shuraiq': 'قارب بن شريق (جنوب جدة)',
         'shawq-al-layl': 'قارب شوق الليل (جنوب جدة)',
+        'fares-777': 'بيبي يخت فارس 777 (11 شخص)',
+        'my-lady': 'ميني يخت ماي ليدي (11 شخص)',
+        'asr-al-bihar': 'يخت أسر البحار (14 شخص)',
+        'dolphin': 'يخت دولفين',
+        'hyper-elite': 'يخت هايبر إليت (حتى 170 شخصاً)',
+        'sea-ray': 'يخت سيراي (17 شخص)',
         'individual': 'رحلات المقاعد الفردية المشتركة'
     };
 
@@ -1329,7 +1454,7 @@ const vesselDisplayNames = {
                 customDetails += isEn ? `\n📍 Departure Marina: *Marsa Al Ahlam*` : `\n📍 مرسى الانطلاق: *مرسى الأحلام*`;
             } else if (vessel === 'aqua') {
                 customDetails += isEn ? `\n📍 Departure Marina: *Al-Lulua (Pearl) Marina*` : `\n📍 مرسى الانطلاق: *مرسى اللؤلؤة*`;
-            } else if (vessel === 'yamaha-jet') {
+            } else if (vessel === 'yamaha-jet' || newYachts[vessel]) {
                 // Marina is confirmed with the customer on WhatsApp
             } else if (vessel === 'boat-51' || southernBoatAliases.includes(vessel)) {
                 customDetails += isEn ? `\n📍 Departure Marina: *${southernMarinaSelect.options[southernMarinaSelect.selectedIndex].text}*` : `\n📍 مرسى الانطلاق: *${southernMarinaSelect.options[southernMarinaSelect.selectedIndex].text}*`;
@@ -1411,6 +1536,23 @@ const vesselDisplayNames = {
                     customDetails += isEn ? `
 ✨ Special Requests: *${specialRequestsInput.value.trim()}*` : `
 ✨ طلبات خاصة: *${specialRequestsInput.value.trim()}*`;
+                }
+            }
+
+            // New yachts custom details
+            if (newYachts[vessel]) {
+                packageLine = '';
+                if (newYachts[vessel].hourly) {
+                    customDetails += isEn ? `\n⏱ Requested Hours: *${yachtHoursInput.value}*` : `\n⏱ الساعات المطلوبة: *${yachtHoursInput.value}*`;
+                }
+                if (newYachtJetSki(vessel, tripId) && yachtJetSkiSelect && yachtJetSkiSelect.value === 'yes') {
+                    customDetails += isEn ? `\n🚤 Jet Ski: *Yes (+${newYachts[vessel].jetSki} SAR)*` : `\n🚤 جت سكي: *نعم (+${newYachts[vessel].jetSki} ريال)*`;
+                }
+                if (newYachts[vessel].decor && yachtDecorSelect && yachtDecorSelect.value === 'yes') {
+                    customDetails += isEn ? `\n🎈 Party Decoration (cake & drinks): *Yes (+${fmt(newYachts[vessel].decor)} SAR)*` : `\n🎈 تزيين الحفلة (شامل كيك ومشروبات): *نعم (+${fmt(newYachts[vessel].decor)} ريال)*`;
+                }
+                if (specialRequestsInput && specialRequestsInput.value.trim() !== '') {
+                    customDetails += isEn ? `\n✨ Special Requests: *${specialRequestsInput.value.trim()}*` : `\n✨ طلبات خاصة: *${specialRequestsInput.value.trim()}*`;
                 }
             }
 
@@ -1499,7 +1641,7 @@ const vesselDisplayNames = {
     }
 
     // Al-Amana and Orca 7 add-ons
-    [addDecorSelect, addTowSelect, addScooterSelect, orcaExtraHoursSelect, orcaPartySelect, orcaSwimSelect].forEach(sel => {
+    [addDecorSelect, addTowSelect, addScooterSelect, orcaExtraHoursSelect, orcaPartySelect, orcaSwimSelect, yachtJetSkiSelect, yachtDecorSelect].forEach(sel => {
         if (sel) sel.addEventListener('change', calculatePrice);
     });
 
@@ -1754,6 +1896,12 @@ window.toggleExpand = toggleExpand;
 const fleetDetailsData = {
     "aqua": { "key": "aqua", "name": "يخت أكوا الفاخر", "detailLink": "boats/aqua", "calcVessel": "aqua" },
     "mori": { "key": "mori", "name": "يخت موري VIP", "detailLink": "boats/mori", "calcVessel": "mori" },
+    "fares-777": { "key": "fares-777", "name": "بيبي يخت فارس 777", "detailLink": "boats/fares-777", "calcVessel": "fares-777" },
+    "my-lady": { "key": "my-lady", "name": "ميني يخت ماي ليدي", "detailLink": "boats/my-lady", "calcVessel": "my-lady" },
+    "asr-al-bihar": { "key": "asr-al-bihar", "name": "يخت أسر البحار", "detailLink": "boats/asr-al-bihar", "calcVessel": "asr-al-bihar" },
+    "dolphin": { "key": "dolphin", "name": "يخت دولفين", "detailLink": "boats/dolphin", "calcVessel": "dolphin" },
+    "hyper-elite": { "key": "hyper-elite", "name": "يخت هايبر إليت", "detailLink": "boats/hyper-elite", "calcVessel": "hyper-elite" },
+    "sea-ray": { "key": "sea-ray", "name": "يخت سيراي", "detailLink": "boats/sea-ray", "calcVessel": "sea-ray" },
     "atlas": { "key": "atlas", "name": "يخت أطلس وبس", "detailLink": "boats/atlas", "calcVessel": "atlas" },
     "jood-007": { "key": "jood-007", "name": "بيبي يخت جود 007", "detailLink": "boats/jood-007", "calcVessel": "jood-007" },
     "speed-al-jawhari": { "key": "speed-al-jawhari", "name": "سبيد بوت الجوهري", "detailLink": "boats/speed-al-jawhari", "calcVessel": "speed-al-jawhari" },
@@ -3086,6 +3234,12 @@ const fleetDetailsData = {
 const fleetDetailsDataEn = {
     "aqua": { "key": "aqua", "name": "Aqua Luxury Yacht", "detailLink": "boats/aqua", "calcVessel": "aqua" },
     "mori": { "key": "mori", "name": "Moorie VIP Yacht", "detailLink": "boats/mori", "calcVessel": "mori" },
+    "fares-777": { "key": "fares-777", "name": "Baby Yacht Fares 777", "detailLink": "boats/fares-777", "calcVessel": "fares-777" },
+    "my-lady": { "key": "my-lady", "name": "Mini Yacht My Lady", "detailLink": "boats/my-lady", "calcVessel": "my-lady" },
+    "asr-al-bihar": { "key": "asr-al-bihar", "name": "Asr Al-Bihar Yacht", "detailLink": "boats/asr-al-bihar", "calcVessel": "asr-al-bihar" },
+    "dolphin": { "key": "dolphin", "name": "Dolphin Yacht", "detailLink": "boats/dolphin", "calcVessel": "dolphin" },
+    "hyper-elite": { "key": "hyper-elite", "name": "Hyper Elite Yacht", "detailLink": "boats/hyper-elite", "calcVessel": "hyper-elite" },
+    "sea-ray": { "key": "sea-ray", "name": "Sea Ray Yacht", "detailLink": "boats/sea-ray", "calcVessel": "sea-ray" },
     "atlas": { "key": "atlas", "name": "Atlas Wa Bas Yacht", "detailLink": "boats/atlas", "calcVessel": "atlas" },
     "jood-007": { "key": "jood-007", "name": "Baby Yacht Jood 007", "detailLink": "boats/jood-007", "calcVessel": "jood-007" },
     "speed-al-jawhari": { "key": "speed-al-jawhari", "name": "Al-Jawhari Speedboat", "detailLink": "boats/speed-al-jawhari", "calcVessel": "speed-al-jawhari" },
