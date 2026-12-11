@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 2,280 ريال)', basePriceWeekday: 2280, basePriceWeekend: 2480, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 2,480 ريال)', basePriceWeekday: 2480, basePriceWeekend: 2680, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 2,680 ريال)', basePriceWeekday: 2680, basePriceWeekend: 2880, duration: 12 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
         ],
         'aqua': [
             { id: 'bayadah-6', name: 'رحلة جزيرة بياضة (6 ساعات - 29,980 ريال حتى 25 شخصاً)', duration: 6 },
@@ -333,12 +333,12 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات)', basePriceWeekday: 1980, basePriceWeekend: 2280, duration: 6 },
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,280 ريال)', basePriceWeekday: 2280, basePriceWeekend: 2580, duration: 6 },
             { id: 'trolling', name: 'صيد ترولنق (6 ساعات)', basePriceWeekday: 2180, basePriceWeekend: 2480, duration: 6 },
-            { id: 'creek', name: 'جولة الخور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور (0.5 – 6 ساعات)', duration: 1 }
         ],
         'baby-yacht-orax-40': [
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات - 3,080 ريال)', basePriceWeekday: 3080, basePriceWeekend: 3080, duration: 6 },
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 3,380 ريال)', basePriceWeekday: 3380, basePriceWeekend: 3380, duration: 6 },
-            { id: 'creek', name: 'جولة الخور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور (0.5 – 6 ساعات)', duration: 1 }
         ],
         'mori': [
             { id: 'bayadah-6', name: 'رحلة جزيرة بياضة (6 ساعات - 6,980 ريال حتى 10 أشخاص)', duration: 6 },
@@ -354,17 +354,17 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'creek', name: 'جولة الخور / شرم أبحر (480 ريال/ساعة)', duration: 1 }
         ],
         'orca-7': [
-            { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,380 ريال)', basePriceWeekday: 1380, basePriceWeekend: 1580, duration: 6 },
-            { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,680 ريال)', basePriceWeekday: 1680, basePriceWeekend: 1880, duration: 6 },
-            { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,380 ريال)', basePriceWeekday: 1380, basePriceWeekend: 1580, duration: 6 },
-            { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,380 ريال حتى 10 أشخاص)', basePriceWeekday: 1380, basePriceWeekend: 1380, duration: 6 },
+            { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
+            { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,080 ريال)', basePriceWeekday: 2080, basePriceWeekend: 2280, duration: 6 },
+            { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
+            { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,880 ريال حتى 10 أشخاص)', basePriceWeekday: 1880, basePriceWeekend: 1880, duration: 6 },
             { id: 'sport-fishing', name: 'صيد رياضي (6 ساعات - 1,480 ريال حتى 6 أشخاص)', basePriceWeekday: 1480, basePriceWeekend: 1480, duration: 6 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (200 ريال نصف ساعة / 296 ريال الساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (246 ريال نصف ساعة / 396 ريال الساعة)', duration: 1 }
         ],
         'lazurdi': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
             { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
-            { id: 'creek', name: 'داخل خور أبحر (480 ريال/ساعة - 580 بالويكند)', duration: 1 }
+            { id: 'creek', name: 'داخل خور أبحر (580 ريال/ساعة)', duration: 1 }
         ],
         'yamaha-jet': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 2,480 ريال)', basePriceWeekday: 2480, basePriceWeekend: 2680, duration: 6 },
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 2080, duration: 6 },
             { id: 'mix', name: 'مكس صيد + بياضة (6 ساعات - 1,950 ريال)', basePriceWeekday: 1950, basePriceWeekend: 2250, duration: 6 },
             { id: 'fishing', name: 'رحلة صيد فقط (وسط الأسبوع 12 ساعة / الويكند 10 ساعات)', basePriceWeekday: 1780, basePriceWeekend: 2080, duration: 12 },
-            { id: 'creek', name: 'رحلة خور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'رحلة خور (0.5 – 6 ساعات)', duration: 1 }
         ],
                 'seven-boat': [
             { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,280 ريال)', basePriceWeekday: 1280, basePriceWeekend: 1280, duration: 6 },
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 12 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
         ],
         'norseen-large': [
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
@@ -393,16 +393,16 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات)', basePriceWeekday: 2080, basePriceWeekend: 2280, duration: 8 },
             { id: 'fishing-10', name: 'رحلة صيد (10 ساعات)', basePriceWeekday: 2280, basePriceWeekend: 2480, duration: 10 },
             { id: 'fishing-12', name: 'رحلة صيد (12 ساعة)', basePriceWeekday: 2480, basePriceWeekend: 2680, duration: 12 },
-            { id: 'creek', name: 'رحلة خور (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'creek', name: 'رحلة خور (0.5 – 6 ساعات)', duration: 1 }
         ],
                 'qimat-al-fawz': [
-            { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,280 ريال)', basePriceWeekday: 1280, basePriceWeekend: 1280, duration: 6 },
-            { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 6 },
-            { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,380 ريال)', basePriceWeekday: 1380, basePriceWeekend: 1380, duration: 6 },
-            { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 8 },
-            { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 10 },
-            { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 12 },
-            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 2 ساعة)', duration: 1 }
+            { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,480 ريال)', basePriceWeekday: 1480, basePriceWeekend: 1480, duration: 6 },
+            { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 6 },
+            { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 6 },
+            { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 8 },
+            { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 10 },
+            { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 2,180 ريال)', basePriceWeekday: 2180, basePriceWeekend: 2180, duration: 12 },
+            { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
         ],
         'boat-51': [
             { id: 'fishing-8', name: 'رحلة صيد (8 ساعات)', basePriceWeekday: 1180, basePriceWeekend: 1280, duration: 8 },
@@ -422,19 +422,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const amanaBayadahTiers = [[6, 1880], [8, 2080], [11, 2080]]; // [max guests, price]
     const amanaAddonPrices = { tow: 200, scooter: 380 };
     // Hourly creek rate (minimum 1 hour) and party decoration price for Al-Amana boats
-    const amanaCreekRates = { 'mori': 980, 'atlas': 480, 'jood-007': 480, 'al-jawhari': 480, 'speed-al-jawhari': 480 };
+    const amanaCreekRates = { 'mori': 980, 'atlas': 480, 'jood-007': 480, 'al-jawhari': 580, 'speed-al-jawhari': 480 };
     const decorPrices     = { 'mori': 300, 'atlas': 250, 'jood-007': 250, 'al-jawhari': 250, 'speed-al-jawhari': 250 };
     tripOptions['jood-007'] = JSON.parse(JSON.stringify(tripOptions['atlas']));
-    tripOptions['al-jawhari'] = JSON.parse(JSON.stringify(tripOptions['atlas']));
+    // Al-Jawhari: flat prices for any group up to 11 guests, same price on weekends
+    const amanaFlatPrices = { 'al-jawhari': { bayadah: 2480, abuTair: 2780 } };
+    tripOptions['al-jawhari'] = [
+        { id: 'bayadah-6', name: 'رحلة جزيرة بياضة (6 ساعات - 2,480 ريال)', duration: 6 },
+        { id: 'abu-tair-6', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,780 ريال)', duration: 6 },
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (580 ريال/ساعة)', duration: 1 }
+    ];
 
-    // Orca 7 sport boat: base covers 6 guests (+90 each, max 10; sport fishing max 6),
-    // extra hours 140 SAR each (minimum 2), weekend +200 on island trips only
-    const orca7 = { baseGuests: 6, extraGuest: 90, extraHour: 140, weekendTrips: ['bayadah', 'abu-tair', 'khor-saud'] };
+    // Orca 7 sport boat: base covers 6 guests (+100 each, max 10; sport fishing max 6),
+    // extra hours 180 SAR each (minimum 2), weekend +200 on island trips only,
+    // swimming add-on 280 SAR on fishing trips
+    const orca7 = { baseGuests: 6, extraGuest: 100, extraHour: 180, swim: 280, weekendTrips: ['bayadah', 'abu-tair', 'khor-saud'], fishingTrips: ['fishing-6', 'sport-fishing'] };
     const orca7PartyPrices = { decor: 200, full: 400 };
     // Jet boats (max 6 guests, flat price, weekend +200 on island trips): hourly creek rate
     // by day (minimum 1 hour)
     const jetBoatCreekRates = {
-        'lazurdi':    { weekday: 480, weekend: 580 },
+        'lazurdi':    { weekday: 580, weekend: 580 },
         'yamaha-jet': { weekday: 780, weekend: 880 }
     };
 
@@ -446,10 +453,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (jetBoatCreekRates[vessel]) {
             return jetBoatCreekRates[vessel][day === 'weekend' ? 'weekend' : 'weekday'] * Math.max(1, hours);
         }
-        if (vessel === 'orca-7') {
-            if (hours <= 0.5) return 200;
-            return 296 * hours;
-        }
         if (vessel === 'nardo') {
             if (hours <= 0.5) return 340;
             return 680 + Math.max(0, hours - 1) * 580;
@@ -457,42 +460,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (vessel === 'tam' || vessel === 'barbaros') {
             return 580 * Math.max(1, hours); // 580 per hour, minimum 1 full hour
         }
-        if (vessel === 'qimat-al-fawz-pentos') {
-            if (hours <= 0.5) return 250;
-            return 450; // 1 hour full is 450
-        }
-        if (vessel === 'baby-yacht-orax-40') {
-            if (hours <= 0.5) return 350;
-            return 680; // 680 per hour
-        }
-        if (vessel === 'baby-yacht-ambassador') {
-            if (hours <= 0.5) return 280;
-            return 580; // 580 per hour
-        }
-        if (vessel.startsWith('baby-yacht') || vessel === 'large-yacht') {
-            if (hours <= 0.5) return 250;
-            if (hours <= 1.0) return 480;
-            if (hours <= 1.5) return 730;
-            return 960; // 2 hours
-        } else if (vessel === 'al-ameed') {
-            // 380 per hour, 250 per half hour
-            if (hours <= 0.5) return 250;
-            if (hours <= 1.0) return 380;
-            if (hours <= 1.5) return 630;
-            return 760; // 2 hours
-        } else if (vessel === 'norseen-large') {
-            // 480 per hour, 250 per half hour
-            if (hours <= 0.5) return 250;
-            if (hours <= 1.0) return 480;
-            if (hours <= 1.5) return 730;
-            return 960; // 2 hours
-        } else {
-            // Regular boats: qimat-al-fawz, seven series (1, 2, 3), shaheen, bahr, al-noor-al-azraq, etc.
-            if (hours <= 0.5) return 180;
-            if (hours <= 1.0) return 350;
-            if (hours <= 1.5) return 530;
-            return 700; // 2 hours
-        }
+        // [hourly rate, half-hour rate]: each full hour at the hourly rate,
+        // plus the half-hour rate for a remaining half hour
+        const creekHalfHourRates = {
+            'orca-7':                [396, 246],
+            'qimat-al-fawz-pentos':  [450, 250],
+            'baby-yacht-orax-40':    [750, 400],
+            'baby-yacht-ambassador': [680, 396],
+            'large-yacht':           [480, 250],
+            'al-ameed':              [380, 250],
+            'norseen-large':         [480, 250],
+            'fares-777':             [680, 350],
+            'my-lady':               [580, 300]
+        };
+        const [hourly, half] = creekHalfHourRates[vessel]
+            || (vessel.startsWith('baby-yacht') ? [480, 250] : [350, 180]); // regular boats: seven series, shaheen, bahr, al-noor...
+        const fullHours = Math.floor(hours);
+        return fullHours * hourly + (hours - fullHours >= 0.5 ? half : 0);
     }
 
     // Aliased vessels that share "seven-boat" pricing configuration
@@ -513,13 +497,73 @@ document.addEventListener('DOMContentLoaded', () => {
         tripOptions[alias] = JSON.parse(JSON.stringify(tripOptions['boat-51']));
     });
 
+    // Shaheen has its own prices (Bayadah 1,480, Abu Tair +300, fishing from 1,580)
+    tripOptions['shaheen'] = [
+        { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 1,480 ريال)', basePriceWeekday: 1480, basePriceWeekend: 1480, duration: 6 },
+        { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 6 },
+        { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,580 ريال)', basePriceWeekday: 1580, basePriceWeekend: 1580, duration: 6 },
+        { id: 'fishing-8', name: 'رحلة صيد (8 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1780, duration: 8 },
+        { id: 'fishing-10', name: 'رحلة صيد (10 ساعات - 1,980 ريال)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 10 },
+        { id: 'fishing-12', name: 'رحلة صيد (12 ساعة - 2,180 ريال)', basePriceWeekday: 2180, basePriceWeekend: 2180, duration: 12 },
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
+    ];
+
+    // New yachts. Hourly yachts: island trips 6 hours minimum (more hours allowed),
+    // Abu Tair = Bayadah + a flat surcharge; creek trips hourly with their own minimum
+    const newYachts = {
+        'fares-777':    { max: 11, baseGuests: 6, extraGuest: 100, jetSki: 500 },
+        'my-lady':      { max: 11, decor: 600, decorLabel: 'باقة التزيين: كيك ومشروبات وباقة ورد', decorLabelEn: 'Decoration package: cake, drinks & flower bouquet' },
+        'asr-al-bihar': { max: 14, hourly: 1880, creekMin: 1, islandMin: 6, abuTairAdd: 1000, decor: 1400 },
+        'dolphin':      { max: 28, maxCreek: 70, hourly: 3700, creekMin: 2, islandMin: 6, abuTairAdd: 2000 },
+        'hyper-elite':  { max: 170, hourly: 6900, creekMin: 1 },
+        'sea-ray':      { max: 17, hourly: 2800, creekMin: 1, islandMin: 6, abuTairAdd: 1500, decor: 2000 },
+        'casa':         { max: 18, maxCreek: 30, hourly: 2000, creekMin: 1, islandMin: 6, abuTairAdd: 2000 }
+    };
+    const fmt = n => n.toLocaleString('en-US');
+    tripOptions['fares-777'] = [
+        { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 2,580 ريال)', basePriceWeekday: 2580, basePriceWeekend: 2780, duration: 6 },
+        { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,880 ريال)', basePriceWeekday: 2880, basePriceWeekend: 3080, duration: 6 },
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
+    ];
+    tripOptions['my-lady'] = [
+        { id: 'bayadah', name: 'رحلة جزيرة بياضة (6 ساعات - 2,480 ريال)', basePriceWeekday: 2480, basePriceWeekend: 2480, duration: 6 },
+        { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,780 ريال)', basePriceWeekday: 2780, basePriceWeekend: 2780, duration: 6 },
+        { id: 'creek', name: 'جولة الخور / شرم أبحر (0.5 – 6 ساعات)', duration: 1 }
+    ];
+    ['asr-al-bihar', 'dolphin', 'hyper-elite', 'sea-ray', 'casa'].forEach(v => {
+        const y = newYachts[v];
+        const list = [];
+        if (y.islandMin) {
+            list.push({ id: 'bayadah-hourly', name: `رحلة جزيرة بياضة (${fmt(y.hourly)} ريال/ساعة - 6 ساعات كحد أدنى)` });
+            list.push({ id: 'abu-tair-hourly', name: `رحلة جزيرة أبو طير (${fmt(y.hourly)} ريال/ساعة - 6 ساعات كحد أدنى + ${fmt(y.abuTairAdd)} ريال لبعد المسافة)` });
+        }
+        const creekMinText = y.creekMin === 2 ? 'ساعتين كحد أدنى' : 'ساعة كحد أدنى';
+        list.push({ id: 'creek-hourly', name: `رحلة الخور (${fmt(y.hourly)} ريال/ساعة - ${creekMinText})` });
+        tripOptions[v] = list;
+    });
+
+    // Khor Saud: every boat with a Bayadah trip also offers Khor Saud at the same
+    // price and duration (boats that list Khor Saud with their own price keep it)
+    Object.keys(tripOptions).forEach(vessel => {
+        const list = tripOptions[vessel];
+        if (list.some(t => t.id.startsWith('khor-saud'))) return;
+        for (let i = list.length - 1; i >= 0; i--) {
+            const t = list[i];
+            if (!t.id.startsWith('bayadah') || t.id === 'bayadah-9') continue;
+            list.splice(i + 1, 0, Object.assign({}, t, {
+                id: t.id.replace('bayadah', 'khor-saud'),
+                name: t.name.replace('رحلة جزيرة بياضة', 'رحلة خور سعود').replace('رحلة بياضة', 'رحلة خور سعود')
+            }));
+        }
+    });
+
     // Capacities constraints (max guests)
     const capacities = {
         'nardo':                  { max: 14, label: '14 ضيفاً' },
         'tam':                    { max: 11, label: '11 ضيفاً' },
         'barbaros':               { max: 11, label: '11 ضيفاً' },
         'al-jawhari':             { max: 11, label: '11 ضيفاً' },
-        'mori':                   { max: 15, label: '15 ضيفاً' },
+        'mori':                   { max: 18, label: '18 ضيفاً' },
         'atlas':                  { max: 11, label: '11 ضيفاً' },
         'jood-007':               { max: 11, label: '11 ضيفاً' },
         'speed-al-jawhari':       { max: 8,  label: '8 ضيوف' },
@@ -534,6 +578,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'norseen-large':          { max: 14, label: '14 ضيفاً' },
         'boat-51':                { max: 8,  label: '8 ضيوف (يشمل 6 أشخاص)' }
     };
+    Object.keys(newYachts).forEach(v => {
+        capacities[v] = { max: newYachts[v].max, label: `${newYachts[v].max} شخصاً` };
+    });
     sevenAliases.forEach(alias => {
         capacities[alias] = { max: 9, label: '9 ضيوف' };
     });
@@ -549,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tripId === 'creek' || tripId === 'creek-hourly') {
             return totalCost; // 100% deposit for short Creek trips
         }
-        if (vessel === 'barbaros' || vessel === 'qimat-al-fawz-pentos' || vessel === 'large-yacht' || vessel === 'aqua' || vessel === 'nardo' || vessel === 'tam' || amanaCreekRates[vessel]) {
+        if (vessel === 'barbaros' || vessel === 'qimat-al-fawz-pentos' || vessel === 'large-yacht' || vessel === 'aqua' || vessel === 'nardo' || vessel === 'tam' || amanaCreekRates[vessel] || newYachts[vessel]) {
             return totalCost * 0.50; // 50% deposit
         }
         if (vessel.startsWith('baby-yacht')) {
@@ -681,6 +728,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const orca7AddonsGroup = document.getElementById('orca7AddonsGroup');
     const orcaExtraHoursSelect = document.getElementById('orcaExtraHours');
     const orcaPartySelect = document.getElementById('orcaParty');
+    const orcaSwimSelect = document.getElementById('orcaSwim');
+    // New yachts add-ons: jet ski on Fares 777 Khor Saud trips, party decoration (cake + drinks) on Asr Al-Bihar and Sea Ray
+    const newYachtAddonsGroup = document.getElementById('newYachtAddonsGroup');
+    const yachtJetSkiSelect = document.getElementById('yachtJetSki');
+    const yachtDecorSelect = document.getElementById('yachtDecor');
+    function newYachtJetSki(vessel, tripId) {
+        return !!(newYachts[vessel] && newYachts[vessel].jetSki && tripId.startsWith('khor-saud'));
+    }
+    function updateNewYachtAddons() {
+        const vessel = vesselTypeSelect.value;
+        const y = newYachts[vessel];
+        const jet = !!y && newYachtJetSki(vessel, tripTypeSelect.value);
+        const decor = !!(y && y.decor);
+        if (newYachtAddonsGroup) newYachtAddonsGroup.classList.toggle('hidden', !(jet || decor));
+        const jetRow = document.getElementById('yachtJetSkiRow');
+        const decorRow = document.getElementById('yachtDecorRow');
+        if (jetRow) jetRow.classList.toggle('hidden', !jet);
+        if (decorRow) decorRow.classList.toggle('hidden', !decor);
+        if (!jet && yachtJetSkiSelect) yachtJetSkiSelect.value = 'no';
+        if (!decor && yachtDecorSelect) yachtDecorSelect.value = 'no';
+        const isEn = document.documentElement.lang === 'en';
+        if (jet && yachtJetSkiSelect && yachtJetSkiSelect.options[1]) {
+            yachtJetSkiSelect.options[1].textContent = isEn ? `Add a jet ski (+${y.jetSki} SAR)` : `إضافة جت سكي (+${y.jetSki} ريال)`;
+        }
+        if (decor && yachtDecorSelect && yachtDecorSelect.options[1]) {
+            yachtDecorSelect.options[1].textContent = isEn
+                ? `${y.decorLabelEn || 'Party decoration with cake & drinks'} (+${fmt(y.decor)} SAR)`
+                : `${y.decorLabel || 'تزيين للحفلة شامل كيك ومشروبات'} (+${fmt(y.decor)} ريال)`;
+        }
+    }
+
     function orca7AllowsExtraHours(tripId) {
         return tripId !== 'creek' && tripId !== 'sport-fishing';
     }
@@ -690,6 +768,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const row = document.getElementById('orcaExtraHoursRow');
         if (row) row.classList.toggle('hidden', !allow);
         if (!allow && orcaExtraHoursSelect) orcaExtraHoursSelect.value = '0';
+        const fishing = orca7.fishingTrips.includes(tripTypeSelect.value);
+        const swimRow = document.getElementById('orcaSwimRow');
+        if (swimRow) swimRow.classList.toggle('hidden', !fishing);
+        if (!fishing && orcaSwimSelect) orcaSwimSelect.value = 'no';
     }
 
     // Populate Group Form Options
@@ -742,6 +824,13 @@ document.addEventListener('DOMContentLoaded', () => {
             southernMarinaGroup.classList.add('hidden');
             if (packageGroup) packageGroup.classList.add('hidden');
             if (specialRequestsGroup) specialRequestsGroup.classList.remove('hidden');
+        } else if (newYachts[vessel]) {
+            yachtHoursGroup.classList.toggle('hidden', !newYachts[vessel].hourly);
+            if (babyYachtOptions) babyYachtOptions.classList.add('hidden');
+            if (amanaAddonsGroup) amanaAddonsGroup.classList.add('hidden');
+            southernMarinaGroup.classList.add('hidden');
+            if (packageGroup) packageGroup.classList.add('hidden');
+            if (specialRequestsGroup) specialRequestsGroup.classList.remove('hidden');
         } else if (vessel === 'large-yacht' || vessel === 'aqua') {
             yachtHoursGroup.classList.remove('hidden');
             if (babyYachtOptions) babyYachtOptions.classList.add('hidden');
@@ -786,16 +875,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const yachtHoursLabelDefault = yachtHoursLabel ? yachtHoursLabel.innerHTML : '';
     function updateYachtHours() {
         const vessel = vesselTypeSelect.value;
-        if (!yachtHoursInput || (vessel !== 'large-yacht' && vessel !== 'aqua')) return;
-        const minHrs = vessel === 'aqua' ? 3 : 2;
+        const ny = (newYachts[vessel] && newYachts[vessel].hourly) ? newYachts[vessel] : null;
+        if (!yachtHoursInput || (vessel !== 'large-yacht' && vessel !== 'aqua' && !ny)) return;
+        let minHrs = vessel === 'aqua' ? 3 : 2;
+        let maxHrs = 12;
+        if (ny) {
+            const creek = tripTypeSelect.value === 'creek-hourly';
+            minHrs = creek ? ny.creekMin : ny.islandMin;
+            maxHrs = creek ? 6 : 12;
+        }
         yachtHoursInput.min = String(minHrs);
-        if (parseFloat(yachtHoursInput.value) < minHrs) {
-            yachtHoursInput.value = String(minHrs);
-            if (yachtHoursVal) yachtHoursVal.textContent = String(minHrs);
+        yachtHoursInput.max = String(maxHrs);
+        const curHrs = parseFloat(yachtHoursInput.value);
+        if (curHrs < minHrs || curHrs > maxHrs) {
+            const v = String(curHrs < minHrs ? minHrs : maxHrs);
+            yachtHoursInput.value = v;
+            if (yachtHoursVal) yachtHoursVal.textContent = v;
         }
         if (yachtHoursLabel) {
             const isEn = document.documentElement.lang === 'en';
-            yachtHoursLabel.innerHTML = vessel === 'aqua'
+            const minAr = minHrs === 1 ? 'ساعة' : minHrs === 2 ? 'ساعتين' : `${minHrs} ساعات`;
+            yachtHoursLabel.innerHTML = ny
+                ? (isEn ? `<i class="fa-solid fa-clock"></i> Trip Hours (Min. ${minHrs} ${minHrs === 1 ? 'Hour' : 'Hours'})` : `<i class="fa-solid fa-clock"></i> عدد ساعات الرحلة (${minAr} كحد أدنى)`)
+                : vessel === 'aqua'
                 ? (isEn ? '<i class="fa-solid fa-clock"></i> Creek Cruise Hours (Min. 3 Hours)' : '<i class="fa-solid fa-clock"></i> عدد ساعات رحلة الخور (3 ساعات كحد أدنى)')
                 : yachtHoursLabelDefault;
         }
@@ -825,6 +927,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 maxGuests = 35;
                 maxGuestsLabel = '35 شخصاً (الحد الأقصى للرحلة)';
             }
+        } else if (newYachts[vessel] && newYachts[vessel].maxCreek && tripId === 'creek-hourly') {
+            maxGuests = newYachts[vessel].maxCreek;
+            maxGuestsLabel = `${maxGuests} شخصاً (رحلات الخور)`;
         } else if (vessel === 'orca-7' && tripId === 'sport-fishing') {
             maxGuests = 6;
             maxGuestsLabel = '6 أشخاص (صيد رياضي)';
@@ -864,6 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateAmanaAddons();
         updateOrca7Addons();
         updateYachtHours();
+        updateNewYachtAddons();
 
         const vessel = vesselTypeSelect.value;
         const tripId = tripTypeSelect.value;
@@ -883,7 +989,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectedTrip) return;
 
         // 1. Base cost & weekend extra calculations
-        if (vessel === 'aqua') {
+        if (newYachts[vessel] && newYachts[vessel].hourly) {
+            const y = newYachts[vessel];
+            const minHrs = tripId === 'creek-hourly' ? y.creekMin : y.islandMin;
+            const hrs = Math.max(minHrs, parseFloat(yachtHoursInput.value));
+            basePrice = y.hourly * hrs + (tripId.startsWith('abu-tair') ? y.abuTairAdd : 0);
+            durationText = hrs === 1 ? 'ساعة' : `${hrs} ساعات`;
+        }
+        else if ((vessel === 'fares-777' || vessel === 'my-lady') && tripId !== 'creek') {
+            const y = newYachts[vessel];
+            basePrice = (day === 'weekend') ? selectedTrip.basePriceWeekend : selectedTrip.basePriceWeekday;
+            durationText = '6 ساعات';
+            if (guests > y.baseGuests) {
+                guestExtra += (guests - y.baseGuests) * y.extraGuest;
+            }
+        }
+        else if (vessel === 'aqua') {
             if (tripId === 'creek-hourly') {
                 const hrs = Math.max(3, parseFloat(yachtHoursInput.value));
                 basePrice = 6500 * hrs;
@@ -907,31 +1028,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Calculate base price dynamically using getCreekPrice helper
             basePrice = getCreekPrice(vessel, creekHrs, day);
 
-            if (vessel === 'nardo' || vessel === 'tam' || vessel === 'barbaros' || vessel === 'orca-7' || jetBoatCreekRates[vessel] || amanaCreekRates[vessel]) {
-                // Flat creek tour rate covering full capacity
-                guestExtra = 0;
-            }
-            else if (vessel.startsWith('baby-yacht')) {
-                // Extra guests above 6 -> 100 SAR per person
-                if (guests > 6) {
-                    guestExtra += (guests - 6) * 100;
-                }
-            } 
-            else if (vessel === 'al-ameed' || largeBoatAliases.includes(vessel)) {
-                // Extra guests above 6 -> 100 SAR per person
-                if (guests > 6) {
-                    guestExtra += (guests - 6) * 100;
-                }
-            }
-            else {
-                // Seven series, Shaheen, Bahr, Al-Noor: base covers 6 guests
-                // Norseen and other regular boats: base covers 7 guests
-                // Extra guests above the base -> 100 SAR per person
-                const creekBaseGuests = (vessel === 'seven-boat' || sevenAliases.includes(vessel)) ? 6 : 7;
-                if (guests > creekBaseGuests) {
-                    guestExtra += (guests - creekBaseGuests) * 100;
-                }
-            }
+            // Creek tours are a flat boat price: no extra-guest fees on any boat
+            guestExtra = 0;
         }
         else if (vessel === 'orca-7') {
             basePrice = selectedTrip.basePriceWeekday;
@@ -943,6 +1041,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const extraHrs = (orcaExtraHoursSelect && orca7AllowsExtraHours(tripId)) ? parseInt(orcaExtraHoursSelect.value) || 0 : 0;
             guestExtra += extraHrs * orca7.extraHour;
+            if (orca7.fishingTrips.includes(tripId) && orcaSwimSelect && orcaSwimSelect.value === 'yes') {
+                guestExtra += orca7.swim;
+            }
             durationText = `${selectedTrip.duration + extraHrs} ساعات`;
         }
         else if (jetBoatCreekRates[vessel]) {
@@ -953,7 +1054,8 @@ document.addEventListener('DOMContentLoaded', () => {
             durationText = '6 ساعات';
         }
         else if (vessel === 'barbaros') {
-            if (tripId === 'bayadah-pkg1') {
+            const pkgTrip = tripId.replace('khor-saud', 'bayadah'); // Khor Saud = Bayadah price
+            if (pkgTrip === 'bayadah-pkg1') {
                 if (guests <= 6) basePrice = 1980;
                 else if (guests <= 9) basePrice = 2480;
                 else basePrice = 2980;
@@ -963,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 else if (guests <= 9) basePrice = 2780;
                 else basePrice = 3280;
                 durationText = '6 ساعات (صباحية 6-12 أو مسائية 1-7)';
-            } else if (tripId === 'bayadah-pkg2') {
+            } else if (pkgTrip === 'bayadah-pkg2') {
                 if (guests <= 6) basePrice = 2980;
                 else if (guests <= 8) basePrice = 3480;
                 else basePrice = 3980;
@@ -1027,7 +1129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         else if (vessel === 'mori') {
-            // Price covers up to 10 guests, +150 SAR per extra guest (max 15)
+            // Price covers up to 10 guests, +150 SAR per extra guest (max 18)
             basePrice = (tripId === 'abu-tair-6') ? 7480 : 6980;
             durationText = '6 ساعات';
             if (guests > 10) {
@@ -1035,10 +1137,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         else if (amanaTierBoats[vessel]) {
-            const tier = amanaBayadahTiers.find(t => guests <= t[0]) || amanaBayadahTiers[amanaBayadahTiers.length - 1];
-            basePrice = tier[1] + (tripId === 'abu-tair-6' ? 300 : 0);
+            const flat = amanaFlatPrices[vessel];
+            if (flat) {
+                basePrice = (tripId === 'abu-tair-6') ? flat.abuTair : flat.bayadah;
+            } else {
+                const tier = amanaBayadahTiers.find(t => guests <= t[0]) || amanaBayadahTiers[amanaBayadahTiers.length - 1];
+                basePrice = tier[1] + (tripId === 'abu-tair-6' ? 300 : 0);
+            }
             durationText = '6 ساعات';
-            if (day === 'weekend') {
+            if (day === 'weekend' && !flat) {
                 weekendExtra = 200;
             }
             if (addTowSelect && addTowSelect.value === 'yes') {
@@ -1102,13 +1209,21 @@ document.addEventListener('DOMContentLoaded', () => {
             guestExtra += decorPrices[vessel];
         }
 
+        // New yachts add-ons
+        if (newYachtJetSki(vessel, tripId) && yachtJetSkiSelect && yachtJetSkiSelect.value === 'yes') {
+            guestExtra += newYachts[vessel].jetSki;
+        }
+        if (newYachts[vessel] && newYachts[vessel].decor && yachtDecorSelect && yachtDecorSelect.value === 'yes') {
+            guestExtra += newYachts[vessel].decor;
+        }
+
         // Orca 7 party package (decoration only, or decoration + cake + drinks)
         if (vessel === 'orca-7' && orcaPartySelect && orca7PartyPrices[orcaPartySelect.value]) {
             guestExtra += orca7PartyPrices[orcaPartySelect.value];
         }
 
         // 2. VIP & VVIP Package additions (if not large-yacht, not southern boats, not Al-Amana boats, not nardo, not tam, not barbaros, not orca-7/jet boats)
-        if (vessel !== 'large-yacht' && vessel !== 'aqua' && vessel !== 'boat-51' && !amanaCreekRates[vessel] && vessel !== 'nardo' && vessel !== 'tam' && vessel !== 'barbaros' && vessel !== 'orca-7' && !jetBoatCreekRates[vessel] && !southernBoatAliases.includes(vessel)) {
+        if (vessel !== 'large-yacht' && vessel !== 'aqua' && vessel !== 'boat-51' && !amanaCreekRates[vessel] && vessel !== 'nardo' && vessel !== 'tam' && vessel !== 'barbaros' && vessel !== 'orca-7' && !jetBoatCreekRates[vessel] && !southernBoatAliases.includes(vessel) && !newYachts[vessel]) {
             if (pkg === 'vip') {
                 packageExtra = 300;
             } else if (pkg === 'vvip') {
@@ -1190,7 +1305,7 @@ const vesselDisplayNamesEn = {
     'large-yacht': 'Royal Luxury Yacht',
     'aqua': 'Aqua Luxury Yacht',
     'baby-yacht-ambassador': 'Baby Yacht Ambassador',
-    'baby-yacht-orax-40': 'Baby Yacht Orax 40',
+    'baby-yacht-orax-40': 'Baby Yacht Oryx 40',
     'al-jawhari': 'Al-Jawhari VIP Yacht',
     'mori': 'Moorie VIP Yacht',
     'atlas': 'Atlas Wa Bas Yacht',
@@ -1214,6 +1329,13 @@ const vesselDisplayNamesEn = {
     'ghazal-obhur': 'Ghazal Obhur Boat (Southern Marinas)',
     'bin-shuraiq': 'Bin Shuraiq Boat (Southern Marinas)',
     'shawq-al-layl': 'Shawq Al-Layl Boat (Southern Marinas)',
+    'fares-777': 'Baby Yacht Fares 777',
+    'my-lady': 'Mini Yacht My Lady',
+    'asr-al-bihar': 'Asr Al-Bihar Yacht',
+    'dolphin': 'Dolphin Yacht',
+    'hyper-elite': 'Hyper Elite Yacht',
+    'sea-ray': 'Sea Ray Yacht',
+    'casa': 'Casa Yacht',
     'individual': 'Shared Individual Seat Trips'
 };
 
@@ -1233,12 +1355,12 @@ const tripNamesEn = {
     'fishing-8': 'Deep-Sea Fishing (8 Hours)',
     'fishing-10': 'Deep-Sea Fishing (10 Hours)',
     'fishing-12': 'Deep-Sea Fishing (12 Hours)',
-    'creek': 'Obhur Creek Sightseeing Tour (0.5 – 2 Hours)',
+    'creek': 'Obhur Creek Sightseeing Tour (0.5 – 6 Hours)',
     'mix': 'Fishing & Bayadah Island Mix (10-12 Hours)',
     'fishing': 'Deep-Sea Fishing Trip (10-12 Hours)',
     'trolling': 'Trolling Fishing Cruise (6 Hours)',
     'sport-fishing': 'Sport Fishing (6 Hours)',
-    'khor-saud': 'Khor Saud Cruise (6 Hours - 1,750 SAR)',
+    'khor-saud': 'Khor Saud Cruise (6 Hours)',
     'bayadah-6': 'Bayadah Island Cruise (6 Hours)',
     'abu-tair-6': 'Abu Tair Island Cruise (6 Hours)',
     'bayadah-9': 'Bayadah Island Extended Cruise (9 Hours)',
@@ -1253,7 +1375,7 @@ const vesselDisplayNames = {
         'tam': 'يخت تام الفاخر (11 شخص)',
         'barbaros': 'قارب بارباروسا VIP (نادي الأمانة)',
         'al-jawhari': 'يخت الجوهري (11 شخص)',
-        'mori': 'يخت موري VIP (15 شخص)',
+        'mori': 'يخت موري VIP (18 شخص)',
         'atlas': 'يخت أطلس وبس (11 شخص)',
         'jood-007': 'بيبي يخت جود 007 (11 شخص)',
         'speed-al-jawhari': 'سبيد بوت الجوهري',
@@ -1263,7 +1385,7 @@ const vesselDisplayNames = {
         'qimat-al-fawz-pentos': 'يخت بينتوس VIP (مرسى الأحلام)',
         'qimat-al-fawz': 'قارب قمة الفوز (موديل 2025)',
         'baby-yacht-ambassador': 'بيبي يخت امباسادور 36 قدم',
-        'baby-yacht-orax-40': 'بيبي يخت اوراكس 40 قدم',
+        'baby-yacht-orax-40': 'بيبي يخت اوريكس 40 قدم',
         'large-yacht': 'اليخت الكبير الفاخر (30 شخص)',
         'aqua': 'يخت أكوا الفاخر (حتى 70 شخصاً)',
         'al-ameed': 'قارب العميد (11 شخص)',
@@ -1278,6 +1400,13 @@ const vesselDisplayNames = {
         'ghazal-obhur': 'قارب غزال أبحر (جنوب جدة)',
         'bin-shuraiq': 'قارب بن شريق (جنوب جدة)',
         'shawq-al-layl': 'قارب شوق الليل (جنوب جدة)',
+        'fares-777': 'بيبي يخت فارس 777 (11 شخص)',
+        'my-lady': 'ميني يخت ماي ليدي (11 شخص)',
+        'asr-al-bihar': 'يخت أسر البحار (14 شخص)',
+        'dolphin': 'يخت دولفين',
+        'hyper-elite': 'يخت هايبر إليت (حتى 170 شخصاً)',
+        'sea-ray': 'يخت سيراي (17 شخص)',
+        'casa': 'يخت كازا (18 شخص، 30 في الخور)',
         'individual': 'رحلات المقاعد الفردية المشتركة'
     };
 
@@ -1341,7 +1470,7 @@ const vesselDisplayNames = {
                 customDetails += isEn ? `\n📍 Departure Marina: *Marsa Al Ahlam*` : `\n📍 مرسى الانطلاق: *مرسى الأحلام*`;
             } else if (vessel === 'aqua') {
                 customDetails += isEn ? `\n📍 Departure Marina: *Al-Lulua (Pearl) Marina*` : `\n📍 مرسى الانطلاق: *مرسى اللؤلؤة*`;
-            } else if (vessel === 'yamaha-jet') {
+            } else if (vessel === 'yamaha-jet' || newYachts[vessel]) {
                 // Marina is confirmed with the customer on WhatsApp
             } else if (vessel === 'boat-51' || southernBoatAliases.includes(vessel)) {
                 customDetails += isEn ? `\n📍 Departure Marina: *${southernMarinaSelect.options[southernMarinaSelect.selectedIndex].text}*` : `\n📍 مرسى الانطلاق: *${southernMarinaSelect.options[southernMarinaSelect.selectedIndex].text}*`;
@@ -1407,6 +1536,11 @@ const vesselDisplayNames = {
 ⏱ Extra Hours: *${extraHrs} (+${extraHrs * orca7.extraHour} SAR)*` : `
 ⏱ ساعات إضافية: *${extraHrs} (+${extraHrs * orca7.extraHour} ريال)*`;
                     }
+                    if (orca7.fishingTrips.includes(tripId) && orcaSwimSelect && orcaSwimSelect.value === 'yes') {
+                        customDetails += isEn ? `
+🏊 Swimming: *Yes (+${orca7.swim} SAR)*` : `
+🏊 السباحة: *نعم (+${orca7.swim} ريال)*`;
+                    }
                     if (orcaPartySelect && orca7PartyPrices[orcaPartySelect.value]) {
                         const partyName = orcaPartySelect.options[orcaPartySelect.selectedIndex].text;
                         customDetails += isEn ? `
@@ -1418,6 +1552,24 @@ const vesselDisplayNames = {
                     customDetails += isEn ? `
 ✨ Special Requests: *${specialRequestsInput.value.trim()}*` : `
 ✨ طلبات خاصة: *${specialRequestsInput.value.trim()}*`;
+                }
+            }
+
+            // New yachts custom details
+            if (newYachts[vessel]) {
+                packageLine = '';
+                if (newYachts[vessel].hourly) {
+                    customDetails += isEn ? `\n⏱ Requested Hours: *${yachtHoursInput.value}*` : `\n⏱ الساعات المطلوبة: *${yachtHoursInput.value}*`;
+                }
+                if (newYachtJetSki(vessel, tripId) && yachtJetSkiSelect && yachtJetSkiSelect.value === 'yes') {
+                    customDetails += isEn ? `\n🚤 Jet Ski: *Yes (+${newYachts[vessel].jetSki} SAR)*` : `\n🚤 جت سكي: *نعم (+${newYachts[vessel].jetSki} ريال)*`;
+                }
+                if (newYachts[vessel].decor && yachtDecorSelect && yachtDecorSelect.value === 'yes') {
+                    const dy = newYachts[vessel];
+                    customDetails += isEn ? `\n🎈 ${dy.decorLabelEn || 'Party Decoration (cake & drinks)'}: *Yes (+${fmt(dy.decor)} SAR)*` : `\n🎈 ${dy.decorLabel || 'تزيين الحفلة (شامل كيك ومشروبات)'}: *نعم (+${fmt(dy.decor)} ريال)*`;
+                }
+                if (specialRequestsInput && specialRequestsInput.value.trim() !== '') {
+                    customDetails += isEn ? `\n✨ Special Requests: *${specialRequestsInput.value.trim()}*` : `\n✨ طلبات خاصة: *${specialRequestsInput.value.trim()}*`;
                 }
             }
 
@@ -1506,7 +1658,7 @@ const vesselDisplayNames = {
     }
 
     // Al-Amana and Orca 7 add-ons
-    [addDecorSelect, addTowSelect, addScooterSelect, orcaExtraHoursSelect, orcaPartySelect].forEach(sel => {
+    [addDecorSelect, addTowSelect, addScooterSelect, orcaExtraHoursSelect, orcaPartySelect, orcaSwimSelect, yachtJetSkiSelect, yachtDecorSelect].forEach(sel => {
         if (sel) sel.addEventListener('change', calculatePrice);
     });
 
@@ -1588,7 +1740,7 @@ const vesselDisplayNames = {
             if (selectedVesselTitle) selectedVesselTitle.textContent = 'رحلات المقاعد الفردية المشتركة';
             if (vesselBannerIcon) vesselBannerIcon.className = 'fa-solid fa-users';
         } else {
-            const activeVessel = vesselId || 'qimat-al-fawz-pentos';
+            const activeVessel = vesselId || 'orca-7';
             if (bookingModeInput) bookingModeInput.value = 'group';
             if (vesselTypeInput) vesselTypeInput.value = activeVessel;
             if (groupBookingForm) groupBookingForm.classList.remove('hidden');
@@ -1761,6 +1913,13 @@ window.toggleExpand = toggleExpand;
 const fleetDetailsData = {
     "aqua": { "key": "aqua", "name": "يخت أكوا الفاخر", "detailLink": "boats/aqua", "calcVessel": "aqua" },
     "mori": { "key": "mori", "name": "يخت موري VIP", "detailLink": "boats/mori", "calcVessel": "mori" },
+    "fares-777": { "key": "fares-777", "name": "بيبي يخت فارس 777", "detailLink": "boats/fares-777", "calcVessel": "fares-777" },
+    "my-lady": { "key": "my-lady", "name": "ميني يخت ماي ليدي", "detailLink": "boats/my-lady", "calcVessel": "my-lady" },
+    "asr-al-bihar": { "key": "asr-al-bihar", "name": "يخت أسر البحار", "detailLink": "boats/asr-al-bihar", "calcVessel": "asr-al-bihar" },
+    "dolphin": { "key": "dolphin", "name": "يخت دولفين", "detailLink": "boats/dolphin", "calcVessel": "dolphin" },
+    "hyper-elite": { "key": "hyper-elite", "name": "يخت هايبر إليت", "detailLink": "boats/hyper-elite", "calcVessel": "hyper-elite" },
+    "sea-ray": { "key": "sea-ray", "name": "يخت سيراي", "detailLink": "boats/sea-ray", "calcVessel": "sea-ray" },
+    "casa": { "key": "casa", "name": "يخت كازا", "detailLink": "boats/casa", "calcVessel": "casa" },
     "atlas": { "key": "atlas", "name": "يخت أطلس وبس", "detailLink": "boats/atlas", "calcVessel": "atlas" },
     "jood-007": { "key": "jood-007", "name": "بيبي يخت جود 007", "detailLink": "boats/jood-007", "calcVessel": "jood-007" },
     "speed-al-jawhari": { "key": "speed-al-jawhari", "name": "سبيد بوت الجوهري", "detailLink": "boats/speed-al-jawhari", "calcVessel": "speed-al-jawhari" },
@@ -1886,7 +2045,7 @@ const fleetDetailsData = {
                 "text": "غرفة نوم متكاملة وجلسات واسعة أمامية وخلفية"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> أسعار وباقات يخت بينتوس VIP (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 ريال أسبوع | 2,180 ريال ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,280 ريال أسبوع | 2,480 ريال ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1980 | 8س: 2280 | 10س: 2480 | 12س: 2680 ريال (+200 ريال بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,980 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 450 ريال | نصف ساعة 250 ريال (بدون زيادة ويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>250 – 450 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/Beneteau\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('qimat-al-fawz-pentos')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/Beneteau')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> أسعار وباقات يخت بينتوس VIP (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 ريال أسبوع | 2,180 ريال ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,280 ريال أسبوع | 2,480 ريال ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1980 | 8س: 2280 | 10س: 2480 | 12س: 2680 ريال (+200 ريال بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,980 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 450 ريال | نصف ساعة 250 ريال (بدون زيادة ويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>250 – 450 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/Beneteau\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('qimat-al-fawz-pentos')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/Beneteau')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -1929,7 +2088,7 @@ const fleetDetailsData = {
         "featureIcon": "fa-solid fa-couch",
         "startingPrice": "350",
         "priceUnit": "ر.س / ساعة",
-        "priceSubtext": "أو 1,280 ر.س لجزيرة بياضة (6س)",
+        "priceSubtext": "أو 1,480 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
             "رحلاتنا تنقلك إلى عالم من الرفاهية والخصوصية في قلب البحر مع قارب قمة الفوز المتميز بخصائصه المحدثة."
         ],
@@ -1947,7 +2106,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر (جدة)"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/qimat-al-fawz\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('qimat-al-fawz')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/qimat-al-fawz')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,480 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1580 | 8س: 1780 | 10س: 1980 | 12س: 2180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/qimat-al-fawz\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('qimat-al-fawz')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/qimat-al-fawz')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2012,7 +2171,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: نادي الأمانة لليخوت — أبحر الجنوبية"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> باقات وأسعار رحلات ناردو</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة بياضة (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">5-7 ضيوف: 3,680 ريال | 7-14 ضيفاً: 3,980 ريال (+300 ريال بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>3,680 – 3,980 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">نفس باقات بياضة بإضافة 300 ريال (5-7: 3,980 | 7-14: 4,280 ريال) (+300 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>3,980 – 4,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">الساعة الأولى: 680 ريال | كل ساعة إضافية: 580 ريال (لا تعديل عليها)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>680 ريال / أول ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/nardo\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('nardo')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/nardo')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> باقات وأسعار رحلات ناردو</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة بياضة أو خور سعود (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">5-7 ضيوف: 3,680 ريال | 7-14 ضيفاً: 3,980 ريال (+300 ريال بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>3,680 – 3,980 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">نفس باقات بياضة بإضافة 300 ريال (5-7: 3,980 | 7-14: 4,280 ريال) (+300 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>3,980 – 4,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">الساعة الأولى: 680 ريال | كل ساعة إضافية: 580 ريال (لا تعديل عليها)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>680 ريال / أول ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/nardo\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('nardo')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/nardo')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2053,7 +2212,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: نادي الأمانة لليخوت — أبحر الجنوبية"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> باقات وأسعار رحلات تام</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة بياضة (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">5-6 ضيوف: 1,880 ريال | 7-10 ضيوف: 2,280 ريال (+200 ريال بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>1,880 – 2,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">نفس باقات بياضة بإضافة 200 ريال (5-6: 2,080 | 7-10: 2,480 ريال) (+200 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,080 – 2,480 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">الساعة الأولى: 460 ريال | كل ساعة إضافية: 430 ريال (لا تعديل عليها)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>460 ريال / أول ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/tam\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('tam')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/tam')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> باقات وأسعار رحلات تام</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة بياضة أو خور سعود (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">5-6 ضيوف: 1,880 ريال | 7-10 ضيوف: 2,280 ريال (+200 ريال بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>1,880 – 2,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">نفس باقات بياضة بإضافة 200 ريال (5-6: 2,080 | 7-10: 2,480 ريال) (+200 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,080 – 2,480 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">الساعة الأولى: 460 ريال | كل ساعة إضافية: 430 ريال (لا تعديل عليها)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>460 ريال / أول ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/tam\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('tam')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/tam')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2074,7 +2233,7 @@ const fleetDetailsData = {
         "marina": "مرسى البحر الأحمر",
         "keyFeature": "صالون مكيف وغرفة نوم ومطبخ",
         "featureIcon": "fa-solid fa-couch",
-        "startingPrice": "580",
+        "startingPrice": "680",
         "priceUnit": "ر.س / ساعة",
         "priceSubtext": "أو 1,980 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
@@ -2090,7 +2249,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> أسعار الرحلات الحصرية</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 أسبوع | 2,280 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">صيد ترولنق (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,180 أسبوع | 2,480 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">جولة استمتاع داخل الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>580 ريال/ساعة | 280 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-ambassador\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-ambassador')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-ambassador')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> أسعار الرحلات الحصرية</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 أسبوع | 2,280 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">صيد ترولنق (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,180 أسبوع | 2,480 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">جولة استمتاع داخل الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>680 ريال/ساعة | 396 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-ambassador\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-ambassador')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-ambassador')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2124,14 +2283,14 @@ const fleetDetailsData = {
     },
     "baby-orax-40": {
         "key": "baby-orax-40",
-        "name": "بيبي يخت اوراكس 40 قدم",
+        "name": "بيبي يخت اوريكس 40 قدم",
         "badge": "جديد | 40 قدم",
         "catTag": "بيبي يخت فاخر",
         "capacity": "حتى 10 ضيوف",
         "marina": "مرسى البحر الأحمر",
         "keyFeature": "يخت 40 قدم بتشطيبات راقية",
         "featureIcon": "fa-solid fa-gem",
-        "startingPrice": "680",
+        "startingPrice": "750",
         "priceUnit": "ر.س / ساعة",
         "priceSubtext": "أو 3,080 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
@@ -2147,44 +2306,44 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>3,080 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">استمتاع في الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>680 ريال/ساعة | 350 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-orax-40\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-orax-40')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-orax-40')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>3,080 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">استمتاع في الخور</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>750 ريال/ساعة | 400 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/baby-orax-40\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('baby-yacht-orax-40')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/baby-orax-40')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
                 "src": "images/اوراكس 40 قدم/1.webp",
-                "alt": "اوراكس 40 قدم 1"
+                "alt": "اوريكس 40 قدم 1"
             },
             {
                 "src": "images/اوراكس 40 قدم/2.webp",
-                "alt": "اوراكس 40 قدم 2"
+                "alt": "اوريكس 40 قدم 2"
             },
             {
                 "src": "images/اوراكس 40 قدم/3.webp",
-                "alt": "اوراكس 40 قدم 3"
+                "alt": "اوريكس 40 قدم 3"
             },
             {
                 "src": "images/اوراكس 40 قدم/4.webp",
-                "alt": "اوراكس 40 قدم 4"
+                "alt": "اوريكس 40 قدم 4"
             },
             {
                 "src": "images/اوراكس 40 قدم/5.webp",
-                "alt": "اوراكس 40 قدم 5"
+                "alt": "اوريكس 40 قدم 5"
             },
             {
                 "src": "images/اوراكس 40 قدم/6.webp",
-                "alt": "اوراكس 40 قدم 6"
+                "alt": "اوريكس 40 قدم 6"
             },
             {
                 "src": "images/اوراكس 40 قدم/7.webp",
-                "alt": "اوراكس 40 قدم 7"
+                "alt": "اوريكس 40 قدم 7"
             },
             {
                 "src": "images/اوراكس 40 قدم/8.webp",
-                "alt": "اوراكس 40 قدم 8"
+                "alt": "اوريكس 40 قدم 8"
             },
             {
                 "src": "images/اوراكس 40 قدم/9.webp",
-                "alt": "اوراكس 40 قدم 9"
+                "alt": "اوريكس 40 قدم 9"
             }
         ],
         "detailLink": "boats/baby-orax-40",
@@ -2200,9 +2359,9 @@ const fleetDetailsData = {
         "marina": "نادي الأمانة لليخوت",
         "keyFeature": "فخامة وجلسات استرخاء",
         "featureIcon": "fa-solid fa-sun",
-        "startingPrice": "460",
+        "startingPrice": "580",
         "priceUnit": "ر.س / ساعة",
-        "priceSubtext": "أو 1,880 ر.س لجزيرة بياضة (6س)",
+        "priceSubtext": "أو 2,480 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
             "🌟 فخامة وراحة خاصة مع جلسة تشميس أمامية وألعاب مائية بنادي الأمانة لليخوت!",
             "تصميم راقٍ يجمع بين الخصوصية التامة للعائلات والمجموعات، مع ألعاب مائية متنوعة وجلسات تيك مظللة."
@@ -2221,7 +2380,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: نادي الأمانة لليخوت — أبحر الجنوبية"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-tags\" style=\"color: var(--gold);\"></i> باقات وأسعار يخت الجوهري</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">من 5 إلى 6 أشخاص: 1,880 ريال | كل شخص إضافي: 100 ريال حتى 11 ضيفاً (+200 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>1,880 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">إضافة 300 ريال على بياضة (2,180 ريال لـ 5-6 أشخاص) + 100 ريال لكل شخص إضافي (+200 بالويكند)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,180 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 460 ريال | نصف ساعة 230 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>230 – 460 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\" style=\"background: rgba(201,162,39,0.06); margin: 6px -12px -12px -12px; padding: 10px 12px; border-radius: 0 0 var(--radius-md) var(--radius-md);\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\" style=\"color: var(--navy); font-weight: 700;\"><i class=\"fa-solid fa-bolt\" style=\"color: var(--gold);\"></i> إضافة لعبة سحب الموزة (Banana Boat)</span>\r\n                                        <small class=\"weekend-note\">لعبة سحب مائية ممتعة للمجموعة في البحر المفتوح</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+ 250 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-jawhari\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-jawhari')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-jawhari')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-tags\" style=\"color: var(--gold);\"></i> باقات وأسعار يخت الجوهري</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">سعر واحد حتى 11 ضيفاً، بدون زيادة في الويكند</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,480 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span>\r\n                                        <small class=\"weekend-note\">سعر واحد حتى 11 ضيفاً، بدون زيادة في الويكند</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>2,780 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">إضافة ساعات إضافية</span>\r\n                                        <small class=\"weekend-note\">لكل ساعة إضافية 300 ريال، وأقل شيء للإضافة ساعتين</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>300 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور (شرم أبحر)</span>\r\n                                        <small class=\"weekend-note\">580 ريال للساعة</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>580 ريال / ساعة</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\" style=\"background: rgba(201,162,39,0.06); margin: 6px -12px -12px -12px; padding: 10px 12px; border-radius: 0 0 var(--radius-md) var(--radius-md);\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\" style=\"color: var(--navy); font-weight: 700;\"><i class=\"fa-solid fa-bolt\" style=\"color: var(--gold);\"></i> إضافة لعبة سحب الموزة (Banana Boat)</span>\r\n                                        <small class=\"weekend-note\">لعبة سحب مائية ممتعة للمجموعة في البحر المفتوح</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+ 250 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-jawhari\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-jawhari')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-jawhari')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2294,7 +2453,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى الأحلام"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات الأساسية (الاقتصادية)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,480 أسبوع | 1,780 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 أسبوع | 2,080 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة مكس (بياضة + صيد - 6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,950 أسبوع | 2,250 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة صيد فقط (12 أسبوع / 10 ويكند)</span><small class=\"weekend-note\">لا تغيير في مدة أو سعر رحلة الصيد</small></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 أسبوع | 2,080 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">الإضافات</span>\r\n                                        <small class=\"weekend-note\">كل إضافة ساعة جديدة: 150 ريال | كل إضافة شخص بعد 6 أشخاص: 100 ريال (باستثناء رحلة الصيد)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>150 ر.س/ساعة | 80 ر.س/شخص</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة الخور المنفصلة (للساعة)</span>\r\n                                        <small class=\"weekend-note\">رحلة مستقلة تبدأ من 0.5 إلى 2 ساعة</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>380 ريال/ساعة | 250 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-ameed\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-ameed')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-ameed')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات الأساسية (الاقتصادية)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,480 أسبوع | 1,780 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 أسبوع | 2,080 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة مكس (بياضة + صيد - 6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,950 أسبوع | 2,250 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة صيد فقط (12 أسبوع / 10 ويكند)</span><small class=\"weekend-note\">لا تغيير في مدة أو سعر رحلة الصيد</small></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 أسبوع | 2,080 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">الإضافات</span>\r\n                                        <small class=\"weekend-note\">كل إضافة ساعة جديدة: 150 ريال | كل إضافة شخص بعد 6 أشخاص: 100 ريال (باستثناء رحلة الصيد)</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>150 ر.س/ساعة | 80 ر.س/شخص</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة الخور المنفصلة (للساعة)</span>\r\n                                        <small class=\"weekend-note\">رحلة مستقلة تبدأ من 0.5 إلى 2 ساعة</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>380 ريال/ساعة | 250 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-ameed\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-ameed')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-ameed')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2343,7 +2502,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى الأحلام"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات الأساسية (الاقتصادية)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 أسبوع | 1,980 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة صيد (8 / 10 / 12 ساعة)</span></div>\r\n                                    <div class=\"trip-price\">\r\n                                        <small class=\"weekend-note\">8ساعات: 2080 أسبوع / 2280 ويكند</small><br>\r\n                                        <small class=\"weekend-note\">10ساعات: 2280 أسبوع / 2480 ويكند</small><br>\r\n                                        <small class=\"weekend-note\">12ساعة: 2480 أسبوع / 2680 ويكند</small>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة المميز VIP (+300 ريال)</span>\r\n                                        <small class=\"weekend-note\">تشمل ألعاب سحب بياضة وطعم صيد طبيعي</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+300 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة مميز بلس VVIP (+350 ريال)</span>\r\n                                        <small class=\"weekend-note\">VIP + مشروبات باردة ومأكولات خفيفة وعدة صيد وتصوير GoPro</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+350 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة الخور المنفصلة (للساعة)</span>\r\n                                        <small class=\"weekend-note\">رحلة مستقلة تبدأ من 0.5 إلى 2 ساعة</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>480 ريال/ساعة | 250 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/norseen-large\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('norseen-large')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/norseen-large')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات الأساسية (الاقتصادية)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 أسبوع | 1,980 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة صيد (8 / 10 / 12 ساعة)</span></div>\r\n                                    <div class=\"trip-price\">\r\n                                        <small class=\"weekend-note\">8ساعات: 2080 أسبوع / 2280 ويكند</small><br>\r\n                                        <small class=\"weekend-note\">10ساعات: 2280 أسبوع / 2480 ويكند</small><br>\r\n                                        <small class=\"weekend-note\">12ساعة: 2480 أسبوع / 2680 ويكند</small>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة المميز VIP (+300 ريال)</span>\r\n                                        <small class=\"weekend-note\">تشمل ألعاب سحب بياضة وطعم صيد طبيعي</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+300 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">باقة مميز بلس VVIP (+350 ريال)</span>\r\n                                        <small class=\"weekend-note\">VIP + مشروبات باردة ومأكولات خفيفة وعدة صيد وتصوير GoPro</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>+350 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلة الخور المنفصلة (للساعة)</span>\r\n                                        <small class=\"weekend-note\">رحلة مستقلة تبدأ من 0.5 إلى 2 ساعة</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>480 ريال/ساعة | 250 لنصف ساعة</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/norseen-large\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('norseen-large')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/norseen-large')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2477,7 +2636,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/seven-1\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('seven-boat')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/seven-1')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/seven-1\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('seven-boat')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/seven-1')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2518,7 +2677,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/seven-2\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('seven-boat-2')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/seven-2')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/seven-2\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('seven-boat-2')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/seven-2')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2567,7 +2726,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/seven-3\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('seven-boat-3')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/seven-3')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/seven-3\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('seven-boat-3')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/seven-3')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2594,7 +2753,7 @@ const fleetDetailsData = {
         "featureIcon": "fa-solid fa-gauge-high",
         "startingPrice": "350",
         "priceUnit": "ر.س / ساعة",
-        "priceSubtext": "أو 1,280 ر.س لجزيرة بياضة (6س)",
+        "priceSubtext": "أو 1,480 ر.س لجزيرة بياضة (6س)",
         "descriptions": [
             "قارب صيد ونزهة مجهز ومميز للسباحة في بياضة والصيد وقضاء أجمل الأوقات."
         ],
@@ -2612,7 +2771,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/shaheen\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('shaheen')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/shaheen')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,480 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,780 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1580 | 8س: 1780 | 10س: 1980 | 12س: 2180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/shaheen\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('shaheen')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/shaheen')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2665,7 +2824,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/bahr\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('bahr')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/bahr')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/bahr\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('bahr')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/bahr')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -2730,7 +2889,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-noor-al-azraq\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-noor-al-azraq')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-noor-al-azraq')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الرحلات والأسعار (شاملة 6 أشخاص)</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة بياضة أو خور سعود (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,280 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">رحلة جزيرة أبو طير (6 ساعات)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,580 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">رحلات الصيد (6 / 8 / 10 / 12 ساعة)</span>\r\n                                        <small class=\"weekend-note\">6س: 1380 | 8س: 1580 | 10س: 1780 | 12س: 1980 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>تبدأ من 1,380 ريال</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\">\r\n                                        <span class=\"trip-name\">جولات الخور / شرم أبحر</span>\r\n                                        <small class=\"weekend-note\">ساعة كاملة 350 ريال | نصف ساعة 180 ريال</small>\r\n                                    </div>\r\n                                    <div class=\"trip-price\"><strong>180 – 350 ريال</strong></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/al-noor-al-azraq\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('al-noor-al-azraq')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/al-noor-al-azraq')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3000,7 +3159,7 @@ const fleetDetailsData = {
             },
             {
                 "src": "images/اوراكس 40 قدم/1.webp",
-                "alt": "بيبي يخت اوراكس 40"
+                "alt": "بيبي يخت اوريكس 40"
             },
             {
                 "src": "images/الجوهري/1.webp",
@@ -3093,6 +3252,13 @@ const fleetDetailsData = {
 const fleetDetailsDataEn = {
     "aqua": { "key": "aqua", "name": "Aqua Luxury Yacht", "detailLink": "boats/aqua", "calcVessel": "aqua" },
     "mori": { "key": "mori", "name": "Moorie VIP Yacht", "detailLink": "boats/mori", "calcVessel": "mori" },
+    "fares-777": { "key": "fares-777", "name": "Baby Yacht Fares 777", "detailLink": "boats/fares-777", "calcVessel": "fares-777" },
+    "my-lady": { "key": "my-lady", "name": "Mini Yacht My Lady", "detailLink": "boats/my-lady", "calcVessel": "my-lady" },
+    "asr-al-bihar": { "key": "asr-al-bihar", "name": "Asr Al-Bihar Yacht", "detailLink": "boats/asr-al-bihar", "calcVessel": "asr-al-bihar" },
+    "dolphin": { "key": "dolphin", "name": "Dolphin Yacht", "detailLink": "boats/dolphin", "calcVessel": "dolphin" },
+    "hyper-elite": { "key": "hyper-elite", "name": "Hyper Elite Yacht", "detailLink": "boats/hyper-elite", "calcVessel": "hyper-elite" },
+    "sea-ray": { "key": "sea-ray", "name": "Sea Ray Yacht", "detailLink": "boats/sea-ray", "calcVessel": "sea-ray" },
+    "casa": { "key": "casa", "name": "Casa Yacht", "detailLink": "boats/casa", "calcVessel": "casa" },
     "atlas": { "key": "atlas", "name": "Atlas Wa Bas Yacht", "detailLink": "boats/atlas", "calcVessel": "atlas" },
     "jood-007": { "key": "jood-007", "name": "Baby Yacht Jood 007", "detailLink": "boats/jood-007", "calcVessel": "jood-007" },
     "speed-al-jawhari": { "key": "speed-al-jawhari", "name": "Al-Jawhari Speedboat", "detailLink": "boats/speed-al-jawhari", "calcVessel": "speed-al-jawhari" },
@@ -3115,12 +3281,12 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah (Regular)",
+                "label": "Bayada / Khor Saud (Regular)",
                 "val": "From 1,980 SAR",
                 "icon": "fa-solid fa-compass"
             },
             {
-                "label": "Bayadah (VIP Pkg)",
+                "label": "Bayada / Khor Saud (VIP Pkg)",
                 "val": "From 2,980 SAR",
                 "icon": "fa-solid fa-crown"
             },
@@ -3223,7 +3389,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,980 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3251,7 +3417,7 @@ const fleetDetailsDataEn = {
                 "text": "Cabin Amenities: Master bedroom, private restroom, and wide bow and aft seating areas."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Pentos VIP Yacht Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,980 SAR Wkday | 2,180 SAR Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,280 SAR Wkday | 2,480 SAR Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,980 | 8h: 2,280 | 10h: 2,480 | 12h: 2,680 SAR (+200 SAR on weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,980 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour (0.5 – 2 Hours)</span>\n                <small class=\"weekend-note\">Half hour 250 SAR | Full hour 450 SAR (no weekend surcharge)</small>\n            </div>\n            <div class=\"trip-price\"><strong>450 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Pentos VIP Yacht Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,980 SAR Wkday | 2,180 SAR Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,280 SAR Wkday | 2,480 SAR Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,980 | 8h: 2,280 | 10h: 2,480 | 12h: 2,680 SAR (+200 SAR on weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,980 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour (0.5 – 2 Hours)</span>\n                <small class=\"weekend-note\">Half hour 250 SAR | Full hour 450 SAR (no weekend surcharge)</small>\n            </div>\n            <div class=\"trip-price\"><strong>450 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3299,13 +3465,13 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
-                "val": "1,280 SAR",
+                "label": "Bayada / Khor Saud (6h)",
+                "val": "1,480 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
             {
                 "label": "Abu Tair Island (6h)",
-                "val": "1,580 SAR",
+                "val": "1,780 SAR",
                 "icon": "fa-solid fa-compass"
             }
         ],
@@ -3327,7 +3493,7 @@ const fleetDetailsDataEn = {
                 "text": "Sound System: Premium Bluetooth audio system and full sun canopy."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--gold);\"></i> Qimat Al-Fawz Cruise Packages (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--gold);\"></i> Qimat Al-Fawz Cruise Packages (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,480 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,780 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,580 | 8h: 1,780 | 10h: 1,980 | 12h: 2,180 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3379,7 +3545,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "From 3,680 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3407,7 +3573,7 @@ const fleetDetailsDataEn = {
                 "text": "Departure Marina: Al-Amanah Yacht Club (South Obhur)."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Nardo VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">5-7 guests: 3,680 SAR | 7-14 guests: 3,980 SAR (+300 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>3,680 – 3,980 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">Same packages + 300 SAR (5-7: 3,980 | 7-14: 4,280 SAR) (+300 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>3,980 – 4,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Extra Hours Add-on</span>\n                <small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small>\n            </div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">First hour 680 SAR | Additional hours 580 SAR (unchanged)</small>\n            </div>\n            <div class=\"trip-price\"><strong>680 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Nardo VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">5-7 guests: 3,680 SAR | 7-14 guests: 3,980 SAR (+300 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>3,680 – 3,980 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">Same packages + 300 SAR (5-7: 3,980 | 7-14: 4,280 SAR) (+300 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>3,980 – 4,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Extra Hours Add-on</span>\n                <small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small>\n            </div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">First hour 680 SAR | Additional hours 580 SAR (unchanged)</small>\n            </div>\n            <div class=\"trip-price\"><strong>680 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3435,7 +3601,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "From 1,880 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3463,7 +3629,7 @@ const fleetDetailsDataEn = {
                 "text": "Departure Marina: Al-Amanah Yacht Club (South Obhur)."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Tam VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">5-6 guests: 1,880 SAR | 7-10 guests: 2,280 SAR (+200 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,880 – 2,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">Same packages + 200 SAR (5-6: 2,080 | 7-10: 2,480 SAR) (+200 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,080 – 2,480 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Extra Hours Add-on</span>\n                <small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small>\n            </div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">First hour 460 SAR | Additional hours 430 SAR (unchanged)</small>\n            </div>\n            <div class=\"trip-price\"><strong>460 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Tam VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">5-6 guests: 1,880 SAR | 7-10 guests: 2,280 SAR (+200 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,880 – 2,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span>\n                <small class=\"weekend-note\">Same packages + 200 SAR (5-6: 2,080 | 7-10: 2,480 SAR) (+200 SAR weekend)</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,080 – 2,480 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Extra Hours Add-on</span>\n                <small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small>\n            </div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">First hour 460 SAR | Additional hours 430 SAR (unchanged)</small>\n            </div>\n            <div class=\"trip-price\"><strong>460 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3487,11 +3653,11 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise",
-                "val": "580 SAR / hr",
+                "val": "680 SAR / hr (396 half hr)",
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,980 Wkday | 2,280 Wkend",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3514,7 +3680,7 @@ const fleetDetailsDataEn = {
                 "text": "Optional Fresh On-Board BBQ Meal (+600 SAR)."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-ship\" style=\"color: var(--gold);\"></i> Ambassador 36 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,580 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Trolling Fishing Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,180 Wkday | 2,480 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>580 SAR / hr (280 half hr)</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Optional Fresh BBQ Meal Add-on</span></div>\n            <div class=\"trip-price\"><strong>+600 SAR</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-ship\" style=\"color: var(--gold);\"></i> Ambassador 36 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,580 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Trolling Fishing Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,180 Wkday | 2,480 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>680 SAR / hr (396 half hr)</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Optional Fresh BBQ Meal Add-on</span></div>\n            <div class=\"trip-price\"><strong>+600 SAR</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3548,7 +3714,7 @@ const fleetDetailsDataEn = {
     },
     "baby-orax-40": {
         "key": "baby-orax-40",
-        "name": "Baby Yacht Orax (40 FT)",
+        "name": "Baby Yacht Oryx (40 FT)",
         "catTag": "Luxury Baby Yacht",
         "badge": "Brand New 40 FT",
         "capacity": "Up to 10 Guests",
@@ -3558,11 +3724,11 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise",
-                "val": "680 SAR / hr (350 half hr)",
+                "val": "750 SAR / hr (400 half hr)",
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "3,080 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3585,44 +3751,44 @@ const fleetDetailsDataEn = {
                 "text": "Private Restroom and Fresh Water Shower."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gem\" style=\"color: var(--gold);\"></i> Orax 40 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,080 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>680 SAR / hr (350 half hr)</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gem\" style=\"color: var(--gold);\"></i> Oryx 40 FT Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,080 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>3,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>750 SAR / hr (400 half hr)</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
                 "src": "images/اوراكس 40 قدم/1.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 1"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 1"
             },
             {
                 "src": "images/اوراكس 40 قدم/2.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 2"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 2"
             },
             {
                 "src": "images/اوراكس 40 قدم/3.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 3"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 3"
             },
             {
                 "src": "images/اوراكس 40 قدم/4.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 4"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 4"
             },
             {
                 "src": "images/اوراكس 40 قدم/5.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 5"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 5"
             },
             {
                 "src": "images/اوراكس 40 قدم/6.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 6"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 6"
             },
             {
                 "src": "images/اوراكس 40 قدم/7.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 7"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 7"
             },
             {
                 "src": "images/اوراكس 40 قدم/8.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 8"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 8"
             },
             {
                 "src": "images/اوراكس 40 قدم/9.webp",
-                "alt": "Baby Yacht Orax (40 FT) - Photo 9"
+                "alt": "Baby Yacht Oryx (40 FT) - Photo 9"
             }
         ],
         "detailLink": "boats/baby-orax-40",
@@ -3641,17 +3807,17 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise",
-                "val": "460 SAR / hr",
+                "val": "580 SAR / hr",
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
-                "val": "1,880 SAR",
+                "label": "Bayada / Khor Saud (6h)",
+                "val": "2,480 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
             {
                 "label": "Abu Tair Island (6h)",
-                "val": "2,180 SAR",
+                "val": "2,780 SAR",
                 "icon": "fa-solid fa-compass"
             }
         ],
@@ -3672,7 +3838,7 @@ const fleetDetailsDataEn = {
                 "text": "Departure Marina: Al-Amanah Yacht Club (South Obhur)."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Al-Jawhari VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span><small class=\"weekend-note\">5-6 guests: 1,880 SAR | +100 SAR/extra guest up to 11 (+200 SAR weekend)</small></div>\n            <div class=\"trip-price\"><strong>1,880 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span><small class=\"weekend-note\">5-6 guests: 2,180 SAR | +100 SAR/extra guest up to 11 (+200 SAR weekend)</small></div>\n            <div class=\"trip-price\"><strong>2,180 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Extra Hours Add-on</span><small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small></div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>460 SAR / hr (230 half hr)</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Towable Banana Boat Water Toy</span><small class=\"weekend-note\">Available as an add-on in open sea cruises</small></div>\n            <div class=\"trip-price\"><strong>+250 SAR</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-crown\" style=\"color: var(--gold);\"></i> Al-Jawhari VIP Yacht Packages & Rates</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span><small class=\"weekend-note\">One price up to 11 guests, no weekend surcharge</small></div>\n            <div class=\"trip-price\"><strong>2,480 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span><small class=\"weekend-note\">One price up to 11 guests, no weekend surcharge</small></div>\n            <div class=\"trip-price\"><strong>2,780 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Extra Hours Add-on</span><small class=\"weekend-note\">300 SAR per extra hour (minimum 2 hours)</small></div>\n            <div class=\"trip-price\"><strong>300 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>580 SAR / hr</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Towable Banana Boat Water Toy</span><small class=\"weekend-note\">Available as an add-on in open sea cruises</small></div>\n            <div class=\"trip-price\"><strong>+250 SAR</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3732,7 +3898,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,480 Wkday | 1,780 Wkend",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3759,7 +3925,7 @@ const fleetDetailsDataEn = {
                 "text": "Departure Marina: Marsa Al Ahlam."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-users\" style=\"color: var(--navy);\"></i> Al-Ameed Group Boat Packages (6 Hours / Fishing 12h-10h)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,480 Wkday | 1,780 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,780 Wkday | 2,080 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Fishing & Bayadah Combo (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,950 Wkday | 2,250 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Deep-Sea Fishing Only (12h Wkday / 10h Wkend)</span><small class=\"weekend-note\">Duration & pricing unchanged</small></div>\n            <div class=\"trip-price\"><strong>1,780 Wkday | 2,080 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Add-ons</span><small class=\"weekend-note\">Extra Hour: 150 SAR/hr | Extra Guest (after 6): 100 SAR/person (excluding fishing)</small></div>\n            <div class=\"trip-price\"><strong>150 SAR/hr | 80 SAR/guest</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>380 SAR / hr (250 half hr)</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-users\" style=\"color: var(--navy);\"></i> Al-Ameed Group Boat Packages (6 Hours / Fishing 12h-10h)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,480 Wkday | 1,780 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,780 Wkday | 2,080 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Fishing & Bayadah Combo (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,950 Wkday | 2,250 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Deep-Sea Fishing Only (12h Wkday / 10h Wkend)</span><small class=\"weekend-note\">Duration & pricing unchanged</small></div>\n            <div class=\"trip-price\"><strong>1,780 Wkday | 2,080 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Add-ons</span><small class=\"weekend-note\">Extra Hour: 150 SAR/hr | Extra Guest (after 6): 100 SAR/person (excluding fishing)</small></div>\n            <div class=\"trip-price\"><strong>150 SAR/hr | 80 SAR/guest</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>380 SAR / hr (250 half hr)</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3795,7 +3961,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,780 Wkday | 1,980 Wkend",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3822,7 +3988,7 @@ const fleetDetailsDataEn = {
                 "text": "Departure Marina: Marsa Al Ahlam."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-users\" style=\"color: var(--navy);\"></i> Norseen Large Boat Packages & Rates (Up to 14 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,780 Wkday | 1,980 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,080 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Deep-Sea Fishing (8 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,080 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Deep-Sea Fishing (10 / 12 Hours)</span></div>\n            <div class=\"trip-price\"><strong>10h: 2,280/2,480 | 12h: 2,480/2,680 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>480 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-users\" style=\"color: var(--navy);\"></i> Norseen Large Boat Packages & Rates (Up to 14 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,780 Wkday | 1,980 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,080 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Deep-Sea Fishing (8 Hours)</span></div>\n            <div class=\"trip-price\"><strong>2,080 Wkday | 2,280 Wkend</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Deep-Sea Fishing (10 / 12 Hours)</span></div>\n            <div class=\"trip-price\"><strong>10h: 2,280/2,480 | 12h: 2,480/2,680 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Obhur Creek Sightseeing Tour</span></div>\n            <div class=\"trip-price\"><strong>480 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3866,7 +4032,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (Hourly)",
+                "label": "Bayada / Khor Saud (Hourly)",
                 "val": "1,980 Wkday | 2,180 Wkend",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3897,7 +4063,7 @@ const fleetDetailsDataEn = {
                 "text": "Minimum booking duration: 2 hours."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-champagne-glasses\" style=\"color: var(--gold);\"></i> Royal Large Yacht Hourly Rates (Min 2 Hours Booking)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted for island cruise</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Grand Cruise</span>\n                <small class=\"weekend-note\">+300 SAR flat fuel surcharge per trip</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,480 Wkend (Hourly)</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-champagne-glasses\" style=\"color: var(--gold);\"></i> Royal Large Yacht Hourly Rates (Min 2 Hours Booking)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island or Khor Saud Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted for island cruise</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Grand Cruise</span>\n                <small class=\"weekend-note\">+300 SAR flat fuel surcharge per trip</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,480 Wkend (Hourly)</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -3961,7 +4127,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,280 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -3988,7 +4154,7 @@ const fleetDetailsDataEn = {
                 "text": "Full snorkeling goggles and life jackets."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -4016,7 +4182,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,280 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -4043,7 +4209,7 @@ const fleetDetailsDataEn = {
                 "text": "Bluetooth sound system."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -4079,7 +4245,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,280 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -4106,7 +4272,7 @@ const fleetDetailsDataEn = {
                 "text": "Bluetooth stereo."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -4138,13 +4304,13 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
-                "val": "1,280 SAR",
+                "label": "Bayada / Khor Saud (6h)",
+                "val": "1,480 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
             {
                 "label": "Abu Tair Island (6h)",
-                "val": "1,580 SAR",
+                "val": "1,780 SAR",
                 "icon": "fa-solid fa-compass"
             }
         ],
@@ -4165,7 +4331,7 @@ const fleetDetailsDataEn = {
                 "text": "Full safety equipment."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,480 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,780 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,580 | 8h: 1,780 | 10h: 1,980 | 12h: 2,180 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -4205,7 +4371,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,280 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -4232,7 +4398,7 @@ const fleetDetailsDataEn = {
                 "text": "Bluetooth music system."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -4284,7 +4450,7 @@ const fleetDetailsDataEn = {
                 "icon": "fa-solid fa-ship"
             },
             {
-                "label": "Bayadah Island (6h)",
+                "label": "Bayada / Khor Saud (6h)",
                 "val": "1,280 SAR",
                 "icon": "fa-solid fa-umbrella-beach"
             },
@@ -4311,7 +4477,7 @@ const fleetDetailsDataEn = {
                 "text": "Restroom and shower."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-anchor\" style=\"color: var(--ocean);\"></i> Cruise Packages & Rates (Covers up to 6 Guests)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Bayadah Island or Khor Saud Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,280 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\"><span class=\"trip-name\">Abu Tair Island Cruise (6 Hours)</span></div>\n            <div class=\"trip-price\"><strong>1,580 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Deep-Sea Fishing Trips (6 / 8 / 10 / 12 Hours)</span>\n                <small class=\"weekend-note\">6h: 1,380 | 8h: 1,580 | 10h: 1,780 | 12h: 1,980 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>Starts from 1,380 SAR</strong></div>\n        </div>\n        <div class=\"trip-price-item border-top-dash\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Sightseeing Tour</span>\n                <small class=\"weekend-note\">Half hour 180 SAR | Full hour 350 SAR</small>\n            </div>\n            <div class=\"trip-price\"><strong>350 SAR / hr</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {
