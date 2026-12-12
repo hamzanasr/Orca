@@ -15,7 +15,7 @@ import { sprite, icon } from './icons.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 2; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 3; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -163,7 +163,7 @@ function info(lang, slug, boat, x) {
                 <h1 class="bp-title">${titleHtml(x.title)}</h1>
                 <p class="bp-marina">${icon('pin')}<span>${t.marina}</span> <strong>${esc(marina)}</strong></p>
                 ${from != null ? `<p class="bp-from">${t.from} <strong>${fmt(from)} ${t.cur}</strong>${perUnit}</p>` : ''}
-                <div class="bp-tiles">${tileHtml}</div>
+                <div class="bp-tiles" style="--n:${tiles.length}">${tileHtml}</div>
                 ${amenHtml}
                 <a class="bp-btn bp-btn-primary" href="#bp-book">${t.choose}</a>
             </div>`;

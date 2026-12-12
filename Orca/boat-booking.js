@@ -194,6 +194,9 @@
       }
     });
     if (addonStep) addonStep.hidden = !$$('.bp-addon-wrap', form).some(function (w) { return !w.hidden; });
+    // number only the steps that are showing (1, 2, 3… with no gaps)
+    var n = 0;
+    $$('.bp-step', form).forEach(function (st) { if (!st.hidden) { var num = $('.bp-num', st); if (num) num.textContent = ++n; } });
 
     render(t, p);
   }
