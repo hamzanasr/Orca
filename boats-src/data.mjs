@@ -183,7 +183,7 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, desc: T('سعر واحد حتى 11 شخصاً', 'One price for up to 11 guests'), p: 2780 },
       creek(580, null),
     ],
-    addons: [{ ...tow }, decor(250)],
+    addons: [{ ...tow, only: ['island'] }, decor(250)],
   },
 
   'qimat-al-fawz': {
@@ -216,7 +216,7 @@ export const BOATS = {
       creek(480, null),
     ],
     addons: [
-      { ...tow },
+      { ...tow, only: ['island'] },
       { id: 'scooter', icon: 'scooter', name: T('سكوتر مائي', 'Sea scooter'), desc: T('للغطس واستكشاف الشعاب', 'For snorkelling over the reef'), p: 380, only: ['island'] },
       decor(250),
     ],
@@ -245,7 +245,7 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, tiers: [[6, 2180, 2380], [11, 2380, 2580]] },
       creek(480, null),
     ],
-    addons: [{ ...tow }, decor(250)],
+    addons: [{ ...tow, only: ['island'] }, decor(250)],
   },
 
   'baby-ambassador': {

@@ -16,3 +16,12 @@ node boats-src/build.mjs orca-7    # one boat
 - `icons.mjs`: the line icons.
 - `Orca/boat-booking.css` and `Orca/boat-booking.js`: styles and behaviour. After editing them, bump
   `ASSET_V` in `build.mjs` and rebuild.
+
+## Home page cards
+
+- `cards.py`: makes the square 800×800 cover for every boat card in `Orca/images/cards/` (smart crop,
+  sharpened, WebP). Adjust the crop of one boat in `card-focus.json` (`focus` 0–1, or another `src`).
+  Run `python3 boats-src/cards.py`.
+- `home.mjs`: points the home-page cards (Arabic and English) at those covers and writes the price line
+  (creek cruises show the hourly price, e.g. "480 / per hour"). Run `node boats-src/home.mjs` after
+  changing prices in `data.mjs`. Styles are in `Orca/home-cards.css` (bump `CSS_V` in `home.mjs`).

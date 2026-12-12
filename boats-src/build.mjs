@@ -15,7 +15,7 @@ import { sprite, icon } from './icons.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 3; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 4; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -49,17 +49,21 @@ const L = {
 
 // ------------------------------------------------------------------ pricing (same rules as boat-booking.js)
 const hasWeekend = (o) => o && (o.w != null || o.wPlus != null || (o.tiers || []).some((t) => t[2] != null));
-function startPrice(trip) {
+// Lowest price a trip starts at, on a weekday or (we = true) at the weekend.
+function startPrice(trip, we = false) {
   const opts = trip.pkgs ? trip.pkgs : [trip];
   const vals = opts.map((o) => {
     if (o.quote || trip.quote) return null;
-    if (o.tiers) return o.tiers[0][1] + (trip.plus || 0);
+    const wPlus = o.wPlus ?? trip.wPlus ?? 0;
+    if (o.tiers) return (we ? o.tiers[0][2] ?? o.tiers[0][1] + wPlus : o.tiers[0][1]) + (trip.plus || 0);
+    const rate = we ? o.w ?? o.p + wPlus : o.p;
     if (o.hourly || trip.hourly) {
       const minH = o.minH ?? trip.minH ?? 1;
       if (minH < 1) return (o.half ?? trip.half);
-      return (o.first ?? trip.first ?? o.p) + (minH - 1) * o.p + (trip.plus || 0);
+      const first = we ? rate : (o.first ?? trip.first ?? rate);
+      return first + (minH - 1) * rate + (trip.plus || 0);
     }
-    return o.p + (trip.plus || 0);
+    return rate + (trip.plus || 0);
   }).filter((v) => v != null);
   return vals.length ? Math.min(...vals) : null;
 }
@@ -114,7 +118,7 @@ function gallery(lang, x, up) {
   const imgs = x.images;
   const first = imgs[0];
   const d = dims(first.src);
-  const thumbs = imgs.map((im, i) => `<button type="button" class="bp-thumb${i === 0 ? ' is-active' : ''}" data-i="${i}" data-src="${esc(up + im.src)}" data-alt="${esc(im.alt)}" aria-label="${esc(t.photo(i + 1))}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(up + im.src)}" alt="" loading="lazy" decoding="async" width="120" height="80"></button>`).join('');
+  const thumbs = imgs.map((im, i) => `<button type="button" class="bp-thumb${i === 0 ? ' is-active' : ''}" data-i="${i}" data-src="${esc(up + im.src)}" data-alt="${esc(im.alt)}" aria-label="${esc(t.photo(i + 1))}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(up + im.src)}" alt="" loading="lazy" decoding="async" width="120" height="120"></button>`).join('');
   return `<div class="bp-gallery">
                 <div class="bp-stage">
                     <img class="bp-main" src="${esc(up + first.src)}" alt="${esc(first.alt)}" width="${d.w}" height="${d.h}" fetchpriority="high" decoding="async">
@@ -171,13 +175,14 @@ function info(lang, slug, boat, x) {
 
 function tripCard(lang, trip, i) {
   const t = L[lang];
-  const sp = startPrice(trip);
   const unit = trip.hourly && (trip.minH ?? 1) <= 1 && !trip.half ? ` / ${t.hourUnit}` : '';
-  const price = trip.quote ? t.onRequest : sp != null ? `${trip.pkgs || trip.tiers || trip.incl || trip.hourly ? t.fromShort + ' ' : ''}${fmt(sp)} ${t.cur}${unit}` : '';
+  const label = (sp) => trip.quote ? t.onRequest : sp != null ? `${trip.pkgs || trip.tiers || trip.incl || trip.hourly ? t.fromShort + ' ' : ''}${fmt(sp)} ${t.cur}${unit}` : '';
+  const price = label(startPrice(trip)), priceWe = label(startPrice(trip, true));
+  const dayAttr = priceWe !== price ? ` data-wd="${esc(price)}" data-we="${esc(priceWe)}"` : '';
   return `<label class="bp-card bp-trip">
                             <input type="radio" name="trip" value="${esc(trip.id)}"${i === 0 ? ' checked' : ''}>
                             <span class="bp-card-ico">${icon(trip.icon || 'anchor')}</span>
-                            <span class="bp-card-body"><strong>${esc(trip.name[lang])}</strong>${trip.dur ? `<small>${esc(trip.dur[lang])}</small>` : ''}${trip.desc ? `<small>${esc(trip.desc[lang])}</small>` : ''}<span class="bp-card-price">${price}</span></span>
+                            <span class="bp-card-body"><strong>${esc(trip.name[lang])}</strong>${trip.dur ? `<small>${esc(trip.dur[lang])}</small>` : ''}${trip.desc ? `<small>${esc(trip.desc[lang])}</small>` : ''}<span class="bp-card-price"${dayAttr}>${price}</span></span>
                         </label>`;
 }
 
@@ -185,10 +190,11 @@ function pkgBlock(lang, trip) {
   const t = L[lang];
   if (!trip.pkgs) return '';
   return `<div class="bp-pkgs" data-trip="${esc(trip.id)}" hidden>${trip.pkgs.map((p, i) => {
-    const base = p.tiers ? p.tiers[0][1] : p.p;
+    const lbl = (v) => `${t.fromShort} ${fmt(v)} ${t.cur}${p.perPerson ? ' / ' + t.perPerson : ''}`;
+    const wd = lbl(startPrice({ ...trip, pkgs: [p] })), we = lbl(startPrice({ ...trip, pkgs: [p] }, true));
     return `<label class="bp-card bp-pkg">
                             <input type="radio" name="pkg-${esc(trip.id)}" value="${esc(p.id)}"${i === 0 ? ' checked' : ''}>
-                            <span class="bp-card-body"><strong>${esc(p.name[lang])}</strong>${p.desc ? `<small>${esc(p.desc[lang])}</small>` : ''}<span class="bp-card-price">${t.fromShort} ${fmt(base + (trip.plus || 0))} ${t.cur}${p.perPerson ? ' / ' + t.perPerson : ''}</span></span>
+                            <span class="bp-card-body"><strong>${esc(p.name[lang])}</strong>${p.desc ? `<small>${esc(p.desc[lang])}</small>` : ''}<span class="bp-card-price"${we !== wd ? ` data-wd="${esc(wd)}" data-we="${esc(we)}"` : ''}>${wd}</span></span>
                         </label>`;
   }).join('')}</div>`;
 }

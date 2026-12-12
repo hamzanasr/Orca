@@ -75,7 +75,7 @@
         @media(max-width:768px){.main-nav{display:none}.detail-title{font-size:1.6rem}}
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["LocalBusiness","TravelAgency"],"@id":"https://bookorca.com/#org","name":"أوركا للرحلات البحرية","alternateName":["ORCA Marine Trips","Orca Boat Trips Jeddah","أوركا","bookorca"],"url":"https://bookorca.com/","logo":"https://bookorca.com/images/logo.png","image":"https://bookorca.com/images/og-image.jpg","description":"حجز وتأجير اليخوت والقوارب في جدة: رحلات جزيرة بياضة وأبو طير، جولات خور أبحر، رحلات الصيد، والرحلات الفردية المشتركة. Yacht and boat rentals in Jeddah, Saudi Arabia.","disambiguatingDescription":"Yacht and boat charter booking service based in Jeddah, Saudi Arabia, on the Red Sea. Not a book publisher, software product, or marine-wildlife organization.","knowsAbout":["تأجير يخوت جدة","تأجير قوارب جدة","رحلات جزيرة بياضة","جزيرة أبو طير","جولات خور أبحر","رحلات صيد في جدة","Yacht rental in Jeddah","Boat rental in Jeddah","Bayada Island boat trips","Abu Tair Island trips","Obhur creek cruises","Red Sea deep-sea fishing","Trolling fishing","Private yacht parties",{"@type":"Place","name":"Red Sea","sameAs":"https://en.wikipedia.org/wiki/Red_Sea"},{"@type":"Place","name":"Obhur","sameAs":"https://en.wikipedia.org/wiki/Obhur"}],"telephone":"+966531403454","contactPoint":[{"@type":"ContactPoint","telephone":"+966568390147","contactType":"reservations","availableLanguage":["Arabic","English"],"areaServed":"SA"}],"address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressRegion":"Makkah Province","addressCountry":"SA"},"areaServed":{"@type":"City","name":"Jeddah","sameAs":"https://en.wikipedia.org/wiki/Jeddah"},"priceRange":"250 - 29,980 SAR","currenciesAccepted":"SAR","knowsLanguage":["ar","en"]},{"@type":"Product","@id":"https://bookorca.com/en/boats/tam#boat","name":"Tam Yacht","description":"Book Tam yacht in classic white in Jeddah. Trips to Bayada Island or Abu Tair Island (from 1,880 SAR), fishing adventures, and Obhur Creek tours. Capacity up to 11 guests with guaranteed A/C.","url":"https://bookorca.com/en/boats/tam","category":"Yacht & boat rental","brand":{"@id":"https://bookorca.com/#org"},"inLanguage":"en","image":["https://bookorca.com/images/tam/tam-yacht-rental-jeddah-1.webp"],"additionalProperty":[{"@type":"PropertyValue","name":"Capacity","value":"Up to 11 Guests"},{"@type":"PropertyValue","name":"Departure marina","value":"Al-Amanah Yacht Club"}],"offers":[{"@type":"Offer","name":"Creek Cruise","description":"Creek Cruise: 580 SAR / hr","price":580,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/tam"},{"@type":"Offer","name":"Bayadah (6h)","description":"Bayadah (6h): From 1,880 SAR","price":1880,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/tam"},{"@type":"Offer","name":"Extended Cruise (9h)","description":"Extended Cruise (9h): From 2,380 SAR","price":2380,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/tam"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bookorca.com/en/"},{"@type":"ListItem","position":2,"name":"Baby Yachts","item":"https://bookorca.com/en/#cat-baby-yachts"},{"@type":"ListItem","position":3,"name":"Tam Yacht","item":"https://bookorca.com/en/boats/tam"}]}]}</script>
-    <link rel="stylesheet" href="../../boat-booking.css?v=3">
+    <link rel="stylesheet" href="../../boat-booking.css?v=4">
 </head>
 <body class="boat-detail-page">
     <!-- Navigation Overlay -->
@@ -158,11 +158,11 @@
                         <div class="bp-cards"><label class="bp-card bp-trip">
                             <input type="radio" name="trip" value="bayada" checked>
                             <span class="bp-card-ico"><svg class="bp-i" aria-hidden="true"><use href="#i-island"/></svg></span>
-                            <span class="bp-card-body"><strong>Bayada or Khor Saud</strong><small>6 hours</small><span class="bp-card-price">from 1,880 SAR</span></span>
+                            <span class="bp-card-body"><strong>Bayada or Khor Saud</strong><small>6 hours</small><span class="bp-card-price" data-wd="from 1,880 SAR" data-we="from 2,080 SAR">from 1,880 SAR</span></span>
                         </label><label class="bp-card bp-trip">
                             <input type="radio" name="trip" value="abu-tair">
                             <span class="bp-card-ico"><svg class="bp-i" aria-hidden="true"><use href="#i-island"/></svg></span>
-                            <span class="bp-card-body"><strong>Abu Tair Island trip</strong><small>6 hours</small><span class="bp-card-price">from 2,080 SAR</span></span>
+                            <span class="bp-card-body"><strong>Abu Tair Island trip</strong><small>6 hours</small><span class="bp-card-price" data-wd="from 2,080 SAR" data-we="from 2,280 SAR">from 2,080 SAR</span></span>
                         </label><label class="bp-card bp-trip">
                             <input type="radio" name="trip" value="fishing">
                             <span class="bp-card-ico"><svg class="bp-i" aria-hidden="true"><use href="#i-fish"/></svg></span>
@@ -434,6 +434,6 @@
 
     <!-- JS script -->
     <script src="../../boat-detail.min.js?v=7" defer></script>
-    <script src="../../boat-booking.js?v=3" defer></script>
+    <script src="../../boat-booking.js?v=4" defer></script>
 </body>
 </html>
