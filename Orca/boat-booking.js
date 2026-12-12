@@ -1,0 +1,302 @@
+/* Boat page: gallery, amenities dialog and the booking box (trip + guests + add-ons = total,
+   then a prefilled WhatsApp message). Data comes from <script id="bp-data">, written by
+   boats-src/build.mjs. Pricing rules match the comments in boats-src/data.mjs. */
+(function () {
+  'use strict';
+  var dataEl = document.getElementById('bp-data');
+  if (!dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var ar = D.lang !== 'en';
+  var CUR = ar ? 'ريال' : 'SAR';
+  var fmt = function (n) { return Number(n).toLocaleString('en-US') + ' ' + CUR; };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // ── Gallery ─────────────────────────────────────────────────────
+  var main = $('.bp-main');
+  var thumbs = $$('.bp-thumb');
+  var count = $('.bp-count');
+  var cur = 0;
+  function show(i) {
+    if (!thumbs.length) return;
+    cur = (i + thumbs.length) % thumbs.length;
+    var t = thumbs[cur];
+    if (main.getAttribute('src') !== t.dataset.src) {
+      main.classList.add('is-loading');
+      main.onload = function () { main.classList.remove('is-loading'); };
+      main.src = t.dataset.src;
+      main.alt = t.dataset.alt || '';
+    }
+    thumbs.forEach(function (b, k) {
+      b.classList.toggle('is-active', k === cur);
+      if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    var strip = t.parentNode;
+    var left = t.offsetLeft - (strip.clientWidth - t.clientWidth) / 2;
+    if (strip.scrollTo) strip.scrollTo({ left: left, behavior: 'smooth' });
+    if (count) count.textContent = (cur + 1) + ' / ' + thumbs.length;
+  }
+  thumbs.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+  var prev = $('.bp-prev'), next = $('.bp-next');
+  if (prev) prev.addEventListener('click', function () { show(cur - 1); });
+  if (next) next.addEventListener('click', function () { show(cur + 1); });
+  var stage = $('.bp-stage');
+  if (stage && thumbs.length > 1) {
+    var sx = 0, sy = 0;
+    stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        // swipe toward the reading direction's "next"
+        var forward = ar ? dx > 0 : dx < 0;
+        show(cur + (forward ? 1 : -1));
+      }
+    }, { passive: true });
+  }
+
+  // ── Dialogs ─────────────────────────────────────────────────────
+  $$('[data-dialog]').forEach(function (btn) {
+    var dlg = document.getElementById(btn.dataset.dialog);
+    if (!dlg) return;
+    btn.addEventListener('click', function () {
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      document.documentElement.classList.add('bp-lock');
+    });
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('bp-lock'); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('[data-close]')) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); document.documentElement.classList.remove('bp-lock'); }
+    });
+  });
+
+  // ── Booking ─────────────────────────────────────────────────────
+  var form = $('#bp-form');
+  if (!form) return;
+  var tripsById = {}; D.trips.forEach(function (t) { tripsById[t.id] = t; });
+  var addonsById = {}; D.addons.forEach(function (a) { addonsById[a.id] = a; });
+  var guestsField = $('[data-field="guests"]', form);
+  var hoursField = $('[data-field="hours"]', form);
+  var pkgStep = $('[data-step="pkg"]', form);
+  var addonStep = $('[data-step="addons"]', form);
+  var state = {
+    guests: guestsField ? +$('output', guestsField).textContent : null,
+    hours: 1,
+    qty: {}
+  };
+
+  function trip() { var r = $('input[name="trip"]:checked', form); return r ? tripsById[r.value] : null; }
+  function pkg(t) {
+    if (!t || !t.pkgs) return null;
+    var r = $('input[name="pkg-' + t.id + '"]:checked', form);
+    var id = r ? r.value : t.pkgs[0].id;
+    for (var i = 0; i < t.pkgs.length; i++) if (t.pkgs[i].id === id) return t.pkgs[i];
+    return t.pkgs[0];
+  }
+  function day() { var r = $('input[name="day"]:checked', form); return r ? r.value : 'weekday'; }
+  function maxGuests(t, p) { return (p && p.max) || (t && t.max) || D.cap || 1; }
+  function hoursRange(t, p) {
+    var o = p || t;
+    return { min: o.minH != null ? o.minH : (t.minH != null ? t.minH : 1), max: o.maxH || t.maxH || 6, half: !!(o.half || t.half) };
+  }
+
+  // Price of the trip itself (null = on request)
+  function tripPrice(t, p, guests, d, hours) {
+    var o = p || t;
+    var we = d === 'weekend';
+    var plus = t.plus || 0;
+    if (t.quote || o.quote) return null;
+    if (o.hourly || t.hourly) {
+      var rate = we && o.w != null ? o.w : o.p + (we && o.wPlus ? o.wPlus : 0);
+      var whole = Math.floor(hours), frac = hours - whole;
+      var first = o.first != null ? o.first : rate;
+      var sum = whole > 0 ? first + (whole - 1) * rate : 0;
+      if (frac > 0) sum += o.half != null ? o.half : rate / 2;
+      return sum + plus;
+    }
+    if (o.tiers) {
+      var tier = o.tiers[o.tiers.length - 1];
+      for (var i = 0; i < o.tiers.length; i++) if (guests <= o.tiers[i][0]) { tier = o.tiers[i]; break; }
+      return (we ? (tier[2] != null ? tier[2] : tier[1] + (o.wPlus || 0)) : tier[1]) + plus;
+    }
+    var base = we ? (o.w != null ? o.w : o.p + (o.wPlus || 0)) : o.p;
+    if (o.perPerson) return base * guests + plus;
+    if (o.incl && guests > o.incl) base += (guests - o.incl) * (o.extra || 0);
+    return base + plus;
+  }
+
+  function addonApplies(a, t) {
+    if (!a.only || !t) return true;
+    return a.only.indexOf(t.group) >= 0 || a.only.indexOf(t.id) >= 0;
+  }
+
+  function setStepper(field, val, min, max, step, label) {
+    var out = $('output', field);
+    out.textContent = label != null ? label : val;
+    var b = $$('.bp-step-btn', field);
+    b[0].disabled = val - step < min - 1e-9;
+    b[1].disabled = val + step > max + 1e-9;
+  }
+
+  function hoursLabel(h) {
+    if (h === 0.5) return ar ? 'نصف ساعة' : '½ hr';
+    return String(h).replace('.5', '½').replace(/^0/, '');
+  }
+
+  function sync() {
+    var t = trip();
+    var p = pkg(t);
+    // packages
+    if (pkgStep) {
+      var anyPkg = !!(t && t.pkgs);
+      pkgStep.hidden = !anyPkg;
+      $$('.bp-pkgs', pkgStep).forEach(function (el) { el.hidden = !t || el.dataset.trip !== t.id; });
+    }
+    // guests
+    if (guestsField) {
+      var mx = maxGuests(t, p), mn = D.minGuests || 1;
+      state.guests = Math.max(mn, Math.min(mx, state.guests));
+      setStepper(guestsField, state.guests, mn, mx, 1);
+      var hint = '';
+      var o = p || t;
+      if (o && o.incl && o.extra) hint = ar ? ('السعر يشمل ' + o.incl + '، والشخص الإضافي ' + o.extra + ' ' + CUR) : ('Price covers ' + o.incl + ', +' + o.extra + ' ' + CUR + ' per extra guest');
+      else if (o && o.perPerson) hint = ar ? 'السعر للشخص' : 'Price per guest';
+      if (mx) hint += (hint ? (ar ? ' · ' : ' · ') : '') + (ar ? 'الحد الأقصى ' + mx : 'Max ' + mx);
+      $('.bp-hint', guestsField).textContent = hint;
+    }
+    // hours
+    if (hoursField) {
+      var hourly = !!(t && (t.hourly || (p && p.hourly)));
+      hoursField.hidden = !hourly;
+      if (hourly) {
+        var r = hoursRange(t, p);
+        var step = r.half ? 0.5 : 1;
+        if (state.hours < r.min) state.hours = r.min;
+        if (state.hours > r.max) state.hours = r.max;
+        if (!r.half) state.hours = Math.max(r.min, Math.round(state.hours));
+        setStepper(hoursField, state.hours, r.min, r.max, step, hoursLabel(state.hours));
+        $('.bp-hint', hoursField).textContent = ar
+          ? ('من ' + hoursLabel(r.min) + ' إلى ' + r.max + ' ساعات')
+          : (hoursLabel(r.min) + ' to ' + r.max + ' hours');
+      }
+    }
+    // add-ons
+    $$('.bp-addon-wrap', form).forEach(function (w) {
+      var a = addonsById[w.dataset.addon];
+      var ok = addonApplies(a, t);
+      w.hidden = !ok;
+      var cb = $('input', w);
+      if (!ok && cb.checked) cb.checked = false;
+      w.classList.toggle('is-on', cb.checked);
+      var q = $('[data-qty-for]', w);
+      if (q) {
+        var v = state.qty[a.id] || a.minQty || 1;
+        state.qty[a.id] = v;
+        setStepper(q, v, a.minQty || 1, a.maxQty || 12, 1);
+      }
+    });
+    if (addonStep) addonStep.hidden = !$$('.bp-addon-wrap', form).some(function (w) { return !w.hidden; });
+
+    render(t, p);
+  }
+
+  function render(t, p) {
+    var lines = [], total = 0, onRequest = false, chosen = [];
+    var d = day();
+    var guests = state.guests || 1;
+    if (t) {
+      var hourly = t.hourly || (p && p.hourly);
+      var tp = tripPrice(t, p, guests, d, state.hours);
+      var label = t.name + (p ? ' — ' + p.name : '') + (hourly ? ' (' + hoursLabel(state.hours) + ' ' + (ar ? (state.hours > 2 && state.hours < 11 ? 'ساعات' : 'ساعة') : 'h') + ')' : '');
+      if (tp == null) { onRequest = true; lines.push([label, ar ? 'عند الطلب' : 'On request']); }
+      else { total += tp; lines.push([label, fmt(tp)]); }
+      if (d === 'weekend' && $('input[name="day"]', form)) lines.push([ar ? 'اليوم' : 'Day', ar ? 'الويكند' : 'Weekend']);
+      if (D.cap || D.seats) lines.push([D.seats ? (ar ? 'عدد المقاعد' : 'Seats') : (ar ? 'عدد الأشخاص' : 'Guests'), String(guests)]);
+      $$('.bp-addon-wrap', form).forEach(function (w) {
+        if (w.hidden) return;
+        var cb = $('input', w);
+        if (!cb.checked) return;
+        var a = addonsById[w.dataset.addon];
+        if (a.quote) { lines.push([a.name, ar ? 'عند الطلب' : 'On request']); chosen.push(a.name); return; }
+        var n = a.unit === 'person' ? guests : a.unit === 'hour' ? state.qty[a.id] : 1;
+        var v = a.p * n;
+        total += v;
+        var nm = a.name + (n > 1 || a.unit === 'hour' ? ' × ' + n : '');
+        lines.push([nm, '+' + fmt(v)]);
+        chosen.push(nm);
+      });
+    }
+    var ul = $('.bp-lines');
+    ul.innerHTML = '';
+    if (!t) {
+      var li0 = document.createElement('li'); li0.className = 'bp-empty'; li0.textContent = ar ? 'اختر رحلة لعرض السعر' : 'Choose a trip to see the price'; ul.appendChild(li0);
+    }
+    lines.forEach(function (l) {
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.textContent = l[0];
+      var b = document.createElement('b'); b.textContent = l[1];
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+    var totalTxt = !t ? '—' : (onRequest && total === 0 ? (ar ? 'عند الطلب' : 'On request') : fmt(total) + (onRequest ? ' +' : ''));
+    $$('.bp-total-val').forEach(function (el) { el.textContent = totalTxt; });
+
+    // WhatsApp message
+    var date = $('input[name="date"]', form).value;
+    var msg = [];
+    msg.push(ar ? 'السلام عليكم، أرغب في حجز:' : 'Hello, I would like to book:');
+    msg.push((ar ? 'القارب: ' : 'Boat: ') + D.boat);
+    if (t) msg.push((ar ? 'الرحلة: ' : 'Trip: ') + t.name + (p ? ' — ' + p.name : ''));
+    if (t && (t.hourly || (p && p.hourly))) msg.push((ar ? 'المدة: ' : 'Duration: ') + hoursLabel(state.hours) + (ar ? ' ساعة' : ' h'));
+    if (date) msg.push((ar ? 'التاريخ: ' : 'Date: ') + date);
+    if ($('input[name="day"]', form)) msg.push((ar ? 'اليوم: ' : 'Day: ') + (d === 'weekend' ? (ar ? 'ويكند' : 'Weekend') : (ar ? 'وسط الأسبوع' : 'Weekday')));
+    if (D.cap || D.seats) msg.push((D.seats ? (ar ? 'عدد المقاعد: ' : 'Seats: ') : (ar ? 'عدد الأشخاص: ' : 'Guests: ')) + guests);
+    if (chosen.length) msg.push((ar ? 'الإضافات: ' : 'Add-ons: ') + chosen.join(ar ? '، ' : ', '));
+    if (t) msg.push((ar ? 'الإجمالي التقديري: ' : 'Estimated total: ') + totalTxt);
+    msg.push(D.url);
+    var href = 'https://wa.me/966568390147?text=' + encodeURIComponent(msg.join('\n'));
+    $$('.bp-wa').forEach(function (a) { a.href = href; });
+  }
+
+  form.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.type === 'checkbox' && el.checked && el.dataset.group) {
+      $$('input[type="checkbox"][data-group="' + el.dataset.group + '"]', form).forEach(function (o) { if (o !== el) o.checked = false; });
+    }
+    sync();
+  });
+  form.addEventListener('click', function (e) {
+    var btn = e.target.closest('.bp-step-btn');
+    if (!btn || btn.disabled) return;
+    var dir = +btn.dataset.step;
+    var holder = btn.closest('[data-field],[data-qty-for]');
+    if (!holder) return;
+    if (holder.dataset.field === 'guests') state.guests += dir;
+    else if (holder.dataset.field === 'hours') {
+      var t = trip(), r = hoursRange(t, pkg(t));
+      state.hours += dir * (r.half ? 0.5 : 1);
+    } else if (holder.dataset.qtyFor) state.qty[holder.dataset.qtyFor] = (state.qty[holder.dataset.qtyFor] || 1) + dir;
+    sync();
+  });
+  // The date field also picks weekday/weekend (Friday and Saturday count as weekend).
+  var dateIn = $('input[name="date"]', form);
+  if (dateIn) {
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    dateIn.min = today.toISOString().slice(0, 10);
+    dateIn.addEventListener('change', function () {
+      var seg = $$('input[name="day"]', form);
+      if (!seg.length || !dateIn.value) return;
+      var wd = new Date(dateIn.value + 'T12:00:00').getDay();
+      var we = wd === 5 || wd === 6;
+      seg.forEach(function (r) { r.checked = r.value === (we ? 'weekend' : 'weekday'); });
+    });
+  }
+
+  // Mobile bar: show once the gallery has scrolled away, hide while the summary is on screen.
+  var bar = $('.bp-mbar'), summary = $('.bp-summary'), hero = $('.bp-hero');
+  if (bar && 'IntersectionObserver' in window) {
+    var heroOut = false, sumIn = false;
+    var upd = function () { bar.classList.toggle('is-on', heroOut && !sumIn); };
+    new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; upd(); }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
+    new IntersectionObserver(function (es) { sumIn = es[0].isIntersecting; upd(); }).observe(summary);
+  }
+
+  sync();
+})();

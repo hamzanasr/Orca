@@ -28,3 +28,9 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /blog/feed.xml
   Cache-Control: public, max-age=3600
+
+# Boat page layout (boats-src/build.mjs links them with ?v=N): cache for 1 day.
+/boat-booking.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/boat-booking.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
