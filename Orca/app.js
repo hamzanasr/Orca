@@ -1971,43 +1971,43 @@ const fleetDetailsData = {
         ],
         "images": [
             {
-                "src": "images/بارباروسا/1.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-1.webp",
                 "alt": "قارب بارباروسا VIP"
             },
             {
-                "src": "images/بارباروسا/activities/cinema.webp",
+                "src": "images/barbaros/barbaros-boat-cinema-jeddah.webp",
                 "alt": "سهرة السينما والبروجكتر وشاشة العرض"
             },
             {
-                "src": "images/بارباروسا/3.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-3.webp",
                 "alt": "جلسة الاسترخاء بالطابق الثاني"
             },
             {
-                "src": "images/بارباروسا/4.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-4.webp",
                 "alt": "مكينة سلاش لعمل العصائر المثلجة الفاخرة"
             },
             {
-                "src": "images/بارباروسا/5.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-5.webp",
                 "alt": "سرير تشميس عائم على مياه البحر"
             },
             {
-                "src": "images/بارباروسا/6.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-6.webp",
                 "alt": "خيمة مائية عائمة للاسترخاء"
             },
             {
-                "src": "images/بارباروسا/7.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-7.webp",
                 "alt": "ملعب طائرة مائي عائم"
             },
             {
-                "src": "images/بارباروسا/8.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-8.webp",
                 "alt": "جلسة مائية دائرية عائمة"
             },
             {
-                "src": "images/بارباروسا/9.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-9.webp",
                 "alt": "دورة مياه ومروش مياه عذبة"
             },
             {
-                "src": "images/بارباروسا/10.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-10.webp",
                 "alt": "زحليقة مائية عملاقة ممتعة"
             }
         ],
@@ -2049,27 +2049,27 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/يخت بينتوس/1.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-1.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/يخت بينتوس/2.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-2.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/يخت بينتوس/3.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-3.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/يخت بينتوس/4.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-4.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/يخت بينتوس/5.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-5.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/يخت بينتوس/6.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-6.webp",
                 "alt": "يخت بينتوس VIP"
             }
         ],
@@ -2110,31 +2110,31 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/قمة الفوز/1.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-1.webp",
                 "alt": "قارب قمة الفوز موديل 2025 1"
             },
             {
-                "src": "images/قمة الفوز/2.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-2.webp",
                 "alt": "قارب قمة الفوز موديل 2025 2"
             },
             {
-                "src": "images/قمة الفوز/3.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-3.webp",
                 "alt": "قارب قمة الفوز موديل 2025 3"
             },
             {
-                "src": "images/قمة الفوز/4.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-4.webp",
                 "alt": "قارب قمة الفوز موديل 2025 4"
             },
             {
-                "src": "images/قمة الفوز/5.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-5.webp",
                 "alt": "قارب قمة الفوز موديل 2025 5"
             },
             {
-                "src": "images/قمة الفوز/6.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-6.webp",
                 "alt": "قارب قمة الفوز موديل 2025 6"
             },
             {
-                "src": "images/قمة الفوز/7.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-7.webp",
                 "alt": "قارب قمة الفوز موديل 2025 7"
             }
         ],
@@ -2175,7 +2175,7 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/ناردو/1.webp",
+                "src": "images/nardo/nardo-yacht-jeddah-1.webp",
                 "alt": "يخت ناردو الفاخر بجدة"
             }
         ],
@@ -2216,7 +2216,7 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/تام/1.webp",
+                "src": "images/tam/tam-yacht-jeddah-1.webp",
                 "alt": "يخت تام الأبيض بجدة"
             }
         ],
@@ -2253,27 +2253,27 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/امباسودر 36 اريا/1.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-1.webp",
                 "alt": "بيبي يخت امباسادور 36 اريا 1"
             },
             {
-                "src": "images/امباسودر 36 اريا/2.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-2.webp",
                 "alt": "بيبي يخت امباسادور 36 اريا 2"
             },
             {
-                "src": "images/امباسودر 36 اريا/3.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-3.webp",
                 "alt": "بيبي يخت امباسادور 36 اريا 3"
             },
             {
-                "src": "images/امباسودر 36 اريا/4.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-4.webp",
                 "alt": "بيبي يخت امباسادور 36 اريا 4"
             },
             {
-                "src": "images/امباسودر 36 اريا/5.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-5.webp",
                 "alt": "بيبي يخت امباسادور 36 اريا 5"
             },
             {
-                "src": "images/امباسودر 36 اريا/6.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-6.webp",
                 "alt": "بيبي يخت امباسادور 36 اريا 6"
             }
         ],
@@ -2310,39 +2310,39 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/اوراكس 40 قدم/1.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-1.webp",
                 "alt": "اوريكس 40 قدم 1"
             },
             {
-                "src": "images/اوراكس 40 قدم/2.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-2.webp",
                 "alt": "اوريكس 40 قدم 2"
             },
             {
-                "src": "images/اوراكس 40 قدم/3.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-3.webp",
                 "alt": "اوريكس 40 قدم 3"
             },
             {
-                "src": "images/اوراكس 40 قدم/4.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-4.webp",
                 "alt": "اوريكس 40 قدم 4"
             },
             {
-                "src": "images/اوراكس 40 قدم/5.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-5.webp",
                 "alt": "اوريكس 40 قدم 5"
             },
             {
-                "src": "images/اوراكس 40 قدم/6.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-6.webp",
                 "alt": "اوريكس 40 قدم 6"
             },
             {
-                "src": "images/اوراكس 40 قدم/7.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-7.webp",
                 "alt": "اوريكس 40 قدم 7"
             },
             {
-                "src": "images/اوراكس 40 قدم/8.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-8.webp",
                 "alt": "اوريكس 40 قدم 8"
             },
             {
-                "src": "images/اوراكس 40 قدم/9.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-9.webp",
                 "alt": "اوريكس 40 قدم 9"
             }
         ],
@@ -2384,39 +2384,39 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/الجوهري/1.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-1.webp",
                 "alt": "يخت الجوهري VIP بجدة"
             },
             {
-                "src": "images/الجوهري/2.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-2.webp",
                 "alt": "جلسة التشميس الأمامية في يخت الجوهري"
             },
             {
-                "src": "images/الجوهري/3.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-3.webp",
                 "alt": "المكائن المزدوجة وسلم السباحة"
             },
             {
-                "src": "images/الجوهري/4.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-4.webp",
                 "alt": "مقدمة اليخت وجلسات الاسترخاء"
             },
             {
-                "src": "images/الجوهري/5.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-5.webp",
                 "alt": "الكابينة الداخلية المكيفة مع غرفة النوم والمطبخ"
             },
             {
-                "src": "images/الجوهري/6.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-6.webp",
                 "alt": "مقصورة القيادة وأجهزة الملاحة"
             },
             {
-                "src": "images/الجوهري/7.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-7.webp",
                 "alt": "الجلسات المظللة بأرضيات التيك"
             },
             {
-                "src": "images/الجوهري/8.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-8.webp",
                 "alt": "الأنشطة البحرية وبورد التجديف في بياضة"
             },
             {
-                "src": "images/الجوهري/9.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-9.webp",
                 "alt": "لعبة سحب الموزة المائية الحماسية"
             }
         ],
@@ -2457,15 +2457,15 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/العميد/1.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-1.webp",
                 "alt": "قارب العميد 1"
             },
             {
-                "src": "images/العميد/2.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-2.webp",
                 "alt": "قارب العميد 2"
             },
             {
-                "src": "images/العميد/3.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-3.webp",
                 "alt": "قارب العميد 3"
             }
         ],
@@ -2506,23 +2506,23 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/قارب نورسين الكبير/1.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-1.webp",
                 "alt": "قارب نورسين الكبير"
             },
             {
-                "src": "images/قارب نورسين الكبير/2.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-2.webp",
                 "alt": "قارب نورسين الكبير"
             },
             {
-                "src": "images/قارب نورسين الكبير/3.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-3.webp",
                 "alt": "قارب نورسين الكبير"
             },
             {
-                "src": "images/قارب نورسين الكبير/4.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-4.webp",
                 "alt": "قارب نورسين الكبير"
             },
             {
-                "src": "images/قارب نورسين الكبير/5.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-5.webp",
                 "alt": "قارب نورسين الكبير"
             }
         ],
@@ -2563,43 +2563,43 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/اليخت الفاخر/Main Yakht.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-1.webp",
                 "alt": "اليخت الكبير الفاخر"
             },
             {
-                "src": "images/اليخت الفاخر/111111111111.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-9.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/2.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-2.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/3.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-3.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/333333333333.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-10.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/4.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-4.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/5.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-5.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/6.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-6.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/7.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-7.webp",
                 "alt": "اليخت الكبير"
             },
             {
-                "src": "images/اليخت الفاخر/8.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-8.webp",
                 "alt": "اليخت الكبير"
             }
         ],
@@ -2640,7 +2640,7 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/سيفين/1.webp",
+                "src": "images/seven-1/seven-1-boat-jeddah-1.webp",
                 "alt": "قارب سيفين 1"
             }
         ],
@@ -2681,15 +2681,15 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/سيفين 2/1.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-1.webp",
                 "alt": "قارب سيفين 2"
             },
             {
-                "src": "images/سيفين 2/WhatsApp Image 2026-07-11 at 8.42.01 PM.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-2.webp",
                 "alt": "قارب سيفين 2"
             },
             {
-                "src": "images/سيفين 2/بيس.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-3.webp",
                 "alt": "قارب سيفين 2"
             }
         ],
@@ -2730,11 +2730,11 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/سيفين 3/1.webp",
+                "src": "images/seven-3/seven-3-boat-jeddah-1.webp",
                 "alt": "قارب سيفين 3 1"
             },
             {
-                "src": "images/سيفين 3/WhatsApp Image 2026-07-11 at 8.42.13 PM.webp",
+                "src": "images/seven-3/seven-3-boat-jeddah-2.webp",
                 "alt": "قارب سيفين 3 2"
             }
         ],
@@ -2775,19 +2775,19 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/شاهين/1.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-1.webp",
                 "alt": "قارب شاهين 1"
             },
             {
-                "src": "images/شاهين/2.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-2.webp",
                 "alt": "قارب شاهين 2"
             },
             {
-                "src": "images/شاهين/3.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-3.webp",
                 "alt": "قارب شاهين 3"
             },
             {
-                "src": "images/شاهين/4.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-4.webp",
                 "alt": "قارب شاهين 4"
             }
         ],
@@ -2828,31 +2828,31 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/بحر/1.webp",
+                "src": "images/bahr/bahr-boat-jeddah-1.webp",
                 "alt": "قارب بحر 1"
             },
             {
-                "src": "images/بحر/2.webp",
+                "src": "images/bahr/bahr-boat-jeddah-2.webp",
                 "alt": "قارب بحر 2"
             },
             {
-                "src": "images/بحر/3.webp",
+                "src": "images/bahr/bahr-boat-jeddah-3.webp",
                 "alt": "قارب بحر 3"
             },
             {
-                "src": "images/بحر/4.webp",
+                "src": "images/bahr/bahr-boat-jeddah-4.webp",
                 "alt": "قارب بحر 4"
             },
             {
-                "src": "images/بحر/5.webp",
+                "src": "images/bahr/bahr-boat-jeddah-5.webp",
                 "alt": "قارب بحر 5"
             },
             {
-                "src": "images/بحر/6.webp",
+                "src": "images/bahr/bahr-boat-jeddah-6.webp",
                 "alt": "قارب بحر 6"
             },
             {
-                "src": "images/بحر/7.webp",
+                "src": "images/bahr/bahr-boat-jeddah-7.webp",
                 "alt": "قارب بحر 7"
             }
         ],
@@ -2893,11 +2893,11 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/النور الازرق/1.webp",
+                "src": "images/al-noor-al-azraq/al-noor-al-azraq-boat-jeddah-1.webp",
                 "alt": "قارب النور الازرق 1"
             },
             {
-                "src": "images/النور الازرق/2.webp",
+                "src": "images/al-noor-al-azraq/al-noor-al-azraq-boat-jeddah-2.webp",
                 "alt": "قارب النور الازرق 2"
             }
         ],
@@ -2938,11 +2938,11 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/جاكور/1.webp",
+                "src": "images/jaguar/jaguar-boat-jeddah-1.webp",
                 "alt": "قارب جاكور 1"
             },
             {
-                "src": "images/جاكور/2.webp",
+                "src": "images/jaguar/jaguar-boat-jeddah-2.webp",
                 "alt": "قارب جاكور 2"
             }
         ],
@@ -2983,11 +2983,11 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/غزال ابحر/1.webp",
+                "src": "images/ghazal-obhur/ghazal-obhur-boat-jeddah-1.webp",
                 "alt": "قارب غزال ابحر 1"
             },
             {
-                "src": "images/غزال ابحر/2.webp",
+                "src": "images/ghazal-obhur/ghazal-obhur-boat-jeddah-2.webp",
                 "alt": "قارب غزال ابحر 2"
             }
         ],
@@ -3028,11 +3028,11 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/بن شريق/1.webp",
+                "src": "images/bin-shuraiq/bin-shuraiq-boat-jeddah-1.webp",
                 "alt": "قارب بن شريق 1"
             },
             {
-                "src": "images/بن شريق/2.webp",
+                "src": "images/bin-shuraiq/bin-shuraiq-boat-jeddah-2.webp",
                 "alt": "قارب بن شريق 2"
             }
         ],
@@ -3073,11 +3073,11 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/شوق الليل/1.webp",
+                "src": "images/shawq-al-layl/shawq-al-layl-boat-jeddah-1.webp",
                 "alt": "قارب شوق الليل 1"
             },
             {
-                "src": "images/شوق الليل/2.webp",
+                "src": "images/shawq-al-layl/shawq-al-layl-boat-jeddah-2.webp",
                 "alt": "قارب شوق الليل 2"
             }
         ],
@@ -3118,127 +3118,127 @@ const fleetDetailsData = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/boat51.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-1.webp",
                 "alt": "رحلات المقاعد الفردية المشتركة"
             },
             {
-                "src": "images/boat52.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-2.webp",
                 "alt": "رحلات المقاعد الفردية المشتركة"
             },
             {
-                "src": "images/بارباروسا/1.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-1.webp",
                 "alt": "قارب بارباروسا VIP"
             },
             {
-                "src": "images/بارباروسا/5.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-5.webp",
                 "alt": "قارب بارباروسا VIP - زحليقة مائية"
             },
             {
-                "src": "images/بارباروسا/8.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-8.webp",
                 "alt": "قارب بارباروسا VIP - سينما بروجكتر"
             },
             {
-                "src": "images/يخت بينتوس/1.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-1.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/يخت بينتوس/2.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-2.webp",
                 "alt": "يخت بينتوس VIP"
             },
             {
-                "src": "images/اليخت الفاخر/Main Yakht.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-1.webp",
                 "alt": "اليخت الكبير الفاخر"
             },
             {
-                "src": "images/اليخت الفاخر/2.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-2.webp",
                 "alt": "اليخت الكبير الفاخر"
             },
             {
-                "src": "images/امباسودر 36 اريا/1.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-1.webp",
                 "alt": "بيبي يخت امباسادور"
             },
             {
-                "src": "images/اوراكس 40 قدم/1.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-1.webp",
                 "alt": "بيبي يخت اوريكس 40"
             },
             {
-                "src": "images/الجوهري/1.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-1.webp",
                 "alt": "يخت الجوهري VIP"
             },
             {
-                "src": "images/الجوهري/8.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-8.webp",
                 "alt": "يخت الجوهري - أنشطة بحرية وألعاب مائية"
             },
             {
-                "src": "images/العميد/1.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-1.webp",
                 "alt": "قارب العميد"
             },
             {
-                "src": "images/العميد/2.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-2.webp",
                 "alt": "قارب العميد"
             },
             {
-                "src": "images/قارب نورسين الكبير/1.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-1.webp",
                 "alt": "قارب نورسين الكبير"
             },
             {
-                "src": "images/قارب نورسين الكبير/2.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-2.webp",
                 "alt": "قارب نورسين الكبير"
             },
             {
-                "src": "images/قمة الفوز/1.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-1.webp",
                 "alt": "قارب قمة الفوز 2025"
             },
             {
-                "src": "images/سيفين/1.webp",
+                "src": "images/seven-1/seven-1-boat-jeddah-1.webp",
                 "alt": "قارب سيفين 1"
             },
             {
-                "src": "images/سيفين 2/1.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-1.webp",
                 "alt": "قارب سيفين 2"
             },
             {
-                "src": "images/سيفين 3/1.webp",
+                "src": "images/seven-3/seven-3-boat-jeddah-1.webp",
                 "alt": "قارب سيفين 3"
             },
             {
-                "src": "images/شاهين/1.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-1.webp",
                 "alt": "قارب شاهين"
             },
             {
-                "src": "images/بحر/1.webp",
+                "src": "images/bahr/bahr-boat-jeddah-1.webp",
                 "alt": "قارب بحر"
             },
             {
-                "src": "images/النور الازرق/1.webp",
+                "src": "images/al-noor-al-azraq/al-noor-al-azraq-boat-jeddah-1.webp",
                 "alt": "قارب النور الأزرق"
             },
             {
-                "src": "images/جاكور/1.webp",
+                "src": "images/jaguar/jaguar-boat-jeddah-1.webp",
                 "alt": "قارب جاكور"
             },
             {
-                "src": "images/غزال ابحر/1.webp",
+                "src": "images/ghazal-obhur/ghazal-obhur-boat-jeddah-1.webp",
                 "alt": "قارب غزال أبحر"
             },
             {
-                "src": "images/بن شريق/1.webp",
+                "src": "images/bin-shuraiq/bin-shuraiq-boat-jeddah-1.webp",
                 "alt": "قارب بن شريق"
             },
             {
-                "src": "images/شوق الليل/1.webp",
+                "src": "images/shawq-al-layl/shawq-al-layl-boat-jeddah-1.webp",
                 "alt": "قارب شوق الليل"
             },
             {
-                "src": "images/boat51.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-1.webp",
                 "alt": "رحلات المقاعد الفردية"
             },
             {
-                "src": "images/boat52.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-2.webp",
                 "alt": "رحلات المقاعد الفردية"
             },
             {
-                "src": "images/logo.webp",
+                "src": "images/orca-marine-trips-logo.webp",
                 "alt": "شعار أوركا للرحلات البحرية"
             }
         ],
@@ -3329,43 +3329,43 @@ const fleetDetailsDataEn = {
         ],
         "images": [
             {
-                "src": "images/بارباروسا/1.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-1.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 1"
             },
             {
-                "src": "images/بارباروسا/activities/cinema.webp",
+                "src": "images/barbaros/barbaros-boat-cinema-jeddah.webp",
                 "alt": "Barbaros VIP Boat - Cinema & Projector Screen"
             },
             {
-                "src": "images/بارباروسا/3.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-3.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 3"
             },
             {
-                "src": "images/بارباروسا/4.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-4.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 4"
             },
             {
-                "src": "images/بارباروسا/5.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-5.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 5"
             },
             {
-                "src": "images/بارباروسا/6.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-6.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 6"
             },
             {
-                "src": "images/بارباروسا/7.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-7.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 7"
             },
             {
-                "src": "images/بارباروسا/8.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-8.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 8"
             },
             {
-                "src": "images/بارباروسا/9.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-9.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 9"
             },
             {
-                "src": "images/بارباروسا/10.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-10.webp",
                 "alt": "Barbaros VIP Boat (Barbarossa) - Photo 10"
             }
         ],
@@ -3421,27 +3421,27 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/يخت بينتوس/1.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-1.webp",
                 "alt": "Pentos VIP Yacht - Photo 1"
             },
             {
-                "src": "images/يخت بينتوس/2.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-2.webp",
                 "alt": "Pentos VIP Yacht - Photo 2"
             },
             {
-                "src": "images/يخت بينتوس/3.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-3.webp",
                 "alt": "Pentos VIP Yacht - Photo 3"
             },
             {
-                "src": "images/يخت بينتوس/4.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-4.webp",
                 "alt": "Pentos VIP Yacht - Photo 4"
             },
             {
-                "src": "images/يخت بينتوس/5.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-5.webp",
                 "alt": "Pentos VIP Yacht - Photo 5"
             },
             {
-                "src": "images/يخت بينتوس/6.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-6.webp",
                 "alt": "Pentos VIP Yacht - Photo 6"
             }
         ],
@@ -3497,31 +3497,31 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/قمة الفوز/1.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-1.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 1"
             },
             {
-                "src": "images/قمة الفوز/2.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-2.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 2"
             },
             {
-                "src": "images/قمة الفوز/3.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-3.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 3"
             },
             {
-                "src": "images/قمة الفوز/4.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-4.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 4"
             },
             {
-                "src": "images/قمة الفوز/5.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-5.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 5"
             },
             {
-                "src": "images/قمة الفوز/6.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-6.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 6"
             },
             {
-                "src": "images/قمة الفوز/7.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-7.webp",
                 "alt": "Qimat Al-Fawz Boat (2025 Model) - Photo 7"
             }
         ],
@@ -3577,7 +3577,7 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/ناردو/1.webp",
+                "src": "images/nardo/nardo-yacht-jeddah-1.webp",
                 "alt": "Nardo Luxury Yacht (Nardo Yacht) - Photo 1"
             }
         ],
@@ -3633,7 +3633,7 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/تام/1.webp",
+                "src": "images/tam/tam-yacht-jeddah-1.webp",
                 "alt": "Tam Luxury Yacht (Tam Yacht) - Photo 1"
             }
         ],
@@ -3684,27 +3684,27 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/امباسودر 36 اريا/1.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-1.webp",
                 "alt": "Baby Yacht Ambassador (36 FT Aria) - Photo 1"
             },
             {
-                "src": "images/امباسودر 36 اريا/2.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-2.webp",
                 "alt": "Baby Yacht Ambassador (36 FT Aria) - Photo 2"
             },
             {
-                "src": "images/امباسودر 36 اريا/3.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-3.webp",
                 "alt": "Baby Yacht Ambassador (36 FT Aria) - Photo 3"
             },
             {
-                "src": "images/امباسودر 36 اريا/4.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-4.webp",
                 "alt": "Baby Yacht Ambassador (36 FT Aria) - Photo 4"
             },
             {
-                "src": "images/امباسودر 36 اريا/5.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-5.webp",
                 "alt": "Baby Yacht Ambassador (36 FT Aria) - Photo 5"
             },
             {
-                "src": "images/امباسودر 36 اريا/6.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-6.webp",
                 "alt": "Baby Yacht Ambassador (36 FT Aria) - Photo 6"
             }
         ],
@@ -3755,39 +3755,39 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/اوراكس 40 قدم/1.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-1.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 1"
             },
             {
-                "src": "images/اوراكس 40 قدم/2.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-2.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 2"
             },
             {
-                "src": "images/اوراكس 40 قدم/3.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-3.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 3"
             },
             {
-                "src": "images/اوراكس 40 قدم/4.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-4.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 4"
             },
             {
-                "src": "images/اوراكس 40 قدم/5.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-5.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 5"
             },
             {
-                "src": "images/اوراكس 40 قدم/6.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-6.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 6"
             },
             {
-                "src": "images/اوراكس 40 قدم/7.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-7.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 7"
             },
             {
-                "src": "images/اوراكس 40 قدم/8.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-8.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 8"
             },
             {
-                "src": "images/اوراكس 40 قدم/9.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-9.webp",
                 "alt": "Baby Yacht Oryx (40 FT) - Photo 9"
             }
         ],
@@ -3842,39 +3842,39 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/الجوهري/1.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-1.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 1"
             },
             {
-                "src": "images/الجوهري/2.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-2.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 2"
             },
             {
-                "src": "images/الجوهري/3.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-3.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 3"
             },
             {
-                "src": "images/الجوهري/4.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-4.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 4"
             },
             {
-                "src": "images/الجوهري/5.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-5.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 5"
             },
             {
-                "src": "images/الجوهري/6.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-6.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 6"
             },
             {
-                "src": "images/الجوهري/7.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-7.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 7"
             },
             {
-                "src": "images/الجوهري/8.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-8.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 8"
             },
             {
-                "src": "images/الجوهري/9.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-9.webp",
                 "alt": "Al-Jawhari VIP Yacht - Photo 9"
             }
         ],
@@ -3929,15 +3929,15 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/العميد/1.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-1.webp",
                 "alt": "Al-Ameed Large Boat - Photo 1"
             },
             {
-                "src": "images/العميد/2.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-2.webp",
                 "alt": "Al-Ameed Large Boat - Photo 2"
             },
             {
-                "src": "images/العميد/3.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-3.webp",
                 "alt": "Al-Ameed Large Boat - Photo 3"
             }
         ],
@@ -3992,23 +3992,23 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/قارب نورسين الكبير/1.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-1.webp",
                 "alt": "Norseen Large Boat - Photo 1"
             },
             {
-                "src": "images/قارب نورسين الكبير/2.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-2.webp",
                 "alt": "Norseen Large Boat - Photo 2"
             },
             {
-                "src": "images/قارب نورسين الكبير/3.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-3.webp",
                 "alt": "Norseen Large Boat - Photo 3"
             },
             {
-                "src": "images/قارب نورسين الكبير/4.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-4.webp",
                 "alt": "Norseen Large Boat - Photo 4"
             },
             {
-                "src": "images/قارب نورسين الكبير/5.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-5.webp",
                 "alt": "Norseen Large Boat - Photo 5"
             }
         ],
@@ -4067,43 +4067,43 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/اليخت الفاخر/Main Yakht.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-1.webp",
                 "alt": "Royal Large Yacht - Photo 1"
             },
             {
-                "src": "images/اليخت الفاخر/111111111111.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-9.webp",
                 "alt": "Royal Large Yacht - Photo 2"
             },
             {
-                "src": "images/اليخت الفاخر/2.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-2.webp",
                 "alt": "Royal Large Yacht - Photo 3"
             },
             {
-                "src": "images/اليخت الفاخر/3.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-3.webp",
                 "alt": "Royal Large Yacht - Photo 4"
             },
             {
-                "src": "images/اليخت الفاخر/333333333333.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-10.webp",
                 "alt": "Royal Large Yacht - Photo 5"
             },
             {
-                "src": "images/اليخت الفاخر/4.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-4.webp",
                 "alt": "Royal Large Yacht - Photo 6"
             },
             {
-                "src": "images/اليخت الفاخر/5.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-5.webp",
                 "alt": "Royal Large Yacht - Photo 7"
             },
             {
-                "src": "images/اليخت الفاخر/6.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-6.webp",
                 "alt": "Royal Large Yacht - Photo 8"
             },
             {
-                "src": "images/اليخت الفاخر/7.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-7.webp",
                 "alt": "Royal Large Yacht - Photo 9"
             },
             {
-                "src": "images/اليخت الفاخر/8.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-8.webp",
                 "alt": "Royal Large Yacht - Photo 10"
             }
         ],
@@ -4158,7 +4158,7 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/سيفين/1.webp",
+                "src": "images/seven-1/seven-1-boat-jeddah-1.webp",
                 "alt": "Seven 1 Boat (10 Meters) - Photo 1"
             }
         ],
@@ -4213,15 +4213,15 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/سيفين 2/1.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-1.webp",
                 "alt": "Seven 2 Boat - Photo 1"
             },
             {
-                "src": "images/سيفين 2/WhatsApp Image 2026-07-11 at 8.42.01 PM.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-2.webp",
                 "alt": "Seven 2 Boat - Photo 2"
             },
             {
-                "src": "images/سيفين 2/بيس.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-3.webp",
                 "alt": "Seven 2 Boat - Photo 3"
             }
         ],
@@ -4276,11 +4276,11 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/سيفين 3/1.webp",
+                "src": "images/seven-3/seven-3-boat-jeddah-1.webp",
                 "alt": "Seven 3 Boat - Photo 1"
             },
             {
-                "src": "images/سيفين 3/WhatsApp Image 2026-07-11 at 8.42.13 PM.webp",
+                "src": "images/seven-3/seven-3-boat-jeddah-2.webp",
                 "alt": "Seven 3 Boat - Photo 2"
             }
         ],
@@ -4335,19 +4335,19 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/شاهين/1.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-1.webp",
                 "alt": "Shaheen Boat - Photo 1"
             },
             {
-                "src": "images/شاهين/2.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-2.webp",
                 "alt": "Shaheen Boat - Photo 2"
             },
             {
-                "src": "images/شاهين/3.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-3.webp",
                 "alt": "Shaheen Boat - Photo 3"
             },
             {
-                "src": "images/شاهين/4.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-4.webp",
                 "alt": "Shaheen Boat - Photo 4"
             }
         ],
@@ -4402,31 +4402,31 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/بحر/1.webp",
+                "src": "images/bahr/bahr-boat-jeddah-1.webp",
                 "alt": "Bahr Boat - Photo 1"
             },
             {
-                "src": "images/بحر/2.webp",
+                "src": "images/bahr/bahr-boat-jeddah-2.webp",
                 "alt": "Bahr Boat - Photo 2"
             },
             {
-                "src": "images/بحر/3.webp",
+                "src": "images/bahr/bahr-boat-jeddah-3.webp",
                 "alt": "Bahr Boat - Photo 3"
             },
             {
-                "src": "images/بحر/4.webp",
+                "src": "images/bahr/bahr-boat-jeddah-4.webp",
                 "alt": "Bahr Boat - Photo 4"
             },
             {
-                "src": "images/بحر/5.webp",
+                "src": "images/bahr/bahr-boat-jeddah-5.webp",
                 "alt": "Bahr Boat - Photo 5"
             },
             {
-                "src": "images/بحر/6.webp",
+                "src": "images/bahr/bahr-boat-jeddah-6.webp",
                 "alt": "Bahr Boat - Photo 6"
             },
             {
-                "src": "images/بحر/7.webp",
+                "src": "images/bahr/bahr-boat-jeddah-7.webp",
                 "alt": "Bahr Boat - Photo 7"
             }
         ],
@@ -4481,11 +4481,11 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/النور الازرق/1.webp",
+                "src": "images/al-noor-al-azraq/al-noor-al-azraq-boat-jeddah-1.webp",
                 "alt": "Al-Noor Al-Azraq Boat - Photo 1"
             },
             {
-                "src": "images/النور الازرق/2.webp",
+                "src": "images/al-noor-al-azraq/al-noor-al-azraq-boat-jeddah-2.webp",
                 "alt": "Al-Noor Al-Azraq Boat - Photo 2"
             }
         ],
@@ -4540,11 +4540,11 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/جاكور/1.webp",
+                "src": "images/jaguar/jaguar-boat-jeddah-1.webp",
                 "alt": "Jaguar Boat (South Jeddah) - Photo 1"
             },
             {
-                "src": "images/جاكور/2.webp",
+                "src": "images/jaguar/jaguar-boat-jeddah-2.webp",
                 "alt": "Jaguar Boat (South Jeddah) - Photo 2"
             }
         ],
@@ -4599,11 +4599,11 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/غزال ابحر/1.webp",
+                "src": "images/ghazal-obhur/ghazal-obhur-boat-jeddah-1.webp",
                 "alt": "Ghazal Obhur Boat (South Jeddah) - Photo 1"
             },
             {
-                "src": "images/غزال ابحر/2.webp",
+                "src": "images/ghazal-obhur/ghazal-obhur-boat-jeddah-2.webp",
                 "alt": "Ghazal Obhur Boat (South Jeddah) - Photo 2"
             }
         ],
@@ -4658,11 +4658,11 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/بن شريق/1.webp",
+                "src": "images/bin-shuraiq/bin-shuraiq-boat-jeddah-1.webp",
                 "alt": "Bin Shuraiq Boat (South Jeddah) - Photo 1"
             },
             {
-                "src": "images/بن شريق/2.webp",
+                "src": "images/bin-shuraiq/bin-shuraiq-boat-jeddah-2.webp",
                 "alt": "Bin Shuraiq Boat (South Jeddah) - Photo 2"
             }
         ],
@@ -4717,11 +4717,11 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/شوق الليل/1.webp",
+                "src": "images/shawq-al-layl/shawq-al-layl-boat-jeddah-1.webp",
                 "alt": "Shawq Al-Layl Boat (South Jeddah) - Photo 1"
             },
             {
-                "src": "images/شوق الليل/2.webp",
+                "src": "images/shawq-al-layl/shawq-al-layl-boat-jeddah-2.webp",
                 "alt": "Shawq Al-Layl Boat (South Jeddah) - Photo 2"
             }
         ],
@@ -4776,127 +4776,127 @@ const fleetDetailsDataEn = {
         "pdfLinks": [],
         "images": [
             {
-                "src": "images/boat51.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 1"
             },
             {
-                "src": "images/boat52.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-2.webp",
                 "alt": "Shared Individual Seat Trips - Photo 2"
             },
             {
-                "src": "images/بارباروسا/1.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 3"
             },
             {
-                "src": "images/بارباروسا/5.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-5.webp",
                 "alt": "Shared Individual Seat Trips - Photo 4"
             },
             {
-                "src": "images/بارباروسا/8.webp",
+                "src": "images/barbaros/barbaros-boat-jeddah-8.webp",
                 "alt": "Shared Individual Seat Trips - Photo 5"
             },
             {
-                "src": "images/يخت بينتوس/1.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 6"
             },
             {
-                "src": "images/يخت بينتوس/2.webp",
+                "src": "images/beneteau/beneteau-yacht-jeddah-2.webp",
                 "alt": "Shared Individual Seat Trips - Photo 7"
             },
             {
-                "src": "images/اليخت الفاخر/Main Yakht.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 8"
             },
             {
-                "src": "images/اليخت الفاخر/2.webp",
+                "src": "images/large-luxury/large-luxury-yacht-jeddah-2.webp",
                 "alt": "Shared Individual Seat Trips - Photo 9"
             },
             {
-                "src": "images/امباسودر 36 اريا/1.webp",
+                "src": "images/baby-ambassador/baby-ambassador-baby-yacht-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 10"
             },
             {
-                "src": "images/اوراكس 40 قدم/1.webp",
+                "src": "images/baby-orax-40/baby-orax-40-baby-yacht-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 11"
             },
             {
-                "src": "images/الجوهري/1.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 12"
             },
             {
-                "src": "images/الجوهري/8.webp",
+                "src": "images/al-jawhari/al-jawhari-yacht-jeddah-8.webp",
                 "alt": "Shared Individual Seat Trips - Photo 13"
             },
             {
-                "src": "images/العميد/1.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 14"
             },
             {
-                "src": "images/العميد/2.webp",
+                "src": "images/al-ameed/al-ameed-boat-jeddah-2.webp",
                 "alt": "Shared Individual Seat Trips - Photo 15"
             },
             {
-                "src": "images/قارب نورسين الكبير/1.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 16"
             },
             {
-                "src": "images/قارب نورسين الكبير/2.webp",
+                "src": "images/norseen-large/norseen-large-boat-jeddah-2.webp",
                 "alt": "Shared Individual Seat Trips - Photo 17"
             },
             {
-                "src": "images/قمة الفوز/1.webp",
+                "src": "images/qimat-al-fawz/qimat-al-fawz-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 18"
             },
             {
-                "src": "images/سيفين/1.webp",
+                "src": "images/seven-1/seven-1-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 19"
             },
             {
-                "src": "images/سيفين 2/1.webp",
+                "src": "images/seven-2/seven-2-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 20"
             },
             {
-                "src": "images/سيفين 3/1.webp",
+                "src": "images/seven-3/seven-3-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 21"
             },
             {
-                "src": "images/شاهين/1.webp",
+                "src": "images/shaheen/shaheen-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 22"
             },
             {
-                "src": "images/بحر/1.webp",
+                "src": "images/bahr/bahr-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 23"
             },
             {
-                "src": "images/النور الازرق/1.webp",
+                "src": "images/al-noor-al-azraq/al-noor-al-azraq-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 24"
             },
             {
-                "src": "images/جاكور/1.webp",
+                "src": "images/jaguar/jaguar-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 25"
             },
             {
-                "src": "images/غزال ابحر/1.webp",
+                "src": "images/ghazal-obhur/ghazal-obhur-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 26"
             },
             {
-                "src": "images/بن شريق/1.webp",
+                "src": "images/bin-shuraiq/bin-shuraiq-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 27"
             },
             {
-                "src": "images/شوق الليل/1.webp",
+                "src": "images/shawq-al-layl/shawq-al-layl-boat-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 28"
             },
             {
-                "src": "images/boat51.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-1.webp",
                 "alt": "Shared Individual Seat Trips - Photo 29"
             },
             {
-                "src": "images/boat52.webp",
+                "src": "images/shared-seats-boat-trip-jeddah-2.webp",
                 "alt": "Shared Individual Seat Trips - Photo 30"
             },
             {
-                "src": "images/logo.webp",
+                "src": "images/orca-marine-trips-logo.webp",
                 "alt": "Shared Individual Seat Trips - Photo 31"
             }
         ],

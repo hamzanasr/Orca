@@ -308,8 +308,8 @@ function head({ title, desc, canonical, image, type = 'website', extra = '', sch
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image">
-${extra}<link rel="icon" type="image/webp" href="/images/logo.webp">
-<link rel="apple-touch-icon" href="/images/logo.webp">
+${extra}<link rel="icon" type="image/webp" href="/images/orca-marine-trips-logo.webp">
+<link rel="apple-touch-icon" href="/images/orca-marine-trips-logo.webp">
 <link rel="alternate" type="application/rss+xml" title="مدونة أوركا" href="${URL_BASE}/blog/feed.xml">
 <link rel="preload" href="/font/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -324,7 +324,7 @@ function header(current) {
   return `<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="hdr">
   <div class="container">
-    <a class="logo" href="/" aria-label="أوركا — الصفحة الرئيسية"><img src="/images/logo.webp" alt="" width="84" height="84"><span><b>أوركا <span>ORCA</span></b><small>تجربة تشدك للبحر</small></span></a>
+    <a class="logo" href="/" aria-label="أوركا — الصفحة الرئيسية"><img src="/images/orca-marine-trips-logo.webp" alt="" width="84" height="84"><span><b>أوركا <span>ORCA</span></b><small>تجربة تشدك للبحر</small></span></a>
     <nav class="nav" aria-label="القائمة الرئيسية">${NAV.map(([h, l]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
     <div class="hdr-cta">
       <a class="btn btn-wa btn-sm" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="احجز عبر واتساب">${ICON.wa}<span>احجز الآن</span></a>
@@ -341,7 +341,7 @@ function footer() {
   <div class="container">
     <div class="ftr-grid">
       <div>
-        <a class="logo" href="/"><img src="/images/logo.webp" alt="" width="84" height="84" loading="lazy"><span><b>أوركا <span>ORCA</span></b><small>تجربة تشدك للبحر</small></span></a>
+        <a class="logo" href="/"><img src="/images/orca-marine-trips-logo.webp" alt="" width="84" height="84" loading="lazy"><span><b>أوركا <span>ORCA</span></b><small>تجربة تشدك للبحر</small></span></a>
         <p>أوركا منصة سعودية لحجز وتأجير اليخوت والقوارب في جدة على البحر الأحمر: رحلات بياضة وأبو طير، جولات خور أبحر، الصيد، والحفلات.</p>
       </div>
       <div><h2>أدلة مختارة</h2><ul>${pillars.filter((s) => TOPIC[s]).map((s) => `<li><a href="/blog/${s}">${esc(shortTitle(TOPIC[s].title))}</a></li>`).join('')}</ul></div>
@@ -355,13 +355,13 @@ function footer() {
 const ppl = (n) => (n <= 10 ? `${n} أشخاص` : `${n} شخصاً`);
 const shortTitle = (t) => t.split(/[:؟]/)[0].trim();
 
-const ORG = { '@type': ['LocalBusiness', 'TravelAgency'], '@id': `${URL_BASE}/#org`, name: 'أوركا للرحلات البحرية', alternateName: ['ORCA Marine Trips', 'أوركا', 'bookorca'], url: `${URL_BASE}/`, logo: `${URL_BASE}/images/logo.png`, image: `${URL_BASE}/images/og-image.jpg`, telephone: '+966531403454', priceRange: '250 - 30,000 SAR', address: { '@type': 'PostalAddress', addressLocality: 'Jeddah', addressRegion: 'Makkah Province', addressCountry: 'SA' }, areaServed: { '@type': 'City', name: 'Jeddah' }, contactPoint: [{ '@type': 'ContactPoint', telephone: '+966568390147', contactType: 'reservations', availableLanguage: ['Arabic', 'English'], areaServed: 'SA' }] };
+const ORG = { '@type': ['LocalBusiness', 'TravelAgency'], '@id': `${URL_BASE}/#org`, name: 'أوركا للرحلات البحرية', alternateName: ['ORCA Marine Trips', 'أوركا', 'bookorca'], url: `${URL_BASE}/`, logo: `${URL_BASE}/images/orca-marine-trips-logo.png`, image: `${URL_BASE}/images/orca-yacht-boat-rental-jeddah.jpg`, telephone: '+966531403454', priceRange: '250 - 30,000 SAR', address: { '@type': 'PostalAddress', addressLocality: 'Jeddah', addressRegion: 'Makkah Province', addressCountry: 'SA' }, areaServed: { '@type': 'City', name: 'Jeddah' }, contactPoint: [{ '@type': 'ContactPoint', telephone: '+966568390147', contactType: 'reservations', availableLanguage: ['Arabic', 'English'], areaServed: 'SA' }] };
 const WEBSITE = { '@type': 'WebSite', '@id': `${URL_BASE}/#website`, url: `${URL_BASE}/`, name: 'أوركا للرحلات البحرية', inLanguage: 'ar', publisher: { '@id': `${URL_BASE}/#org` } };
 const BLOG_NODE = { '@type': 'Blog', '@id': `${URL_BASE}/blog/#blog`, url: `${URL_BASE}/blog/`, name: 'مدونة أوركا للرحلات البحرية', inLanguage: 'ar', publisher: { '@id': `${URL_BASE}/#org` } };
 
 // ---------------------------------------------------------------- article page
 function minutesOf(wc) { return Math.max(3, Math.round(wc / 170)); }
-function heroImage(a) { return a.image || (a.boats?.[0] && FLEET[a.boats[0]].img) || 'images/og-image.jpg'; }
+function heroImage(a) { return a.image || (a.boats?.[0] && FLEET[a.boats[0]].img) || 'images/orca-yacht-boat-rental-jeddah.jpg'; }
 
 function articlePage(a, all, wc) {
   const ctx = { links: [] };
@@ -456,7 +456,7 @@ function indexPage(all) {
   const desc = 'مدونة أوركا: أدلة عملية عن رحلات جزيرة بياضة وأبو طير، تأجير اليخوت والقوارب في جدة، الصيد، السلامة، والأسعار المحدثة 2026.';
   const schema = { '@context': 'https://schema.org', '@graph': [ORG, WEBSITE, { ...BLOG_NODE, description: desc, blogPost: list.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: `${URL_BASE}/blog/${a.slug}`, datePublished: a.published || TODAY })) }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${URL_BASE}/` }, { '@type': 'ListItem', position: 2, name: 'المدونة', item: url }] }] };
   const groups = Object.entries(CATS).map(([k, c]) => [k, c, list.filter((a) => a.cat === k)]).filter(([, , l]) => l.length);
-  return `${head({ title: 'مدونة أوركا: أدلة الرحلات البحرية في جدة | أوركا', desc, canonical: url, image: `${URL_BASE}/images/og-image.jpg`, schema })}
+  return `${head({ title: 'مدونة أوركا: أدلة الرحلات البحرية في جدة | أوركا', desc, canonical: url, image: `${URL_BASE}/images/orca-yacht-boat-rental-jeddah.jpg`, schema })}
 <body>
 ${header('/blog/')}
 <main id="main">
