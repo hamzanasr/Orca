@@ -74,6 +74,7 @@
   var tripsById = {}; D.trips.forEach(function (t) { tripsById[t.id] = t; });
   var addonsById = {}; D.addons.forEach(function (a) { addonsById[a.id] = a; });
   var guestsField = $('[data-field="guests"]', form);
+  var dateIn = $('input[name="date"]', form);
   var hoursField = $('[data-field="hours"]', form);
   var pkgStep = $('[data-step="pkg"]', form);
   var addonStep = $('[data-step="addons"]', form);
@@ -194,6 +195,9 @@
       }
     });
     if (addonStep) addonStep.hidden = !$$('.bp-addon-wrap', form).some(function (w) { return !w.hidden; });
+    // number only the steps that are showing (1, 2, 3… with no gaps)
+    var n = 0;
+    $$('.bp-step', form).forEach(function (st) { if (!st.hidden) { var num = $('.bp-num', st); if (num) num.textContent = ++n; } });
 
     render(t, p);
   }
@@ -201,6 +205,9 @@
   function render(t, p) {
     var lines = [], total = 0, onRequest = false, chosen = [];
     var d = day();
+    // trip and package cards show the price for the chosen day
+    $$('.bp-card-price[data-we]', form).forEach(function (el) { el.textContent = d === 'weekend' ? el.dataset.we : el.dataset.wd; });
+    var dateVal = dateIn ? dateIn.value : '';
     var guests = state.guests || 1;
     if (t) {
       var hourly = t.hourly || (p && p.hourly);
@@ -208,7 +215,8 @@
       var label = t.name + (p ? ' — ' + p.name : '') + (hourly ? ' (' + hoursLabel(state.hours) + ' ' + (ar ? (state.hours > 2 && state.hours < 11 ? 'ساعات' : 'ساعة') : 'h') + ')' : '');
       if (tp == null) { onRequest = true; lines.push([label, ar ? 'عند الطلب' : 'On request']); }
       else { total += tp; lines.push([label, fmt(tp)]); }
-      if (d === 'weekend' && $('input[name="day"]', form)) lines.push([ar ? 'اليوم' : 'Day', ar ? 'الويكند' : 'Weekend']);
+      if (dateVal) lines.push([ar ? 'التاريخ' : 'Date', dateLabel(dateVal)]);
+      if ($('input[name="day"]', form)) lines.push([ar ? 'السعر' : 'Rate', d === 'weekend' ? (ar ? 'سعر الويكند' : 'Weekend rate') : (ar ? 'سعر وسط الأسبوع' : 'Weekday rate')]);
       if (D.cap || D.seats) lines.push([D.seats ? (ar ? 'عدد المقاعد' : 'Seats') : (ar ? 'عدد الأشخاص' : 'Guests'), String(guests)]);
       $$('.bp-addon-wrap', form).forEach(function (w) {
         if (w.hidden) return;
@@ -239,7 +247,7 @@
     $$('.bp-total-val').forEach(function (el) { el.textContent = totalTxt; });
 
     // WhatsApp message
-    var date = $('input[name="date"]', form).value;
+    var date = dateVal ? dateLabel(dateVal) : '';
     var msg = [];
     msg.push(ar ? 'السلام عليكم، أرغب في حجز:' : 'Hello, I would like to book:');
     msg.push((ar ? 'القارب: ' : 'Boat: ') + D.boat);
@@ -275,17 +283,37 @@
     } else if (holder.dataset.qtyFor) state.qty[holder.dataset.qtyFor] = (state.qty[holder.dataset.qtyFor] || 1) + dir;
     sync();
   });
-  // The date field also picks weekday/weekend (Friday and Saturday count as weekend).
-  var dateIn = $('input[name="date"]', form);
+  // The date decides weekday/weekend by itself (Thursday, Friday and Saturday are the weekend).
+  // Picking the other day by hand clears the date, so the two never disagree.
+  function isWeekend(v) { var wd = new Date(v + 'T12:00:00').getDay(); return wd === 4 || wd === 5 || wd === 6; }
+  function dateLabel(v) {
+    var dt = new Date(v + 'T12:00:00');
+    try { return dt.toLocaleDateString(ar ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return v; }
+  }
   if (dateIn) {
     var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
     dateIn.min = today.toISOString().slice(0, 10);
-    dateIn.addEventListener('change', function () {
+    var dayHint = document.createElement('small'); dayHint.className = 'bp-hint bp-day-hint';
+    dateIn.parentNode.appendChild(dayHint);
+    var onDate = function () {
       var seg = $$('input[name="day"]', form);
-      if (!seg.length || !dateIn.value) return;
-      var wd = new Date(dateIn.value + 'T12:00:00').getDay();
-      var we = wd === 5 || wd === 6;
-      seg.forEach(function (r) { r.checked = r.value === (we ? 'weekend' : 'weekday'); });
+      if (dateIn.value && dateIn.value < dateIn.min) dateIn.value = dateIn.min;
+      if (dateIn.value) {
+        var we = isWeekend(dateIn.value);
+        seg.forEach(function (r) { r.checked = r.value === (we ? 'weekend' : 'weekday'); });
+        var nm = new Date(dateIn.value + 'T12:00:00').toLocaleDateString(ar ? 'ar-SA' : 'en-GB', { weekday: 'long' });
+        dayHint.textContent = seg.length ? nm + ' · ' + (we ? (ar ? 'يُحتسب سعر الويكند' : 'weekend rate applies') : (ar ? 'يُحتسب سعر وسط الأسبوع' : 'weekday rate applies')) : nm;
+        dayHint.classList.toggle('is-we', we && seg.length > 0);
+      } else dayHint.textContent = '';
+      sync();
+    };
+    dateIn.addEventListener('input', onDate);
+    dateIn.addEventListener('change', onDate);
+    $$('input[name="day"]', form).forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (dateIn.value && isWeekend(dateIn.value) !== (r.value === 'weekend')) { dateIn.value = ''; dayHint.textContent = ''; }
+      });
     });
   }
 

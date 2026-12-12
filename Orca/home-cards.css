@@ -1,0 +1,53 @@
+/* Home page boat cards, wavesapp-style: square photo, name, price per hour, guests and marina.
+   Loaded after style.min.css by Orca/index.html and Orca/en/index.html (see boats-src/home.mjs). */
+
+/* Grid: 4 across on desktop, 3 / 2 on tablets, 1 on phones */
+.packages-grid,
+#cat-featured .packages-grid,
+#cat-yachts .packages-grid,
+#cat-individual-trips .packages-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:stretch;align-items:stretch}
+@media (max-width:1180px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:880px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (max-width:560px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+/* Card */
+.minimalist-boat-card{position:relative;padding:10px;border-radius:14px;border:1px solid #EDF1F5;box-shadow:0 2px 14px rgba(11,37,69,.07);height:100%}
+.minimalist-boat-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(11,37,69,.12);border-color:#DCE6EE}
+
+/* Square photo with rounded corners inside the card */
+.minimalist-boat-card .package-slider{aspect-ratio:1/1!important;height:auto!important;width:100%;border-radius:10px;overflow:hidden;background:#E3ECF2}
+.minimalist-boat-card .package-slider .slide{aspect-ratio:auto;width:100%;height:100%;object-fit:cover;object-position:center}
+.minimalist-boat-card .package-slider .slider-btn{width:32px;height:32px;font-size:.8rem;opacity:0;transition:opacity .2s}
+.minimalist-boat-card:hover .package-slider .slider-btn,.minimalist-boat-card .package-slider:focus-within .slider-btn{opacity:1}
+@media (hover:none){.minimalist-boat-card .package-slider .slider-btn{opacity:.9}}
+
+/* Badge: a small pill over the photo, one line */
+.minimalist-boat-card>.package-badge{position:absolute;top:18px;inset-inline-start:18px;inset-inline-end:auto;z-index:4;max-width:calc(100% - 36px);font-size:.72rem;padding:4px 10px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+
+/* Body */
+.minimalist-boat-card .card-compact-body{padding:12px 4px 2px;gap:8px}
+.minimalist-boat-card .card-header-row{display:block}
+.minimalist-boat-card .card-header-row .package-name{font-size:1.05rem;line-height:1.4;color:#0B3C6B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.minimalist-boat-card .card-cat-tag{display:none}
+
+/* Price line: "ابتداء من 480 ر.س / للساعة" */
+.card-price-line{margin:0;font-size:.85rem;color:#5B6B7C;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.card-price-line strong{font-size:1.15rem;font-weight:800;color:#0B2545}
+.card-price-line .cpl-unit{font-weight:700;color:#0B2545}
+.card-price-line .cpl-tag{flex-basis:100%;font-size:.74rem;color:#0FA3B1;font-weight:700}
+
+/* Guests and marina as plain lines, no boxes */
+.minimalist-boat-card .boat-quick-specs{flex-direction:column;align-items:flex-start;gap:4px}
+.minimalist-boat-card .quick-spec-badge{background:none;border:0;padding:0;font-size:.8rem;font-weight:600;color:#3B4A5A;border-radius:0}
+.minimalist-boat-card .quick-spec-badge i{color:#0FA3B1;width:16px;text-align:center}
+.minimalist-boat-card .quick-spec-badge.highlight-feature{display:none}
+
+/* The long price table lives on the boat page now */
+.minimalist-boat-card .card-pricing-block{display:none}
+
+/* Buttons pinned to the bottom so cards in a row line up */
+.minimalist-boat-card .card-action-buttons{margin-top:auto;padding-top:6px;display:flex;gap:6px}
+.minimalist-boat-card .card-action-buttons .btn{min-height:40px;padding:8px 10px;font-size:.84rem;border-radius:8px}
+.minimalist-boat-card .card-action-buttons .btn-boat-page{flex:1}
+.minimalist-boat-card .card-action-buttons .btn-card-book{flex:1}
+.minimalist-boat-card .card-action-buttons .btn-share-icon{flex:0 0 40px;width:40px;padding:0}
