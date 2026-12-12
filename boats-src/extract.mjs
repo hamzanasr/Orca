@@ -23,8 +23,9 @@ for (const lang of ['ar', 'en']) {
     const desc = strip((main.match(/detail-desc[^>]*>([\s\S]*?)<\/p>/) || [, ''])[1]);
     const images = [...main.matchAll(/<img class="slide[^"]*"([^>]*)>/g)].map((m) => {
       const a = m[1];
-      const ds = a.match(/data-src="([^"]+)"/);
-      const src = ds ? ds[1] : a.match(/ src="([^"]+)"/)[1];
+      // some pages carry a placeholder data-src before the real one: take the first real image path
+      const cands = [...a.matchAll(/(?:data-src| src)="([^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('data:'));
+      const src = cands[0];
       return { src: src.replace(/^\.\.\/(\.\.\/)?/, ''), alt: strip((a.match(/alt="([^"]*)"/) || [, ''])[1]) };
     });
     const marinaLi = [...main.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => strip(m[1])).find((t) => /مرسى الانطلاق|Departure Marina|Departure marina/i.test(t));
