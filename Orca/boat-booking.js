@@ -275,7 +275,7 @@
     } else if (holder.dataset.qtyFor) state.qty[holder.dataset.qtyFor] = (state.qty[holder.dataset.qtyFor] || 1) + dir;
     sync();
   });
-  // The date field also picks weekday/weekend (Friday and Saturday count as weekend).
+  // The date field also picks weekday/weekend (Thursday, Friday and Saturday count as weekend).
   var dateIn = $('input[name="date"]', form);
   if (dateIn) {
     var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -284,7 +284,7 @@
       var seg = $$('input[name="day"]', form);
       if (!seg.length || !dateIn.value) return;
       var wd = new Date(dateIn.value + 'T12:00:00').getDay();
-      var we = wd === 5 || wd === 6;
+      var we = wd === 4 || wd === 5 || wd === 6;
       seg.forEach(function (r) { r.checked = r.value === (we ? 'weekend' : 'weekday'); });
     });
   }
