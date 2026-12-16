@@ -30,5 +30,6 @@ node boats-src/build.mjs orca-7    # one boat
 
 - `setup-calendars.mjs`: creates one private Google Calendar per boat (Asia/Riyadh), shares it with the
   owner email (`role: owner`), and writes `boats-src/calendars.json` (idempotent).
-- `build-worker.mjs`: embeds `boats-src/calendars.json` into `Orca/_worker.js` (scoped to `/api/*` via
-  `Orca/_routes.json`). Requires `GOOGLE_CLIENT_EMAIL` and `GOOGLE_PRIVATE_KEY` in Cloudflare Pages Secrets.
+- `build-worker.mjs`: embeds `boats-src/calendars.json` into `worker/index.js` (wired via root
+  `wrangler.jsonc` with `run_worker_first: ["/api/*"]`). Requires `GOOGLE_CLIENT_EMAIL` and
+  `GOOGLE_PRIVATE_KEY` in Cloudflare Worker Secrets.

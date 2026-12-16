@@ -1,0 +1,15 @@
+{
+  "name": "orca",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-10",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "Orca",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+}

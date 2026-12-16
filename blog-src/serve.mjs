@@ -16,7 +16,7 @@ if (process.env.GOOGLE_SA_KEY_FILE && fs.existsSync(process.env.GOOGLE_SA_KEY_FI
   workerEnv = { GOOGLE_CLIENT_EMAIL: sa.client_email, GOOGLE_PRIVATE_KEY: sa.private_key };
 }
 let workerMod = null;
-const workerFile = path.join(ROOT, '_worker.js');
+const workerFile = path.resolve(ROOT, '..', 'worker', 'index.js');
 if (fs.existsSync(workerFile)) {
   workerMod = (await import(pathToFileURL(workerFile).href)).default;
 }
