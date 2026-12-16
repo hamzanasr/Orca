@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'large-yacht': [
             { id: 'bayadah-hourly', name: 'رحلة بياضة (ساعة - بحد أدنى ساعتين)', hourlyPriceWeekday: 1980, hourlyPriceWeekend: 2180 },
             { id: 'abu-tair-hourly', name: 'رحلة جزيرة أبو طير (ساعة - بحد أدنى ساعتين (+300 ريال/رحلة))', hourlyPriceWeekday: 2280, hourlyPriceWeekend: 2480 },
-            { id: 'creek-hourly', name: 'رحلة خور (ساعة - بحد أدنى ساعتين)', hourlyPriceWeekday: 1980, hourlyPriceWeekend: 2180 }
+            { id: 'creek-hourly', name: 'رحلة خور (ساعة - بحد أدنى ساعتين)', hourlyPriceWeekday: 2000, hourlyPriceWeekend: 2200 }
         ],
         'baby-yacht-ambassador': [
             { id: 'bayadah', name: 'رحلة بياضة (6 ساعات)', basePriceWeekday: 1980, basePriceWeekend: 2280, duration: 6 },
@@ -878,7 +878,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ny = (newYachts[vessel] && newYachts[vessel].hourly) ? newYachts[vessel] : null;
         if (!yachtHoursInput || (vessel !== 'large-yacht' && vessel !== 'aqua' && !ny)) return;
         let minHrs = vessel === 'aqua' ? 3 : 2;
-        let maxHrs = 12;
+        let maxHrs = (vessel === 'large-yacht' && tripTypeSelect.value === 'creek-hourly') ? 6 : 12;
         if (ny) {
             const creek = tripTypeSelect.value === 'creek-hourly';
             minHrs = creek ? ny.creekMin : ny.islandMin;
@@ -2559,7 +2559,7 @@ const fleetDetailsData = {
                 "text": "مرسى الانطلاق: مرسى البحر الأحمر"
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الحجز والطلبات الخاصة</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">السعر الأساسي للساعة</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 أسبوع | 2,180 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">الطلبات الخاصة (تزيين، كيك، بوفيه...)</span></div>\r\n                                    <div class=\"trip-price\"><small class=\"weekend-note\">متاحة عند الطلب (يرجى تحديد طلبك في حاسبة الأسعار بالأسفل)</small></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/large-yacht\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('large-yacht')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/large-yacht')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-gift\"></i> خيارات الحجز والطلبات الخاصة</h4>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">جولة الخور (شرم أبحر) (ساعة)</span></div>\r\n                                    <div class=\"trip-price\"><strong>2,000 أسبوع | 2,200 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">بياضة / خور سعود (ساعة)</span></div>\r\n                                    <div class=\"trip-price\"><strong>1,980 أسبوع | 2,180 ويكند</strong></div>\r\n                                </div>\r\n                                <div class=\"trip-price-item border-top-dash\">\r\n                                    <div class=\"trip-info\"><span class=\"trip-name\">الطلبات الخاصة (تزيين، كيك، بوفيه...)</span></div>\r\n                                    <div class=\"trip-price\"><small class=\"weekend-note\">متاحة عند الطلب (يرجى تحديد طلبك في حاسبة الأسعار بالأسفل)</small></div>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"package-actions\">\r\n                                <a href=\"boats/large-yacht\" class=\"btn btn-outline\"><i class=\"fa-solid fa-circle-info\"></i> التفاصيل</a>\r\n                                <button type=\"button\" class=\"btn btn-dark\" onclick=\"openCalculatorModal('large-yacht')\"><i class=\"fa-solid fa-calculator\"></i> احسب واحجز</button>\r\n                                <button type=\"button\" class=\"btn btn-share\" onclick=\"shareBoatFromCard(this, 'boats/large-yacht')\" title=\"مشاركة رابط القارب\"><i class=\"fa-solid fa-share-nodes\"></i> مشاركة</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>",
         "pdfLinks": [],
         "images": [
             {
@@ -4028,7 +4028,7 @@ const fleetDetailsDataEn = {
         "pricingRows": [
             {
                 "label": "Creek Cruise (Hourly)",
-                "val": "1,980 Wkday | 2,180 Wkend",
+                "val": "2,000 Wkday | 2,200 Wkend",
                 "icon": "fa-solid fa-ship"
             },
             {
@@ -4063,7 +4063,7 @@ const fleetDetailsDataEn = {
                 "text": "Minimum booking duration: 2 hours."
             }
         ],
-        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-champagne-glasses\" style=\"color: var(--gold);\"></i> Royal Large Yacht Hourly Rates (Min 2 Hours Booking)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island or Khor Saud Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted for island cruise</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Grand Cruise</span>\n                <small class=\"weekend-note\">+300 SAR flat fuel surcharge per trip</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,480 Wkend (Hourly)</strong></div>\n        </div>",
+        "packagesHtml": "<h4 class=\"box-title\"><i class=\"fa-solid fa-champagne-glasses\" style=\"color: var(--gold);\"></i> Royal Large Yacht Hourly Rates (Min 2 Hours Booking)</h4>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Obhur Creek Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,000 Wkday | 2,200 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Bayadah Island or Khor Saud Grand Cruise</span>\n                <small class=\"weekend-note\">Up to 30 guests permitted for island cruise</small>\n            </div>\n            <div class=\"trip-price\"><strong>1,980 Wkday | 2,180 Wkend (Hourly)</strong></div>\n        </div>\n        <div class=\"trip-price-item\">\n            <div class=\"trip-info\">\n                <span class=\"trip-name\">Abu Tair Island Grand Cruise</span>\n                <small class=\"weekend-note\">+300 SAR flat fuel surcharge per trip</small>\n            </div>\n            <div class=\"trip-price\"><strong>2,280 Wkday | 2,480 Wkend (Hourly)</strong></div>\n        </div>",
         "pdfLinks": [],
         "images": [
             {

@@ -328,6 +328,7 @@ export const BOATS = {
     trips: [
       { id: 'bayada', group: 'island', icon: 'island', name: N.bayadaKhor, dur: T('ساعتان كحد أدنى', '2 hours minimum'), hourly: true, p: 1980, w: 2180, minH: 2, maxH: 12 },
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: T('ساعتان كحد أدنى', '2 hours minimum'), hourly: true, p: 2280, w: 2480, minH: 2, maxH: 12 },
+      { ...creek(2000, null, { w: 2200, minH: 2, dur: T('ساعتان كحد أدنى', '2 hours minimum') }), noGuests: false },
     ],
     addons: [{ id: 'special', icon: 'cake', name: T('طلبات خاصة', 'Special requests'), desc: T('تزيين، كيك، بوفيه', 'Decoration, cake, buffet'), quote: true }],
   },
