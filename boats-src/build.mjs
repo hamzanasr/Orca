@@ -15,7 +15,7 @@ import { sprite, icon } from './icons.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 4; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 5; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -29,7 +29,7 @@ const L = {
     captain: 'كابتن', included: 'مشمول', amenities: 'المرافق المتوفرة', showAll: (n) => `عرض الكل (${n})`, choose: 'اختار رحلتك',
     share: 'مشاركة', prev: 'الصورة السابقة', next: 'الصورة التالية', photo: (i) => `الصورة ${i}`, close: 'إغلاق',
     bookTitle: 'احجز رحلتك', s1: 'اختر الرحلة', s2: 'اختر الباقة', s3: 'التفاصيل', s4: 'الإضافات', optional: 'اختياري',
-    day: 'اليوم', weekday: 'وسط الأسبوع', weekend: 'الويكند', date: 'التاريخ', hours: 'عدد الساعات', guestsLbl: 'عدد الأشخاص', seatsLbl: 'عدد المقاعد',
+    day: 'اليوم', weekday: 'وسط الأسبوع', weekend: 'الويكند', date: 'التاريخ', time: 'وقت الانطلاق', hours: 'عدد الساعات', guestsLbl: 'عدد الأشخاص', seatsLbl: 'عدد المقاعد',
     perHour: 'للساعة', perPerson: 'للشخص', onRequest: 'عند الطلب', summary: 'ملخص الحجز', total: 'الإجمالي',
     wa: 'احجز عبر واتساب', call: 'اتصال', fine: 'السعر تقديري ويتأكد معك عبر واتساب قبل الدفع.', pickTrip: 'اختر رحلة لعرض السعر',
     more: 'تفاصيل القارب وجدول الأسعار الكامل', fromShort: 'من', hourUnit: 'ساعة',
@@ -40,7 +40,7 @@ const L = {
     captain: 'Captain', included: 'Included', amenities: 'Amenities', showAll: (n) => `Show all (${n})`, choose: 'Choose your trip',
     share: 'Share', prev: 'Previous photo', next: 'Next photo', photo: (i) => `Photo ${i}`, close: 'Close',
     bookTitle: 'Book your trip', s1: 'Choose a trip', s2: 'Choose a package', s3: 'Details', s4: 'Add-ons', optional: 'optional',
-    day: 'Day', weekday: 'Weekday', weekend: 'Weekend', date: 'Date', hours: 'Hours', guestsLbl: 'Guests', seatsLbl: 'Seats',
+    day: 'Day', weekday: 'Weekday', weekend: 'Weekend', date: 'Date', time: 'Start time', hours: 'Hours', guestsLbl: 'Guests', seatsLbl: 'Seats',
     perHour: 'per hour', perPerson: 'per guest', onRequest: 'On request', summary: 'Booking summary', total: 'Total',
     wa: 'Book on WhatsApp', call: 'Call', fine: 'Estimated price, confirmed with you on WhatsApp before payment.', pickTrip: 'Choose a trip to see the price',
     more: 'Boat details and full price list', fromShort: 'from', hourUnit: 'hr',
@@ -251,6 +251,14 @@ function booking(lang, slug, boat, x) {
                             ${guestsOn ? stepper('guests', boat.seats ? t.seatsLbl : t.guestsLbl, boat.minGuests || 1, maxG, defG) : ''}
                             ${boat.trips.some((tr) => tr.hourly) ? stepper('hours', t.hours, 1, 12, 1) : ''}
                         </div>
+                        <div class="bp-time-box" data-field="time">
+                            <div class="bp-time-head">
+                                <span class="bp-label">${icon('clock')} ${t.time}</span>
+                                <span class="bp-time-meta" aria-live="polite"></span>
+                            </div>
+                            <div class="bp-slots" role="radiogroup" aria-label="${t.time}"></div>
+                            <div class="bp-busy-note" hidden></div>
+                        </div>
                     </fieldset>
                     ${addons.length ? `<fieldset class="bp-step" data-step="addons">
                         <legend><span class="bp-num">${boat.trips.some((tr) => tr.pkgs) ? 4 : 3}</span>${t.s4} <small>(${t.optional})</small></legend>
@@ -286,19 +294,25 @@ function amenDialog(lang, boat) {
         </dialog>`;
 }
 
+function tripHours(tr) {
+  if (tr.hourly) return null;
+  const m = (tr.dur?.en || '').match(/(\d+)\s*hours?/i) || (tr.id || '').match(/(\d+)$/);
+  return m ? +m[1] : 6;
+}
+
 function clientData(lang, slug, boat, x) {
   const pick = (o) => o && Object.fromEntries(Object.entries(o).filter(([k]) => !['name', 'desc', 'dur', 'icon'].includes(k)));
   const name = (o) => (o.name ? o.name[lang] : '');
   return {
-    lang, boat: x.title, url: `https://bookorca.com/${lang === 'en' ? 'en/' : ''}boats/${slug}`,
+    lang, slug, boat: x.title, url: `https://bookorca.com/${lang === 'en' ? 'en/' : ''}boats/${slug}`,
     cap: boat.maxGuests || boat.cap || null, minGuests: boat.minGuests || 1, seats: !!boat.seats,
-    trips: boat.trips.map((tr) => ({ ...pick(tr), name: name(tr), pkgs: tr.pkgs ? tr.pkgs.map((p) => ({ ...pick(p), name: name(p) })) : undefined })),
+    trips: boat.trips.map((tr) => ({ ...pick(tr), durH: tripHours(tr), name: name(tr), pkgs: tr.pkgs ? tr.pkgs.map((p) => ({ ...pick(p), name: name(p) })) : undefined })),
     addons: (boat.addons || []).map((a) => ({ ...pick(a), name: name(a) })),
   };
 }
 
 function block(lang, slug, boat, x, up) {
-  const icons = ['share', 'chevron', 'pin', 'users', 'captain', 'grid', 'minus', 'plus', 'check', 'close', 'info', 'whatsapp', 'calendar',
+  const icons = ['share', 'chevron', 'pin', 'users', 'captain', 'grid', 'minus', 'plus', 'check', 'close', 'info', 'whatsapp', 'calendar', 'clock',
     ...(boat.amenities || []).map((k) => AMENITIES[k].icon),
     ...boat.trips.map((tr) => tr.icon || 'anchor'),
     ...(boat.addons || []).map((a) => a.icon || 'plus')];

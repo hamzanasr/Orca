@@ -25,3 +25,10 @@ node boats-src/build.mjs orca-7    # one boat
 - `home.mjs`: points the home-page cards (Arabic and English) at those covers and writes the price line
   (creek cruises show the hourly price, e.g. "480 / per hour"). Run `node boats-src/home.mjs` after
   changing prices in `data.mjs`. Styles are in `Orca/home-cards.css` (bump `CSS_V` in `home.mjs`).
+
+## Live Google Calendar availability
+
+- `setup-calendars.mjs`: creates one private Google Calendar per boat (Asia/Riyadh), shares it with the
+  owner email (`role: owner`), and writes `boats-src/calendars.json` (idempotent).
+- `build-worker.mjs`: embeds `boats-src/calendars.json` into `Orca/_worker.js` (scoped to `/api/*` via
+  `Orca/_routes.json`). Requires `GOOGLE_CLIENT_EMAIL` and `GOOGLE_PRIVATE_KEY` in Cloudflare Pages Secrets.

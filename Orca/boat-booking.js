@@ -76,12 +76,15 @@
   var guestsField = $('[data-field="guests"]', form);
   var dateIn = $('input[name="date"]', form);
   var hoursField = $('[data-field="hours"]', form);
+  var timeField = $('[data-field="time"]', form);
   var pkgStep = $('[data-step="pkg"]', form);
   var addonStep = $('[data-step="addons"]', form);
   var state = {
     guests: guestsField ? +$('output', guestsField).textContent : null,
     hours: 1,
-    qty: {}
+    qty: {},
+    startMin: null,
+    availCache: {}
   };
 
   function trip() { var r = $('input[name="trip"]:checked', form); return r ? tripsById[r.value] : null; }
@@ -142,6 +145,195 @@
     return String(h).replace('.5', '½').replace(/^0/, '');
   }
 
+  // ── Live availability & time slots (Riyadh UTC+3) ───────────────
+  var BUFFER_MS = 30 * 60000;
+  function fmtClock(min) {
+    var m = ((min % 1440) + 1440) % 1440;
+    var h24 = Math.floor(m / 60), mm = m % 60;
+    var pm = h24 >= 12;
+    var h12 = h24 % 12 || 12;
+    var pad = mm < 10 ? '0' + mm : String(mm);
+    return h12 + ':' + pad + ' ' + (ar ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM'));
+  }
+  function fmtDur(h) {
+    if (h === 0.5) return ar ? 'نصف ساعة' : '30 min';
+    if (h === 1) return ar ? 'ساعة' : '1 hr';
+    if (h === 2) return ar ? 'ساعتان' : '2 hrs';
+    return hoursLabel(h) + ' ' + (ar ? (h > 2 && h < 11 ? 'ساعات' : 'ساعة') : 'hrs');
+  }
+  function fmtWindow(startMin, durH) {
+    var endMin = startMin + Math.round(durH * 60);
+    var nextDay = endMin >= 1440 ? (ar ? ' (اليوم التالي)' : ' (next day)') : '';
+    return fmtClock(startMin) + ' – ' + fmtClock(endMin) + nextDay;
+  }
+  function currentDurationHours(t, p) {
+    if (!t) return 1;
+    var base = (t.hourly || (p && p.hourly)) ? state.hours : (t.durH || 6);
+    var extra = 0;
+    $$('.bp-addon-wrap', form).forEach(function (w) {
+      if (w.hidden) return;
+      var cb = $('input', w);
+      if (!cb || !cb.checked) return;
+      var a = addonsById[w.dataset.addon];
+      if (a && a.unit === 'hour') extra += (state.qty[a.id] || a.minQty || 0);
+    });
+    return base + extra;
+  }
+  function slotConfig(t, p) {
+    if (!t) return { start: 420, end: 1320, step: 60 };
+    if (t.group === 'creek') return { start: 420, end: 1380, step: 30 };
+    if (t.group === 'fishing') return { start: 300, end: 1380, step: 60 };
+    if (t.group === 'island') {
+      var minH = (p && p.minH) || t.minH || 6;
+      if ((t.hourly || (p && p.hourly)) && minH <= 2) return { start: 360, end: 1200, step: 60 };
+      return { start: 360, end: 960, step: 60 };
+    }
+    return { start: 420, end: 1320, step: 60 };
+  }
+  function riyadhMins(ms, dayBaseMs) {
+    return Math.round((ms - dayBaseMs) / 60000);
+  }
+  function fetchAvailability(dateVal) {
+    if (!timeField || !D.slug || !dateVal) return;
+    var cur = state.availCache[dateVal];
+    if (cur && (cur.loading || Date.now() - cur.ts < 30000)) return;
+    state.availCache[dateVal] = { ts: Date.now(), loading: true, busy: [] };
+    fetch('/api/availability?boat=' + encodeURIComponent(D.slug) + '&date=' + encodeURIComponent(dateVal))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        state.availCache[dateVal] = {
+          ts: Date.now(),
+          loading: false,
+          configured: !!j.configured,
+          error: !!j.error,
+          busy: Array.isArray(j.busy) ? j.busy : []
+        };
+        sync();
+      })
+      .catch(function () {
+        state.availCache[dateVal] = { ts: Date.now(), loading: false, configured: false, error: true, busy: [] };
+        sync();
+      });
+  }
+  function renderSlots(t, p) {
+    if (!timeField) return;
+    var slotsEl = $('.bp-slots', timeField);
+    var metaEl = $('.bp-time-meta', timeField);
+    var busyEl = $('.bp-busy-note', timeField);
+    var dateVal = dateIn ? dateIn.value : '';
+    slotsEl.innerHTML = '';
+    busyEl.hidden = true;
+    busyEl.innerHTML = '';
+    metaEl.classList.remove('is-warn');
+
+    if (!dateVal) {
+      state.startMin = null;
+      metaEl.textContent = '';
+      var msg0 = document.createElement('p');
+      msg0.className = 'bp-time-msg';
+      msg0.textContent = ar ? 'اختر التاريخ أعلاه لعرض الأوقات المتاحة والمحجوزة.' : 'Select a date above to see available and booked times.';
+      slotsEl.appendChild(msg0);
+      return;
+    }
+
+    var entry = state.availCache[dateVal];
+    if (!entry) {
+      fetchAvailability(dateVal);
+      entry = state.availCache[dateVal];
+    }
+    if (entry && entry.loading) {
+      metaEl.textContent = ar ? 'جاري فحص التوفر…' : 'Checking availability…';
+      var msgL = document.createElement('p');
+      msgL.className = 'bp-time-msg';
+      msgL.textContent = ar ? 'جاري تحميل مواعيد القارب لهذا اليوم…' : 'Loading boat schedule for this date…';
+      slotsEl.appendChild(msgL);
+      return;
+    }
+
+    var busy = (entry && entry.busy) || [];
+    var durH = currentDurationHours(t, p);
+    var cfg = slotConfig(t, p);
+    var dayBaseMs = Date.parse(dateVal + 'T00:00:00+03:00');
+    var dayEndMs = dayBaseMs + 86400000;
+    var nowCut = Date.now() + 60 * 60000;
+    var parsedBusy = busy.map(function (b) { return { s: Date.parse(b.start), e: Date.parse(b.end) }; }).filter(function (b) { return !isNaN(b.s) && !isNaN(b.e); });
+
+    var list = [], availCount = 0;
+    for (var m = cfg.start; m <= cfg.end; m += cfg.step) {
+      var sMs = dayBaseMs + m * 60000;
+      if (sMs < nowCut) continue;
+      var eMs = sMs + Math.round(durH * 60) * 60000;
+      var conflict = false;
+      for (var i = 0; i < parsedBusy.length; i++) {
+        if (sMs < parsedBusy[i].e + BUFFER_MS && eMs > parsedBusy[i].s - BUFFER_MS) { conflict = true; break; }
+      }
+      if (!conflict) availCount++;
+      list.push({ m: m, busy: conflict });
+    }
+
+    if (state.startMin != null) {
+      var keep = false;
+      for (var k = 0; k < list.length; k++) if (list[k].m === state.startMin && !list[k].busy) { keep = true; break; }
+      if (!keep) state.startMin = null;
+    }
+
+    if (!list.length) {
+      var msgP = document.createElement('p');
+      msgP.className = 'bp-time-msg';
+      msgP.textContent = ar ? 'انتهت أوقات الانطلاق المتاحة لهذا اليوم — اختر تاريخاً قادماً.' : 'No remaining departure times today — please pick an upcoming date.';
+      slotsEl.appendChild(msgP);
+      metaEl.textContent = '';
+      return;
+    }
+
+    if (availCount === 0) {
+      metaEl.textContent = ar ? 'محجوز بالكامل' : 'Fully booked';
+      metaEl.classList.add('is-warn');
+      var msgF = document.createElement('p');
+      msgF.className = 'bp-time-msg is-full';
+      msgF.textContent = ar
+        ? 'هذا اليوم محجوز بالكامل للرحلة المختارة (' + fmtDur(durH) + ') — جرّب تاريخاً آخر أو مدة أقصر.'
+        : 'Fully booked on this date for the selected duration (' + fmtDur(durH) + ') — try another date or shorter duration.';
+      slotsEl.appendChild(msgF);
+    } else {
+      if (state.startMin != null) {
+        metaEl.textContent = fmtWindow(state.startMin, durH) + ' (' + fmtDur(durH) + ')';
+      } else {
+        metaEl.textContent = ar ? (availCount + ' وقت متاح · مدة الرحلة ' + fmtDur(durH)) : (availCount + ' times available · ' + fmtDur(durH));
+      }
+      list.forEach(function (slot) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bp-slot' + (slot.busy ? ' is-busy' : '') + (state.startMin === slot.m ? ' is-on' : '');
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', state.startMin === slot.m ? 'true' : 'false');
+        if (slot.busy) {
+          btn.disabled = true;
+          btn.innerHTML = '<span>' + fmtClock(slot.m) + '</span><small>' + (ar ? 'محجوز' : 'Booked') + '</small>';
+        } else {
+          btn.dataset.min = String(slot.m);
+          btn.textContent = fmtClock(slot.m);
+        }
+        slotsEl.appendChild(btn);
+      });
+    }
+
+    // Show concise summary of busy blocks overlapping this day
+    var dayBusy = parsedBusy.filter(function (b) { return b.s < dayEndMs && b.e > dayBaseMs; });
+    if (dayBusy.length) {
+      var fullDay = dayBusy.some(function (b) { return b.s <= dayBaseMs && b.e >= dayEndMs; });
+      var txt = fullDay
+        ? (ar ? 'اليوم مغلق بالكامل في جدول القارب.' : 'This boat is blocked all day on this date.')
+        : (ar ? 'أوقات محجوزة في هذا اليوم: ' : 'Booked times on this date: ') + dayBusy.map(function (b) {
+            var sm = Math.max(0, riyadhMins(b.s, dayBaseMs));
+            var em = Math.min(1440, riyadhMins(b.e, dayBaseMs));
+            return fmtClock(sm) + ' – ' + (em >= 1440 ? (ar ? 'نهاية اليوم' : 'end of day') : fmtClock(em));
+          }).join(ar ? ' ، ' : ', ');
+      busyEl.innerHTML = txt + '<small>' + (ar ? 'يُضاف 30 دقيقة فاصل تجهيز وتنظيف قبل وبعد كل رحلة.' : 'Includes a 30-minute turnaround buffer before and after each booking.') + '</small>';
+      busyEl.hidden = false;
+    }
+  }
+
   function sync() {
     var t = trip();
     var p = pkg(t);
@@ -199,6 +391,7 @@
     var n = 0;
     $$('.bp-step', form).forEach(function (st) { if (!st.hidden) { var num = $('.bp-num', st); if (num) num.textContent = ++n; } });
 
+    renderSlots(t, p);
     render(t, p);
   }
 
@@ -216,6 +409,7 @@
       if (tp == null) { onRequest = true; lines.push([label, ar ? 'عند الطلب' : 'On request']); }
       else { total += tp; lines.push([label, fmt(tp)]); }
       if (dateVal) lines.push([ar ? 'التاريخ' : 'Date', dateLabel(dateVal)]);
+      if (dateVal && state.startMin != null) lines.push([ar ? 'الوقت' : 'Time', fmtWindow(state.startMin, currentDurationHours(t, p))]);
       if ($('input[name="day"]', form)) lines.push([ar ? 'السعر' : 'Rate', d === 'weekend' ? (ar ? 'سعر الويكند' : 'Weekend rate') : (ar ? 'سعر وسط الأسبوع' : 'Weekday rate')]);
       if (D.cap || D.seats) lines.push([D.seats ? (ar ? 'عدد المقاعد' : 'Seats') : (ar ? 'عدد الأشخاص' : 'Guests'), String(guests)]);
       $$('.bp-addon-wrap', form).forEach(function (w) {
@@ -254,6 +448,7 @@
     if (t) msg.push((ar ? 'الرحلة: ' : 'Trip: ') + t.name + (p ? ' — ' + p.name : ''));
     if (t && (t.hourly || (p && p.hourly))) msg.push((ar ? 'المدة: ' : 'Duration: ') + hoursLabel(state.hours) + (ar ? ' ساعة' : ' h'));
     if (date) msg.push((ar ? 'التاريخ: ' : 'Date: ') + date);
+    if (date && state.startMin != null && t) msg.push((ar ? 'الوقت: ' : 'Time: ') + fmtWindow(state.startMin, currentDurationHours(t, p)));
     if ($('input[name="day"]', form)) msg.push((ar ? 'اليوم: ' : 'Day: ') + (d === 'weekend' ? (ar ? 'ويكند' : 'Weekend') : (ar ? 'وسط الأسبوع' : 'Weekday')));
     if (D.cap || D.seats) msg.push((D.seats ? (ar ? 'عدد المقاعد: ' : 'Seats: ') : (ar ? 'عدد الأشخاص: ' : 'Guests: ')) + guests);
     if (chosen.length) msg.push((ar ? 'الإضافات: ' : 'Add-ons: ') + chosen.join(ar ? '، ' : ', '));
@@ -271,6 +466,13 @@
     sync();
   });
   form.addEventListener('click', function (e) {
+    var slotBtn = e.target.closest('.bp-slot');
+    if (slotBtn && !slotBtn.disabled && slotBtn.dataset.min != null) {
+      var m = +slotBtn.dataset.min;
+      state.startMin = state.startMin === m ? null : m;
+      sync();
+      return;
+    }
     var btn = e.target.closest('.bp-step-btn');
     if (!btn || btn.disabled) return;
     var dir = +btn.dataset.step;
@@ -305,7 +507,8 @@
         var nm = new Date(dateIn.value + 'T12:00:00').toLocaleDateString(ar ? 'ar-SA' : 'en-GB', { weekday: 'long' });
         dayHint.textContent = seg.length ? nm + ' · ' + (we ? (ar ? 'يُحتسب سعر الويكند' : 'weekend rate applies') : (ar ? 'يُحتسب سعر وسط الأسبوع' : 'weekday rate applies')) : nm;
         dayHint.classList.toggle('is-we', we && seg.length > 0);
-      } else dayHint.textContent = '';
+        fetchAvailability(dateIn.value);
+      } else { dayHint.textContent = ''; state.startMin = null; }
       sync();
     };
     dateIn.addEventListener('input', onDate);

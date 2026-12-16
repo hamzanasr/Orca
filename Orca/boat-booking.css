@@ -197,3 +197,24 @@ html.bp-lock{overflow:hidden}
 @media (max-width:480px){.bp-tiles[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.bp-main,.bp-mbar,.bp-card{transition:none}}
 .bp-day-hint.is-we{color:#b7791f;font-weight:700}
+
+/* ── Live availability time-slot picker ───────────────────────────── */
+.bp-time-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--bp-line);display:flex;flex-direction:column;gap:10px}
+.bp-time-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bp-time-meta{font-size:.82rem;font-weight:700;color:var(--bp-teal)}
+.bp-time-meta.is-warn{color:#B45309}
+.bp-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.bp-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:6px 8px;border:1.5px solid var(--bp-line);border-radius:8px;background:#fff;color:var(--bp-ink);font-size:.85rem;font-weight:700;transition:border-color .15s,background .15s,color .15s}
+.bp-slot:hover:not(:disabled){border-color:var(--bp-teal);background:var(--bp-teal-soft)}
+.bp-slot.is-on{border-color:var(--bp-blue);background:var(--bp-blue);color:#fff}
+.bp-slot.is-busy{background:#F7F8FA;border-color:#E7ECF2;color:#9AA6B5;cursor:not-allowed;text-decoration:line-through;opacity:.78}
+.bp-slot.is-busy small{font-size:.66rem;font-weight:700;color:#C0392B;text-decoration:none;line-height:1}
+.bp-time-msg{font-size:.84rem;color:var(--bp-muted);background:#F5F8FB;border-radius:8px;padding:10px 12px;margin:0}
+.bp-time-msg.is-full{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;font-weight:600}
+.bp-busy-note{font-size:.78rem;color:#7F1D1D;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:8px;padding:8px 12px;line-height:1.55}
+.bp-busy-note[hidden]{display:none}
+.bp-busy-note small{display:block;color:var(--bp-muted);margin-top:2px}
+@media (max-width:640px){
+  .bp-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .bp-slot{min-height:42px;font-size:.8rem;padding:6px 4px}
+}

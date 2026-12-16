@@ -1,0 +1,12 @@
+# Local secrets & environment variables (never commit!)
+.env
+.env.*
+.dev.vars
+*service-account*.json
+hamza-*.json
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
