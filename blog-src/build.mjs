@@ -308,8 +308,10 @@ function head({ title, desc, canonical, image, type = 'website', extra = '', sch
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image">
-${extra}<link rel="icon" type="image/webp" href="/images/logo.webp">
-<link rel="apple-touch-icon" href="/images/logo.webp">
+${extra}<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="مدونة أوركا" href="${URL_BASE}/blog/feed.xml">
 <link rel="preload" href="/font/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
