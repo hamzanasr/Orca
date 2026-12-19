@@ -146,7 +146,6 @@
   }
 
   // ── Live availability & time slots (Riyadh UTC+3) ───────────────
-  var BUFFER_MS = 30 * 60000;
   function fmtHHMM(min) {
     var m = ((min % 1440) + 1440) % 1440;
     var h = Math.floor(m / 60), mm = m % 60;
@@ -185,15 +184,20 @@
     return base + extra;
   }
   function slotConfig(t, p) {
-    if (!t) return { start: 420, end: 1320, step: 60 };
-    if (t.group === 'creek') return { start: 420, end: 1380, step: 30 };
-    if (t.group === 'fishing') return { start: 300, end: 1380, step: 60 };
-    if (t.group === 'island') {
-      var minH = (p && p.minH) || t.minH || 6;
-      if ((t.hourly || (p && p.hourly)) && minH <= 2) return { start: 360, end: 1200, step: 60 };
-      return { start: 360, end: 960, step: 60 };
+    if (!t) return { start: 0, end: 1380, step: 60 };
+    var isBayada = t.id === 'bayada' || t.id === 'shared-bayada';
+    var isHourly = !!(t.hourly || (p && p.hourly));
+    var minH = (p && p.minH) || t.minH || 6;
+    if (isBayada && (!isHourly || minH >= 6)) {
+      return {
+        periods: [
+          { m: 360, label: ar ? 'الفترة الصباحية' : 'Morning session' },
+          { m: 720, label: ar ? 'الفترة المسائية' : 'Evening session' }
+        ]
+      };
     }
-    return { start: 420, end: 1320, step: 60 };
+    if (t.group === 'creek') return { start: 0, end: 1410, step: 30 };
+    return { start: 0, end: 1380, step: 60 };
   }
   function fetchAvailability(dateVal) {
     if (!timeField || !D.slug || !dateVal) return;
@@ -259,23 +263,33 @@
     var nowCut = Date.now() + 60 * 60000;
     var parsedBusy = busy.map(function (b) { return { s: Date.parse(b.start), e: Date.parse(b.end) }; }).filter(function (b) { return !isNaN(b.s) && !isNaN(b.e); });
 
+    var candidates = [];
+    if (cfg.periods) {
+      candidates = cfg.periods;
+    } else {
+      for (var m = cfg.start; m <= cfg.end; m += cfg.step) candidates.push({ m: m });
+    }
+
     var totalCandidates = 0;
     var avail = [];
-    for (var m = cfg.start; m <= cfg.end; m += cfg.step) {
-      var sMs = dayBaseMs + m * 60000;
+    for (var idx = 0; idx < candidates.length; idx++) {
+      var cand = candidates[idx];
+      var sMs = dayBaseMs + cand.m * 60000;
       if (sMs < nowCut) continue;
       totalCandidates++;
       var eMs = sMs + Math.round(durH * 60) * 60000;
       var conflict = false;
       for (var i = 0; i < parsedBusy.length; i++) {
-        if (sMs < parsedBusy[i].e + BUFFER_MS && eMs > parsedBusy[i].s - BUFFER_MS) { conflict = true; break; }
+        if (sMs < parsedBusy[i].e && eMs > parsedBusy[i].s) { conflict = true; break; }
       }
-      if (!conflict) avail.push(m);
+      if (!conflict) avail.push(cand);
     }
 
-    if (state.startMin != null && avail.indexOf(state.startMin) < 0) {
+    if (state.startMin != null && !avail.some(function (c) { return c.m === state.startMin; })) {
       state.startMin = null;
     }
+
+    slotsEl.classList.toggle('is-periods', !!cfg.periods);
 
     if (!totalCandidates) {
       var msgP = document.createElement('p');
@@ -300,17 +314,28 @@
 
     if (state.startMin != null) {
       metaEl.textContent = fmtWindow(state.startMin, durH) + ' (' + fmtDur(durH) + ')';
+    } else if (cfg.periods) {
+      metaEl.textContent = ar ? (avail.length === 1 ? 'فترة واحدة متاحة' : 'فترتان متاحتان') : (avail.length + ' sessions available');
     } else {
       metaEl.textContent = ar ? (avail.length + ' وقت متاح · مدة الرحلة ' + fmtDur(durH)) : (avail.length + ' times available · ' + fmtDur(durH));
     }
-    avail.forEach(function (mm) {
+    avail.forEach(function (cand) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'bp-slot' + (state.startMin === mm ? ' is-on' : '');
+      btn.className = 'bp-slot' + (cand.label ? ' is-period' : '') + (state.startMin === cand.m ? ' is-on' : '');
       btn.setAttribute('role', 'radio');
-      btn.setAttribute('aria-checked', state.startMin === mm ? 'true' : 'false');
-      btn.dataset.min = String(mm);
-      btn.textContent = fmtClock(mm);
+      btn.setAttribute('aria-checked', state.startMin === cand.m ? 'true' : 'false');
+      btn.dataset.min = String(cand.m);
+      if (cand.label) {
+        var st = document.createElement('strong');
+        st.textContent = cand.label;
+        var sm = document.createElement('small');
+        sm.textContent = fmtWindow(cand.m, durH);
+        btn.appendChild(st);
+        btn.appendChild(sm);
+      } else {
+        btn.textContent = fmtClock(cand.m);
+      }
       slotsEl.appendChild(btn);
     });
   }

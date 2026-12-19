@@ -207,6 +207,12 @@ html.bp-lock{overflow:hidden}
 .bp-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:6px 8px;border:1.5px solid var(--bp-line);border-radius:8px;background:#fff;color:var(--bp-ink);font-size:.85rem;font-weight:700;transition:border-color .15s,background .15s,color .15s}
 .bp-slot:hover:not(:disabled){border-color:var(--bp-teal);background:var(--bp-teal-soft)}
 .bp-slot.is-on{border-color:var(--bp-blue);background:var(--bp-blue);color:#fff}
+.bp-slots.is-periods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bp-slot.is-period{min-height:58px;padding:10px 12px;gap:4px}
+.bp-slot.is-period strong{font-size:.9rem;font-weight:800}
+.bp-slot.is-period small{font-size:.78rem;font-weight:600;color:var(--bp-muted)}
+.bp-slot.is-period.is-on small{color:rgba(255,255,255,.88)}
+@media (max-width:480px){.bp-slots.is-periods{grid-template-columns:minmax(0,1fr)}}
 .bp-slot.is-busy{background:#F7F8FA;border-color:#E7ECF2;color:#9AA6B5;cursor:not-allowed;text-decoration:line-through;opacity:.78}
 .bp-slot.is-busy small{font-size:.66rem;font-weight:700;color:#C0392B;text-decoration:none;line-height:1}
 .bp-time-msg{font-size:.84rem;color:var(--bp-muted);background:#F5F8FB;border-radius:8px;padding:10px 12px;margin:0}

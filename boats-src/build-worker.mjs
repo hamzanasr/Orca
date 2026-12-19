@@ -273,19 +273,8 @@ export default {
       return handleCalRedirect(url);
     }
     if (url.pathname === '/api/health') {
-      const email = (env.GOOGLE_CLIENT_EMAIL || '').trim();
-      const key = (env.GOOGLE_PRIVATE_KEY || '').trim();
-      const configured = Boolean(email && key);
-      return jsonResp({
-        ok: true,
-        configured,
-        hasEmail: Boolean(email),
-        hasKey: Boolean(key),
-        emailLen: email.length,
-        keyLen: key.length,
-        envKeys: Object.keys(env || {}).sort(),
-        boats: Object.keys(CALENDARS).length,
-      }, 200, 0);
+      const configured = Boolean((env.GOOGLE_CLIENT_EMAIL || '').trim() && (env.GOOGLE_PRIVATE_KEY || '').trim());
+      return jsonResp({ ok: true, configured, boats: Object.keys(CALENDARS).length }, 200, 0);
     }
     return env.ASSETS.fetch(request);
   },
