@@ -9,16 +9,22 @@ const CALENDARS = {
   "Beneteau": "535a8b320473fa9fdd701a348769d288dd309c7309c40abba44bc53ed90ccd3c@group.calendar.google.com",
   "al-ameed": "be1fb0246e2a8783653e1c51971dea8ceaa6310b5db9f3a717cfd5b2d2ae7de9@group.calendar.google.com",
   "al-jawhari": "8829582bacbed06900bbaaee665f8c3dbbc66a4ed65819fdf95b12950248e79b@group.calendar.google.com",
+  "al-noor-al-azraq": "04984333f80c429c6f2f88e74bf8d85191b6ad051c7830264f75409972ad2df6@group.calendar.google.com",
   "aqua": "526a6cf2a731fdc002f40ac72dae5a24b3f3b1af1d40bfa2bc518102e0ba4be5@group.calendar.google.com",
   "asr-al-bihar": "f9f6c8ced1a6eff0999c9c53fb7db565f4a023b7a57bf9c04176d032d3e8f8bb@group.calendar.google.com",
   "atlas": "32ee21e72d92b0a01afa77633650e08183320b15f292f777cba17b14834386c7@group.calendar.google.com",
   "baby-ambassador": "c8e14150595154af89c9331bdd9ae067a87791b09dfaba097b03bc6839297824@group.calendar.google.com",
   "baby-orax-40": "edf76f8750887458b047b0a6764c8099522d1bfa8b961900d33424ea52228993@group.calendar.google.com",
+  "bahr": "08fcfc98835b2665905e8f316b96d111954a19d29662d6c27e26dba282ad8f45@group.calendar.google.com",
   "barbaros": "e192067cd52313d4dc9ffcc2c3c72af6ed0db7fb5046e57eae8e469bd2ff1cf4@group.calendar.google.com",
+  "bin-shuraiq": "4db3e9a8a900724f4fe654f4e6f2ae59802964304529e32ff18578160837e3bb@group.calendar.google.com",
   "casa": "ab3a87a718a4ec6b02ddb71a8ad84ce4a8f47c73f8be728cdd3e3768074544ec@group.calendar.google.com",
   "dolphin": "5175f9b5ea874d8849a6288a4e35e195d002f687543a65c31deee3b9d8dc144c@group.calendar.google.com",
   "fares-777": "25971925b5102d89f74676d650ece654b268b67f74666b78fc45033170cad21c@group.calendar.google.com",
+  "ghazal-obhur": "e1fc031d9af5814cb298bb2a1ec2e7328e9732254f4dbf9b15e6c65c8368022c@group.calendar.google.com",
   "hyper-elite": "0db195ead47ebbec74ba1058cf6d4cc8b238824037988aab93a4a04ac6624902@group.calendar.google.com",
+  "individual-trips": "8b7a1607331345f31d0fb5dd32a6b0fa28864ad08e01298e6754f53f78db34d1@group.calendar.google.com",
+  "jaguar": "c06eaa2561e6ba1ca02374b8ac5dc9eb59f084d827b0809a63a3c9d2c75dcf1d@group.calendar.google.com",
   "jood-007": "21dbf7740933035ef20dd53efb4cd4aaa47ca2c02fb1bf3866d491dceb6d0429@group.calendar.google.com",
   "large-yacht": "bcf6b115ed4a2bee80cdd31ec0fb2f893e951fa3f9974aca878048ad6bb6f068@group.calendar.google.com",
   "lazurdi": "3bc08fd3e65d3f02021aaa9b8fc38f6b368902298893ef16826160d4fb6371a6@group.calendar.google.com",
@@ -30,10 +36,15 @@ const CALENDARS = {
   "qimat-al-fawz": "709fb03c510678459eccfadf765679ab6a54523c41669f674e29c9fa548deae7@group.calendar.google.com",
   "sea-ray": "02e9984e053ab0a53ad61cb673bf3ab9b5b8cbbdbdf5a75fe8974cb0dd242f33@group.calendar.google.com",
   "seven-1": "24041bd75392862aef974709f845c30eb4002b14df343db8e7962d3fab7f2752@group.calendar.google.com",
+  "seven-2": "3fc9874674c7f026c709686e221f95bfa68a5f04a9a78e237fcafb804234c657@group.calendar.google.com",
+  "seven-3": "4ddfa685ceab59fc7dafa28ab4de7e37643c40e456a11fff090c60fb60787f68@group.calendar.google.com",
+  "shaheen": "41c0735be2515a4ef6a60108521e669324366a49634f8986df048a69462ed55e@group.calendar.google.com",
+  "shawq-al-layl": "867ad4f2b6f7da1b28f5a2b7a725e6123bee5f86c0574a4d6e218e7a2445f7d5@group.calendar.google.com",
   "speed-al-jawhari": "974e0935f0d25e3cd5f2421e0bd8f4c67b6bd8fc06532addf2d28856c442dfb0@group.calendar.google.com",
   "tam": "52e1a5b6a60f8c03735ba3882d7622b3137741d8bf8a25500ce1201965e3ab80@group.calendar.google.com",
   "yamaha-jet": "21a90337ab16ef62b8125802535a134b324773534f29dd2b90cae64ac0a21821@group.calendar.google.com"
 };
+const BOAT_META = {"barbaros":{"name":"قارب بارباروسا VIP","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"pkgs":{"regular":"الباقة العادية","vip":"باقة VIP"},"addons":{"hours":"ساعات إضافية","big-toy":"لعبة كبيرة إضافية","tow":"لعبة السحب المائية","sandwich":"ساندويتشات باردة","burger":"برجر مشوي في القارب","sushi":"سوشي","cake":"كيكة وتنسيق للقارب","cake-burger":"كيكة وتنسيق مع عشاء برجر أو ساندويتشات","cake-sushi":"كيكة وتنسيق مع عشاء سوشي","choc":"شوكولاته بوكودور","dew":"حلى ديو DEW"}},"mori":{"name":"يخت موري VIP","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"decor":"تزيين للحفلة"}},"al-jawhari":{"name":"يخت الجوهري","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"tow":"لعبة السحب المائية","decor":"تزيين للحفلة"}},"qimat-al-fawz":{"name":"قارب قمة الفوز","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"nardo":{"name":"يخت ناردو","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"nine":"تمديد الرحلة إلى 9 ساعات","hours":"ساعات إضافية","fish-hours":"ساعات صيد إضافية"}},"atlas":{"name":"يخت أطلس وبس","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"tow":"لعبة السحب المائية","scooter":"سكوتر مائي","decor":"تزيين للحفلة"}},"tam":{"name":"يخت تام","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing":"رحلة صيد (2 إلى 4 أشخاص)","creek":"جولة الخور (شرم أبحر)"},"addons":{"nine":"تمديد الرحلة إلى 9 ساعات","hours":"ساعات إضافية"}},"jood-007":{"name":"بيبي يخت جود 007","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"tow":"لعبة السحب المائية","decor":"تزيين للحفلة"}},"baby-ambassador":{"name":"بيبي يخت امباسادور 36 اريا قدم","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","trolling":"صيد ترولنق","creek":"جولة الخور (شرم أبحر)"}},"baby-orax-40":{"name":"بيبي يخت اوريكس 40 قدم","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"}},"Beneteau":{"name":"يخت بينتوس VIP","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"},"pkgs":{"regular":"الباقة العادية","silver":"الباقة الفضية","gold":"الباقة الذهبية","vip":"باقة الاسبيشل VIP"}},"speed-al-jawhari":{"name":"سبيد بوت الجوهري","trips":{"creek":"جولة الخور (شرم أبحر)"},"addons":{"decor":"تزيين للحفلة"}},"al-ameed":{"name":"قارب العميد","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing":"رحلة صيد","mix":"رحلة مكس (بياضة + صيد)","creek":"جولة الخور (شرم أبحر)"},"addons":{"vip":"باقة المميز VIP","vvip":"باقة مميز بلس VVIP","hours":"ساعات إضافية"}},"norseen-large":{"name":"قارب نورسين الكبير","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"},"addons":{"vip":"باقة المميز VIP","vvip":"باقة مميز بلس VVIP"}},"large-yacht":{"name":"اليخت الكبير الفاخر","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"special":"طلبات خاصة"}},"aqua":{"name":"يخت أكوا الفاخر","trips":{"creek":"جولة الخور (شرم أبحر)","bayada":"بياضة أو خور سعود"}},"fares-777":{"name":"بيبي يخت فارس 777","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"jetski":"جت سكي"}},"my-lady":{"name":"ميني يخت ماي ليدي","trips":{"bayada":"بياضة أو خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"decor":"باقة التزيين"}},"asr-al-bihar":{"name":"يخت أسر البحار","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"decor":"تزيين للحفلة مع كيك ومشروبات"}},"casa":{"name":"يخت كازا","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"}},"dolphin":{"name":"يخت دولفين","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"}},"sea-ray":{"name":"يخت سيراي","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","creek":"جولة الخور (شرم أبحر)"},"addons":{"decor":"تزيين للحفلة مع كيك ومشروبات"}},"hyper-elite":{"name":"يخت هايبر إليت","trips":{"creek":"جولة الخور (شرم أبحر)"}},"orca-7":{"name":"طراد رياضي أوركا 7","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد","sport-fishing":"صيد رياضي","creek":"جولة الخور (شرم أبحر)"},"addons":{"hours":"ساعات إضافية","swim":"إضافة السباحة","decor":"تزيين فقط","decor-cake":"تزيين + كيك + مشروبات"}},"lazurdi":{"name":"جت بوت لازوردي","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","creek":"جولة الخور (شرم أبحر)"}},"yamaha-jet":{"name":"جت بوت ياماها","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","creek":"جولة الخور (شرم أبحر)"}},"seven-1":{"name":"قارب سيفين 1","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"seven-2":{"name":"قارب سيفين 2","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"seven-3":{"name":"قارب سيفين 3","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"bahr":{"name":"قارب بحر","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"al-noor-al-azraq":{"name":"قارب النور الأزرق","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"shaheen":{"name":"قارب شاهين","trips":{"bayada":"رحلة جزيرة بياضة","khor-saud":"رحلة خور سعود","abu-tair":"رحلة جزيرة أبو طير","fishing-6":"رحلة صيد 6 ساعات","fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","creek":"جولة الخور (شرم أبحر)"}},"bin-shuraiq":{"name":"قارب بن شريق","trips":{"fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة"}},"ghazal-obhur":{"name":"قارب غزال أبحر","trips":{"fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة"}},"jaguar":{"name":"قارب جاكور","trips":{"fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","abu-tair":"رحلة جزيرة أبو طير"}},"shawq-al-layl":{"name":"قارب شوق الليل","trips":{"fishing-8":"رحلة صيد 8 ساعات","fishing-10":"رحلة صيد 10 ساعات","fishing-12":"رحلة صيد 12 ساعة","abu-tair":"رحلة جزيرة أبو طير"}},"individual-trips":{"name":"رحلات المقاعد الفردية المشتركة","trips":{"shared-bayada":"مقعد في رحلة بياضة المشتركة","shared-fishing":"مقعد في رحلة الصيد المشتركة"},"pkgs":{"eco":"الباقة الاقتصادية","vip":"الباقة المميزة VIP","vvip":"الباقة الفاخرة VVIP"}}};
 
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const FREEBUSY_URL = 'https://www.googleapis.com/calendar/v3/freeBusy';
@@ -56,6 +67,8 @@ function b64urlJson(obj) {
 
 function pemToArrayBuffer(pem) {
   const clean = pem
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
     .replace(/\\n/g, '\n')
     .replace(/-----BEGIN [^-]+-----/g, '')
     .replace(/-----END [^-]+-----/g, '')
@@ -172,12 +185,89 @@ async function handleAvailability(url, env) {
   }
 }
 
+function fmtGCalUTC(ms) {
+  return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+
+function fmtDurAr(h) {
+  if (h === 0.5) return 'نصف ساعة';
+  if (h === 1) return 'ساعة';
+  if (h === 2) return 'ساعتان';
+  const lbl = String(h).replace('.5', '½');
+  return lbl + ' ' + (h > 2 && h < 11 ? 'ساعات' : 'ساعة');
+}
+
+function handleCalRedirect(url) {
+  const slug = (url.searchParams.get('b') || '').trim();
+  const date = (url.searchParams.get('d') || '').trim();
+  const start = (url.searchParams.get('s') || '').trim();
+  const durRaw = parseFloat(url.searchParams.get('h') || '1');
+  const tripId = (url.searchParams.get('tr') || '').trim();
+  const pkgId = (url.searchParams.get('pk') || '').trim();
+  const guests = (url.searchParams.get('g') || '').trim();
+  const price = (url.searchParams.get('p') || '').trim();
+  const addonIds = (url.searchParams.get('ad') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const day = (url.searchParams.get('dy') || '').trim();
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{1,2}:\d{2}$/.test(start)) {
+    return jsonResp({ error: 'invalid_datetime' }, 400, 0);
+  }
+  const durH = Number.isFinite(durRaw) && durRaw > 0 && durRaw <= 24 ? durRaw : 1;
+  const [hh, mm] = start.split(':').map(Number);
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+    return jsonResp({ error: 'invalid_time' }, 400, 0);
+  }
+
+  const pad = (n) => (n < 10 ? '0' + n : String(n));
+  const startMs = Date.parse(`${date}T${pad(hh)}:${pad(mm)}:00+03:00`);
+  if (Number.isNaN(startMs)) return jsonResp({ error: 'invalid_datetime' }, 400, 0);
+  const endMs = startMs + Math.round(durH * 60) * 60000;
+
+  const meta = BOAT_META[slug];
+  const boatName = meta ? meta.name : slug;
+  const tripName = meta && meta.trips && meta.trips[tripId] ? meta.trips[tripId] : tripId;
+  const pkgName = meta && meta.pkgs && meta.pkgs[pkgId] ? meta.pkgs[pkgId] : '';
+  const addonNames = addonIds.map((raw) => {
+    const [id, qty] = raw.split(':');
+    const nm = (meta && meta.addons && meta.addons[id]) || id;
+    return qty && +qty > 1 ? `${nm} × ${qty}` : nm;
+  });
+
+  const title = 'حجز: ' + boatName + (tripName ? ' — ' + tripName : '') + (pkgName ? ' (' + pkgName + ')' : '');
+  const details = [
+    'القارب: ' + boatName,
+    tripName ? 'الرحلة: ' + tripName + (pkgName ? ' — ' + pkgName : '') : '',
+    'المدة: ' + fmtDurAr(durH),
+    day === 'we' ? 'اليوم: ويكند' : day === 'wd' ? 'اليوم: وسط الأسبوع' : '',
+    guests ? 'عدد الأشخاص: ' + guests : '',
+    addonNames.length ? 'الإضافات: ' + addonNames.join('، ') : '',
+    price ? 'الإجمالي التقديري: ' + (/^\d+$/.test(price) ? Number(price).toLocaleString('en-US') + ' ريال' : price) : '',
+    slug ? 'صفحة القارب: https://bookorca.com/boats/' + slug : '',
+  ].filter(Boolean).join('\n');
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title,
+    dates: fmtGCalUTC(startMs) + '/' + fmtGCalUTC(endMs),
+    details,
+    ctz: 'Asia/Riyadh',
+  });
+  if (slug && Object.prototype.hasOwnProperty.call(CALENDARS, slug)) {
+    params.set('src', CALENDARS[slug]);
+  }
+  return Response.redirect('https://calendar.google.com/calendar/render?' + params.toString(), 302);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/availability') {
       if (request.method !== 'GET') return jsonResp({ error: 'method_not_allowed' }, 405, 0);
       return handleAvailability(url, env);
+    }
+    if (url.pathname === '/api/cal') {
+      if (request.method !== 'GET') return jsonResp({ error: 'method_not_allowed' }, 405, 0);
+      return handleCalRedirect(url);
     }
     if (url.pathname === '/api/health') {
       const configured = Boolean(env.GOOGLE_CLIENT_EMAIL && env.GOOGLE_PRIVATE_KEY);
