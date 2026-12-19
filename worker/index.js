@@ -176,12 +176,16 @@ async function handleAvailability(url, env) {
     const data = await res.json();
     const cal = data && data.calendars && data.calendars[calId];
     if (!res.ok || !cal || cal.errors) {
-      return jsonResp({ boat, date, tz: '+03:00', configured: true, error: true, busy: [] }, 200, 0);
+      return jsonResp({
+        boat, date, tz: '+03:00', configured: true, error: true,
+        errorCode: !res.ok ? 'fb_http_' + res.status : (cal && cal.errors && cal.errors[0] && cal.errors[0].reason) || 'fb_missing_cal',
+        busy: [],
+      }, 200, 0);
     }
     const busy = (cal.busy || []).map((b) => ({ start: b.start, end: b.end }));
     return jsonResp({ boat, date, tz: '+03:00', configured: true, busy }, 200, 30);
-  } catch {
-    return jsonResp({ boat, date, tz: '+03:00', configured: true, error: true, busy: [] }, 200, 0);
+  } catch (err) {
+    return jsonResp({ boat, date, tz: '+03:00', configured: true, error: true, errorCode: String(err && err.message || 'unknown').slice(0, 80), busy: [] }, 200, 0);
   }
 }
 
@@ -270,8 +274,19 @@ export default {
       return handleCalRedirect(url);
     }
     if (url.pathname === '/api/health') {
-      const configured = Boolean(env.GOOGLE_CLIENT_EMAIL && env.GOOGLE_PRIVATE_KEY);
-      return jsonResp({ ok: true, configured, boats: Object.keys(CALENDARS).length }, 200, 0);
+      const email = (env.GOOGLE_CLIENT_EMAIL || '').trim();
+      const key = (env.GOOGLE_PRIVATE_KEY || '').trim();
+      const configured = Boolean(email && key);
+      return jsonResp({
+        ok: true,
+        configured,
+        hasEmail: Boolean(email),
+        hasKey: Boolean(key),
+        emailLen: email.length,
+        keyLen: key.length,
+        envKeys: Object.keys(env || {}).sort(),
+        boats: Object.keys(CALENDARS).length,
+      }, 200, 0);
     }
     return env.ASSETS.fetch(request);
   },
