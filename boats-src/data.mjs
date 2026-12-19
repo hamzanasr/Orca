@@ -466,5 +466,8 @@ export const DEFAULT_DEPOSIT = T('العربون بعد تأكيد موعد ال
 const LUXURY_YACHTS = new Set(['large-yacht', 'aqua', 'asr-al-bihar', 'dolphin', 'casa', 'hyper-elite', 'sea-ray', 'individual-trips']);
 for (const [slug, boat] of Object.entries(BOATS)) {
   if (LUXURY_YACHTS.has(slug)) continue;
-  boat.addons = [...(boat.addons || []), ...standardAddons(380, false)];
+  const extras = slug === 'barbaros'
+    ? standardAddons(380, false).filter((a) => a.id !== 'dinner')
+    : standardAddons(380, false);
+  boat.addons = [...(boat.addons || []), ...extras];
 }
