@@ -66,7 +66,15 @@ const N = {
 const D6 = T('6 ساعات', '6 hours');
 const hoursLabel = (h) => T(`${h} ${h > 10 ? 'ساعة' : 'ساعات'}`, `${h} hours`);
 
-const decor = (p) => ({ id: 'decor', icon: 'balloon', name: T('تزيين للحفلة', 'Party decoration'), desc: T('أعياد الميلاد والمناسبات', 'Birthdays and occasions'), p });
+const decor = (p, from = false) => ({ id: 'decor', icon: 'balloon', name: T('التزيين', 'Decoration'), desc: from ? T('السعر يبدأ من هذا المبلغ حسب التنسيق', 'Starting price depending on setup') : T('أعياد الميلاد والمناسبات', 'Birthdays and occasions'), p, ...(from ? { from: true } : {}) });
+const standardAddons = (decorP = 380, decorFrom = false) => [
+  { id: 'cake', icon: 'cake', name: T('إضافة كيك', 'Add cake'), p: 60, unit: 'person' },
+  { id: 'dinner', icon: 'food', name: T('إضافة عشاء', 'Add dinner'), p: 60, unit: 'person' },
+  decor(decorP, decorFrom),
+  { id: 'drinks', icon: 'coffee', name: T('إضافة مشروبات', 'Add drinks'), p: 25, unit: 'person' },
+  { id: 'flowers', icon: 'flower', name: T('إضافة ورود طبيعية في التزيين', 'Natural flowers in decoration'), p: 150 },
+  { id: 'bouquet', icon: 'flower', name: T('إضافة باقة ورد', 'Flower bouquet'), p: 150 },
+];
 const tow = { id: 'tow', icon: 'donut', name: T('لعبة السحب المائية', 'Towable ride'), desc: T('دونات أو تيوب حسب حالة البحر', 'Donut or tube, sea permitting'), p: 200 };
 const extraHours = (p, only) => ({ id: 'hours', icon: 'clock', name: T('ساعات إضافية', 'Extra hours'), desc: T('بحد أدنى ساعتين', 'Minimum 2 hours'), p, unit: 'hour', minQty: 2, maxQty: 6, only });
 const vipPkgs = (only) => [
@@ -120,7 +128,7 @@ function hourlyYacht({ rate, islandCap, creekCap, abuPlus, creekMin = 1, decorP 
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: T('6 ساعات كحد أدنى', '6 hours minimum'), ...isl, plus: abuPlus },
       { ...creek(rate, null, { minH: creekMin, max: creekCap }), noGuests: false },
     ],
-    addons: decorP ? [{ id: 'decor', icon: 'cake', name: T('تزيين للحفلة مع كيك ومشروبات', 'Party decoration with cake and drinks'), p: decorP }] : [],
+    addons: standardAddons(decorP, true),
     deposit: T('العربون 50% من قيمة الرحلة (جولات الخور تُدفع كاملة)', '50% deposit (creek cruises are paid in full)'),
   };
 }
@@ -154,10 +162,6 @@ export const BOATS = {
       { id: 'sandwich', group: 'dinner', icon: 'food', name: T('ساندويتشات باردة', 'Cold sandwiches'), desc: T('من كافيه أرتشي', 'From Artche Cafe'), p: 60, unit: 'person', only: ['creek'] },
       { id: 'burger', group: 'dinner', icon: 'food', name: T('برجر مشوي في القارب', 'Burgers grilled on board'), desc: T('لحم أو دجاج', 'Beef or chicken'), p: 60, unit: 'person', only: ['creek'] },
       { id: 'sushi', group: 'dinner', icon: 'food', name: T('سوشي', 'Sushi'), desc: T('من مطعم ماكي', 'From Maki restaurant'), p: 120, unit: 'person', only: ['creek'] },
-      { id: 'decor', icon: 'balloon', name: T('تزيين اليخت لحفل أو مناسبة', 'Yacht decoration for a party or occasion'), p: 280 },
-      { id: 'flowers', icon: 'flower', name: T('إضافة ورود طبيعية', 'Natural flowers'), p: 150 },
-      { id: 'bouquet', icon: 'flower', name: T('إضافة باقة ورد', 'Flower bouquet'), p: 150 },
-      { id: 'drinks-coffee', icon: 'coffee', name: T('إضافة مشروبات وقهوة', 'Drinks and coffee'), p: 25, unit: 'person' },
       { id: 'choc', icon: 'gift', name: T('شوكولاته بوكودور', 'Bocodor chocolates'), p: 120, only: ['creek'] },
       { id: 'dew', icon: 'gift', name: T('حلى ديو DEW', 'DEW dessert'), p: 200, only: ['creek'] },
     ],
@@ -173,7 +177,7 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, p: 7480, incl: 10, extra: 150 },
       creek(980, null),
     ],
-    addons: [decor(300)],
+    addons: [],
   },
 
   'al-jawhari': {
@@ -184,7 +188,7 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, desc: T('سعر واحد حتى 11 شخصاً', 'One price for up to 11 guests'), p: 2780 },
       creek(580, null),
     ],
-    addons: [{ ...tow, only: ['island'] }, decor(250)],
+    addons: [{ ...tow, only: ['island'] }],
   },
 
   'qimat-al-fawz': {
@@ -219,7 +223,6 @@ export const BOATS = {
     addons: [
       { ...tow, only: ['island'] },
       { id: 'scooter', icon: 'scooter', name: T('سكوتر مائي', 'Sea scooter'), desc: T('للغطس واستكشاف الشعاب', 'For snorkelling over the reef'), p: 380, only: ['island'] },
-      decor(250),
     ],
   },
 
@@ -246,7 +249,7 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, tiers: [[6, 2180, 2380], [11, 2380, 2580]] },
       creek(480, null),
     ],
-    addons: [{ ...tow, only: ['island'] }, decor(250)],
+    addons: [{ ...tow, only: ['island'] }],
   },
 
   'baby-ambassador': {
@@ -295,7 +298,7 @@ export const BOATS = {
   'speed-al-jawhari': {
     amenities: ['seating', 'shade', 'lifejacket'],
     trips: [creek(480, null)],
-    addons: [{ ...decor(250), desc: T('بالونات لأعياد الميلاد والمناسبات', 'Balloons for birthdays and occasions') }],
+    addons: [],
   },
 
   'al-ameed': {
@@ -331,7 +334,10 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: T('ساعتان كحد أدنى', '2 hours minimum'), hourly: true, p: 2280, w: 2480, minH: 2, maxH: 12 },
       { ...creek(2000, null, { w: 2200, minH: 2, dur: T('ساعتان كحد أدنى', '2 hours minimum') }), noGuests: false },
     ],
-    addons: [{ id: 'special', icon: 'cake', name: T('طلبات خاصة', 'Special requests'), desc: T('تزيين، كيك، بوفيه', 'Decoration, cake, buffet'), quote: true }],
+    addons: [
+      ...standardAddons(1700, true),
+      { id: 'special', icon: 'cake', name: T('طلبات خاصة', 'Special requests'), desc: T('تزيين، كيك، بوفيه', 'Decoration, cake, buffet'), quote: true },
+    ],
   },
 
   aqua: {
@@ -341,7 +347,7 @@ export const BOATS = {
       { ...creek(6500, null, { minH: 3, max: 70 }), noGuests: false },
       { id: 'bayada', group: 'island', icon: 'island', name: N.bayadaKhor, dur: D6, desc: T('حتى 25 شخصاً', 'Up to 25 guests'), p: 29980, max: 25 },
     ],
-    addons: [],
+    addons: standardAddons(5000, true),
     deposit: T('العربون 50% من قيمة الرحلة', '50% deposit'),
   },
 
@@ -366,20 +372,20 @@ export const BOATS = {
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, desc: T('حتى 11 ضيفاً، نفس السعر في الويكند', 'Up to 11 guests, same price on weekends'), p: 2780 },
       creek(580, 300),
     ],
-    addons: [{ id: 'decor', icon: 'cake', name: T('باقة التزيين', 'Decoration package'), desc: T('كيك ومشروبات وباقة ورد', 'Cake, drinks and flowers'), p: 600 }],
+    addons: [],
     deposit: T('العربون 50% من قيمة الرحلة (جولات الخور تُدفع كاملة)', '50% deposit (creek cruises are paid in full)'),
   },
 
   'asr-al-bihar': { ...hourlyYacht({ rate: 1880, islandCap: 14, creekCap: 14, abuPlus: 1000, decorP: 1400 }), amenities: ['lifejacket'] },
-  casa: { ...hourlyYacht({ rate: 2000, islandCap: 18, creekCap: 30, abuPlus: 2000 }), amenities: ['lifejacket'] },
-  dolphin: { ...hourlyYacht({ rate: 3700, islandCap: 28, creekCap: 70, abuPlus: 2000, creekMin: 2 }), amenities: ['lifejacket'] },
-  'sea-ray': { ...hourlyYacht({ rate: 2800, islandCap: 17, creekCap: 17, abuPlus: 1500, decorP: 2000 }), amenities: ['lifejacket'] },
+  casa: { ...hourlyYacht({ rate: 2000, islandCap: 18, creekCap: 30, abuPlus: 2000, decorP: 1700 }), amenities: ['lifejacket'] },
+  dolphin: { ...hourlyYacht({ rate: 3700, islandCap: 28, creekCap: 70, abuPlus: 2000, creekMin: 2, decorP: 5000 }), amenities: ['lifejacket'] },
+  'sea-ray': { ...hourlyYacht({ rate: 2800, islandCap: 17, creekCap: 17, abuPlus: 1500, decorP: 1700 }), amenities: ['lifejacket'] },
 
   'hyper-elite': {
     cap: 170,
     amenities: ['lifejacket'],
     trips: [{ ...creek(6900, null, { desc: T('للمناسبات والحفلات الكبيرة', 'For big events and parties') }), noGuests: false }],
-    addons: [],
+    addons: standardAddons(5000, true),
     deposit: T('جولات الخور تُدفع كاملة عند الحجز', 'Creek cruises are paid in full'),
   },
 
@@ -397,8 +403,6 @@ export const BOATS = {
     addons: [
       extraHours(180, ['island', 'fishing']),
       { id: 'swim', icon: 'swim', name: T('إضافة السباحة', 'Swimming stop'), desc: T('في رحلات الصيد', 'On fishing trips'), p: 280, only: ['fishing'] },
-      { ...decor(200), group: 'decor', name: T('تزيين فقط', 'Decoration only') },
-      { id: 'decor-cake', group: 'decor', icon: 'cake', name: T('تزيين + كيك + مشروبات', 'Decoration + cake + drinks'), p: 400 },
     ],
   },
 
@@ -456,3 +460,11 @@ export const BOATS = {
 
 // Shown when a boat has no deposit note of its own.
 export const DEFAULT_DEPOSIT = T('العربون بعد تأكيد موعد الرحلة، والباقي يوم الرحلة', 'Deposit after the date is confirmed, the rest on the day');
+
+// Append the standard party add-ons to every private boat except the 7 luxury yachts
+// (which already carry their own starting decoration price).
+const LUXURY_YACHTS = new Set(['large-yacht', 'aqua', 'asr-al-bihar', 'dolphin', 'casa', 'hyper-elite', 'sea-ray', 'individual-trips']);
+for (const [slug, boat] of Object.entries(BOATS)) {
+  if (LUXURY_YACHTS.has(slug)) continue;
+  boat.addons = [...(boat.addons || []), ...standardAddons(380, false)];
+}

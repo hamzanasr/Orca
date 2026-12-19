@@ -202,7 +202,7 @@ function pkgBlock(lang, trip) {
 function addonCard(lang, a) {
   const t = L[lang];
   const unit = a.unit === 'person' ? ` / ${t.perPerson}` : a.unit === 'hour' ? ` / ${t.hourUnit}` : '';
-  const price = a.quote ? t.onRequest : `+${fmt(a.p)} ${t.cur}${unit}`;
+  const price = a.quote ? t.onRequest : `${a.from ? t.fromShort + ' ' : ''}+${fmt(a.p)} ${t.cur}${unit}`;
   const qty = a.unit === 'hour' ? `<span class="bp-qty" data-qty-for="${esc(a.id)}"><button type="button" class="bp-step-btn" data-step="-1" aria-label="-">${icon('minus')}</button><output>${a.minQty || 1}</output><button type="button" class="bp-step-btn" data-step="1" aria-label="+">${icon('plus')}</button></span>` : '';
   return `<div class="bp-addon-wrap" data-addon="${esc(a.id)}"${a.only ? ` data-only="${esc(a.only.join(' '))}"` : ''}>
                         <label class="bp-card bp-addon">
