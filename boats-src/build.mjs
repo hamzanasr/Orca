@@ -15,7 +15,7 @@ import { sprite, icon } from './icons.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 7; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 8; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -28,7 +28,7 @@ const L = {
     guests: 'الأشخاص', upTo: (n) => `حتى ${n} ${n > 10 ? 'شخصاً' : 'أشخاص'}`, seats: 'مقاعد فردية', seatsSub: 'للأفراد والقروبات',
     captain: 'كابتن', included: 'مشمول', amenities: 'المرافق المتوفرة', showAll: (n) => `عرض الكل (${n})`, choose: 'اختار رحلتك',
     share: 'مشاركة', prev: 'الصورة السابقة', next: 'الصورة التالية', photo: (i) => `الصورة ${i}`, close: 'إغلاق',
-    bookTitle: 'احجز رحلتك', s1: 'اختر الرحلة', s2: 'اختر الباقة', s3: 'التفاصيل', s4: 'الإضافات', optional: 'اختياري',
+    bookTitle: 'احجز رحلتك', s1: 'اختر الرحلة', s2: 'اختر الباقة', s3: 'التفاصيل', s4: 'الإضافات', notesLbl: 'ملاحظات', notesPh: 'اكتب أي ملاحظات أو طلبات خاصة…', optional: 'اختياري',
     day: 'اليوم', weekday: 'وسط الأسبوع', weekend: 'الويكند', date: 'التاريخ', time: 'وقت الانطلاق', hours: 'عدد الساعات', guestsLbl: 'عدد الأشخاص', seatsLbl: 'عدد المقاعد',
     perHour: 'للساعة', perPerson: 'للشخص', onRequest: 'عند الطلب', summary: 'ملخص الحجز', total: 'الإجمالي',
     wa: 'احجز عبر واتساب', call: 'اتصال', fine: 'السعر تقديري ويتأكد معك عبر واتساب قبل الدفع.', pickTrip: 'اختر رحلة لعرض السعر',
@@ -39,7 +39,7 @@ const L = {
     guests: 'Guests', upTo: (n) => `Up to ${n}`, seats: 'Single seats', seatsSub: 'Solo or small groups',
     captain: 'Captain', included: 'Included', amenities: 'Amenities', showAll: (n) => `Show all (${n})`, choose: 'Choose your trip',
     share: 'Share', prev: 'Previous photo', next: 'Next photo', photo: (i) => `Photo ${i}`, close: 'Close',
-    bookTitle: 'Book your trip', s1: 'Choose a trip', s2: 'Choose a package', s3: 'Details', s4: 'Add-ons', optional: 'optional',
+    bookTitle: 'Book your trip', s1: 'Choose a trip', s2: 'Choose a package', s3: 'Details', s4: 'Add-ons', notesLbl: 'Notes', notesPh: 'Write any notes or special requests…', optional: 'optional',
     day: 'Day', weekday: 'Weekday', weekend: 'Weekend', date: 'Date', time: 'Start time', hours: 'Hours', guestsLbl: 'Guests', seatsLbl: 'Seats',
     perHour: 'per hour', perPerson: 'per guest', onRequest: 'On request', summary: 'Booking summary', total: 'Total',
     wa: 'Book on WhatsApp', call: 'Call', fine: 'Estimated price, confirmed with you on WhatsApp before payment.', pickTrip: 'Choose a trip to see the price',
@@ -264,6 +264,10 @@ function booking(lang, slug, boat, x) {
                         <legend><span class="bp-num">${boat.trips.some((tr) => tr.pkgs) ? 4 : 3}</span>${t.s4} <small>(${t.optional})</small></legend>
                         <div class="bp-cards bp-addons">${addons.map((a) => addonCard(lang, a)).join('')}</div>
                     </fieldset>` : ''}
+                    <fieldset class="bp-step" data-step="notes">
+                        <legend><span class="bp-num">${(boat.trips.some((tr) => tr.pkgs) ? 4 : 3) + (addons.length ? 1 : 0)}</span>${t.notesLbl} <small>(${t.optional})</small></legend>
+                        <textarea name="notes" class="bp-input bp-textarea" rows="3" maxlength="500" placeholder="${esc(t.notesPh)}" aria-label="${esc(t.notesLbl)}"></textarea>
+                    </fieldset>
                     ${notes ? `<ul class="bp-notes">${notes}</ul>` : ''}
                 </form>
                 <aside class="bp-summary" aria-live="polite">

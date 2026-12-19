@@ -77,6 +77,7 @@
   var dateIn = $('input[name="date"]', form);
   var hoursField = $('[data-field="hours"]', form);
   var timeField = $('[data-field="time"]', form);
+  var notesIn = $('textarea[name="notes"]', form);
   var pkgStep = $('[data-step="pkg"]', form);
   var addonStep = $('[data-step="addons"]', form);
   var state = {
@@ -438,12 +439,19 @@
     if (!t) {
       var li0 = document.createElement('li'); li0.className = 'bp-empty'; li0.textContent = ar ? 'اختر رحلة لعرض السعر' : 'Choose a trip to see the price'; ul.appendChild(li0);
     }
+    var noteVal = notesIn ? notesIn.value.trim() : '';
     lines.forEach(function (l) {
       var li = document.createElement('li');
       var a = document.createElement('span'); a.textContent = l[0];
       var b = document.createElement('b'); b.textContent = l[1];
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
     });
+    if (noteVal) {
+      var liN = document.createElement('li'); liN.className = 'bp-line-note';
+      var na = document.createElement('span'); na.textContent = ar ? 'ملاحظات' : 'Notes';
+      var nb = document.createElement('b'); nb.textContent = noteVal;
+      liN.appendChild(na); liN.appendChild(nb); ul.appendChild(liN);
+    }
     var totalTxt = !t ? '—' : (onRequest && total === 0 ? (ar ? 'عند الطلب' : 'On request') : fmt(total) + (onRequest ? ' +' : ''));
     $$('.bp-total-val').forEach(function (el) { el.textContent = totalTxt; });
 
@@ -459,6 +467,7 @@
     if ($('input[name="day"]', form)) msg.push((ar ? 'اليوم: ' : 'Day: ') + (d === 'weekend' ? (ar ? 'ويكند' : 'Weekend') : (ar ? 'وسط الأسبوع' : 'Weekday')));
     if (D.cap || D.seats) msg.push((D.seats ? (ar ? 'عدد المقاعد: ' : 'Seats: ') : (ar ? 'عدد الأشخاص: ' : 'Guests: ')) + guests);
     if (chosen.length) msg.push((ar ? 'الإضافات: ' : 'Add-ons: ') + chosen.join(ar ? '، ' : ', '));
+    if (noteVal) msg.push((ar ? 'ملاحظات: ' : 'Notes: ') + noteVal);
     if (t) msg.push((ar ? 'الإجمالي التقديري: ' : 'Estimated total: ') + totalTxt);
     msg.push(D.url);
     if (dateVal && state.startMin != null && t && D.slug) {
@@ -475,6 +484,7 @@
       if (D.cap || D.seats) qp.push('g=' + encodeURIComponent(String(guests)));
       if (addonParams.length) qp.push('ad=' + encodeURIComponent(addonParams.join(',')));
       if (total > 0 && !onRequest) qp.push('p=' + encodeURIComponent(String(Math.round(total))));
+      if (noteVal) qp.push('nt=' + encodeURIComponent(noteVal.slice(0, 200)));
       var calUrl = 'https://bookorca.com/api/cal?' + qp.join('&');
       msg.push('');
       msg.push((ar ? '📅 إضافة للتقويم:\n' : '📅 Add to calendar:\n') + calUrl);
@@ -483,6 +493,9 @@
     $$('.bp-wa').forEach(function (a) { a.href = href; });
   }
 
+  if (notesIn) {
+    notesIn.addEventListener('input', function () { render(trip(), pkg(trip())); });
+  }
   form.addEventListener('change', function (e) {
     var el = e.target;
     if (el.type === 'checkbox' && el.checked && el.dataset.group) {

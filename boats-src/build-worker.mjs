@@ -211,6 +211,7 @@ function handleCalRedirect(url) {
   const price = (url.searchParams.get('p') || '').trim();
   const addonIds = (url.searchParams.get('ad') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const day = (url.searchParams.get('dy') || '').trim();
+  const note = (url.searchParams.get('nt') || '').trim().slice(0, 200);
 
   if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !/^\\d{1,2}:\\d{2}$/.test(start)) {
     return jsonResp({ error: 'invalid_datetime' }, 400, 0);
@@ -244,6 +245,7 @@ function handleCalRedirect(url) {
     day === 'we' ? 'اليوم: ويكند' : day === 'wd' ? 'اليوم: وسط الأسبوع' : '',
     guests ? 'عدد الأشخاص: ' + guests : '',
     addonNames.length ? 'الإضافات: ' + addonNames.join('، ') : '',
+    note ? 'ملاحظات: ' + note : '',
     price ? 'الإجمالي التقديري: ' + (/^\\d+$/.test(price) ? Number(price).toLocaleString('en-US') + ' ريال' : price) : '',
     slug ? 'صفحة القارب: https://bookorca.com/boats/' + slug : '',
   ].filter(Boolean).join('\\n');

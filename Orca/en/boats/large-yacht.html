@@ -68,7 +68,7 @@
         @media(max-width:768px){.main-nav{display:none}.detail-title{font-size:1.6rem}}
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["LocalBusiness","TravelAgency"],"@id":"https://bookorca.com/#org","name":"أوركا للرحلات البحرية","alternateName":["ORCA Marine Trips","Orca Boat Trips Jeddah","أوركا","bookorca"],"url":"https://bookorca.com/","logo":"https://bookorca.com/images/logo.png","image":"https://bookorca.com/images/og-image.jpg","description":"حجز وتأجير اليخوت والقوارب في جدة: رحلات جزيرة بياضة وأبو طير، جولات خور أبحر، رحلات الصيد، والرحلات الفردية المشتركة. Yacht and boat rentals in Jeddah, Saudi Arabia.","disambiguatingDescription":"Yacht and boat charter booking service based in Jeddah, Saudi Arabia, on the Red Sea. Not a book publisher, software product, or marine-wildlife organization.","knowsAbout":["تأجير يخوت جدة","تأجير قوارب جدة","رحلات جزيرة بياضة","جزيرة أبو طير","جولات خور أبحر","رحلات صيد في جدة","Yacht rental in Jeddah","Boat rental in Jeddah","Bayada Island boat trips","Abu Tair Island trips","Obhur creek cruises","Red Sea deep-sea fishing","Trolling fishing","Private yacht parties",{"@type":"Place","name":"Red Sea","sameAs":"https://en.wikipedia.org/wiki/Red_Sea"},{"@type":"Place","name":"Obhur","sameAs":"https://en.wikipedia.org/wiki/Obhur"}],"telephone":"+966531403454","contactPoint":[{"@type":"ContactPoint","telephone":"+966568390147","contactType":"reservations","availableLanguage":["Arabic","English"],"areaServed":"SA"}],"address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressRegion":"Makkah Province","addressCountry":"SA"},"areaServed":{"@type":"City","name":"Jeddah","sameAs":"https://en.wikipedia.org/wiki/Jeddah"},"priceRange":"250 - 29,980 SAR","currenciesAccepted":"SAR","knowsLanguage":["ar","en"]},{"@type":"Product","@id":"https://bookorca.com/en/boats/large-yacht#boat","name":"Royal Large Yacht","description":"Book the Royal Large Yacht in Jeddah for up to 30 guests from Red Sea Marina: Bayada Island 1,980 SAR/hour weekdays, 2,180 SAR weekends, Abu Tair 2,280 SAR/hour.","url":"https://bookorca.com/en/boats/large-yacht","category":"Yacht & boat rental","brand":{"@id":"https://bookorca.com/#org"},"inLanguage":"en","additionalProperty":[{"@type":"PropertyValue","name":"Capacity","value":"Up to 30 Guests"},{"@type":"PropertyValue","name":"Departure marina","value":"Red Sea Marina"}],"offers":[{"@type":"Offer","name":"Creek Cruise (Hourly)","description":"Creek Cruise (Hourly): 2,000 Wkday | 2,200 Wkend","price":2000,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/large-yacht"},{"@type":"Offer","name":"Bayadah Island (Hourly)","description":"Bayadah Island (Hourly): 1,980 Wkday | 2,180 Wkend","price":1980,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/large-yacht"},{"@type":"Offer","name":"Abu Tair Island (Hourly)","description":"Abu Tair Island (Hourly): 2,280 Wkday | 2,480 Wkend","price":2280,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/large-yacht"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bookorca.com/en/"},{"@type":"ListItem","position":2,"name":"Royal Luxury Yachts","item":"https://bookorca.com/en/#cat-yachts"},{"@type":"ListItem","position":3,"name":"Royal Large Yacht","item":"https://bookorca.com/en/boats/large-yacht"}]}]}</script>
-    <link rel="stylesheet" href="../../boat-booking.css?v=7">
+    <link rel="stylesheet" href="../../boat-booking.css?v=8">
 </head>
 <body class="boat-detail-page">
         <!-- Navigation Overlay -->
@@ -199,6 +199,10 @@
                             <span class="bp-tick"><svg class="bp-i" aria-hidden="true"><use href="#i-check"/></svg></span>
                         </label>
                     </div></div>
+                    </fieldset>
+                    <fieldset class="bp-step" data-step="notes">
+                        <legend><span class="bp-num">4</span>Notes <small>(optional)</small></legend>
+                        <textarea name="notes" class="bp-input bp-textarea" rows="3" maxlength="500" placeholder="Write any notes or special requests…" aria-label="Notes"></textarea>
                     </fieldset>
                     
                 </form>
@@ -354,6 +358,6 @@
 
     <!-- JS script -->
     <script src="../../boat-detail.min.js?v=7" defer></script>
-    <script src="../../boat-booking.js?v=7" defer></script>
+    <script src="../../boat-booking.js?v=8" defer></script>
 </body>
 </html>

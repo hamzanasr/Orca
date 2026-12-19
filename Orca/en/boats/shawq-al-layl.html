@@ -70,7 +70,7 @@
         @media(max-width:768px){.main-nav{display:none}.detail-title{font-size:1.6rem}}
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["LocalBusiness","TravelAgency"],"@id":"https://bookorca.com/#org","name":"أوركا للرحلات البحرية","alternateName":["ORCA Marine Trips","Orca Boat Trips Jeddah","أوركا","bookorca"],"url":"https://bookorca.com/","logo":"https://bookorca.com/images/logo.png","image":"https://bookorca.com/images/og-image.jpg","description":"حجز وتأجير اليخوت والقوارب في جدة: رحلات جزيرة بياضة وأبو طير، جولات خور أبحر، رحلات الصيد، والرحلات الفردية المشتركة. Yacht and boat rentals in Jeddah, Saudi Arabia.","disambiguatingDescription":"Yacht and boat charter booking service based in Jeddah, Saudi Arabia, on the Red Sea. Not a book publisher, software product, or marine-wildlife organization.","knowsAbout":["تأجير يخوت جدة","تأجير قوارب جدة","رحلات جزيرة بياضة","جزيرة أبو طير","جولات خور أبحر","رحلات صيد في جدة","Yacht rental in Jeddah","Boat rental in Jeddah","Bayada Island boat trips","Abu Tair Island trips","Obhur creek cruises","Red Sea deep-sea fishing","Trolling fishing","Private yacht parties",{"@type":"Place","name":"Red Sea","sameAs":"https://en.wikipedia.org/wiki/Red_Sea"},{"@type":"Place","name":"Obhur","sameAs":"https://en.wikipedia.org/wiki/Obhur"}],"telephone":"+966531403454","contactPoint":[{"@type":"ContactPoint","telephone":"+966568390147","contactType":"reservations","availableLanguage":["Arabic","English"],"areaServed":"SA"}],"address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressRegion":"Makkah Province","addressCountry":"SA"},"areaServed":{"@type":"City","name":"Jeddah","sameAs":"https://en.wikipedia.org/wiki/Jeddah"},"priceRange":"250 - 29,980 SAR","currenciesAccepted":"SAR","knowsLanguage":["ar","en"]},{"@type":"Product","@id":"https://bookorca.com/en/boats/shawq-al-layl#boat","name":"Shawq Al-Layl Boat (South Jeddah)","description":"Shawq Al-Layl fishing boat in south Jeddah: 8h fishing 1,180 SAR, 12h 1,480 SAR, Abu Tair Island 8h 1,580 SAR. Up to 8 guests from Al-Shuaiba and nearby marinas.","url":"https://bookorca.com/en/boats/shawq-al-layl","category":"Yacht & boat rental","brand":{"@id":"https://bookorca.com/#org"},"inLanguage":"en","additionalProperty":[{"@type":"PropertyValue","name":"Capacity","value":"Up to 8 Guests"},{"@type":"PropertyValue","name":"Departure marina","value":"Southern Marinas"}],"offers":[{"@type":"Offer","name":"Fishing Trip (8h)","description":"Fishing Trip (8h): 1,180 Wkday | 1,280 Wkend","price":1180,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/shawq-al-layl"},{"@type":"Offer","name":"Fishing Trip (10h)","description":"Fishing Trip (10h): 1,280 Wkday | 1,380 Wkend","price":1280,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/shawq-al-layl"},{"@type":"Offer","name":"Fishing Trip (12h)","description":"Fishing Trip (12h): 1,480 Wkday | 1,580 Wkend","price":1480,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://bookorca.com/en/boats/shawq-al-layl"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bookorca.com/en/"},{"@type":"ListItem","position":2,"name":"Southern Marinas Boats","item":"https://bookorca.com/en/#cat-southern-boats"},{"@type":"ListItem","position":3,"name":"Shawq Al-Layl Boat (South Jeddah)","item":"https://bookorca.com/en/boats/shawq-al-layl"}]}]}</script>
-    <link rel="stylesheet" href="../../boat-booking.css?v=7">
+    <link rel="stylesheet" href="../../boat-booking.css?v=8">
 </head>
 <body class="boat-detail-page">
     <!-- Navigation Overlay -->
@@ -192,6 +192,10 @@
                         </div>
                     </fieldset>
                     
+                    <fieldset class="bp-step" data-step="notes">
+                        <legend><span class="bp-num">3</span>Notes <small>(optional)</small></legend>
+                        <textarea name="notes" class="bp-input bp-textarea" rows="3" maxlength="500" placeholder="Write any notes or special requests…" aria-label="Notes"></textarea>
+                    </fieldset>
                     
                 </form>
                 <aside class="bp-summary" aria-live="polite">
@@ -347,6 +351,6 @@
 
     <!-- JS script -->
     <script src="../../boat-detail.min.js?v=7" defer></script>
-    <script src="../../boat-booking.js?v=7" defer></script>
+    <script src="../../boat-booking.js?v=8" defer></script>
 </body>
 </html>
