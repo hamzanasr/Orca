@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'abu-tair', name: 'رحلة جزيرة أبو طير (6 ساعات - 2,080 ريال)', basePriceWeekday: 2080, basePriceWeekend: 2280, duration: 6 },
             { id: 'khor-saud', name: 'رحلة خور سعود (6 ساعات - 1,780 ريال)', basePriceWeekday: 1780, basePriceWeekend: 1980, duration: 6 },
             { id: 'fishing-6', name: 'رحلة صيد (6 ساعات - 1,880 ريال حتى 10 أشخاص)', basePriceWeekday: 1880, basePriceWeekend: 1880, duration: 6 },
-            { id: 'sport-fishing', name: 'صيد رياضي (6 ساعات - 1,480 ريال حتى 6 أشخاص)', basePriceWeekday: 1480, basePriceWeekend: 1480, duration: 6 },
+            { id: 'sport-fishing', name: 'صيد رياضي (6 ساعات - 1,980 ريال حتى 6 أشخاص)', basePriceWeekday: 1980, basePriceWeekend: 1980, duration: 6 },
             { id: 'creek', name: 'جولة الخور / شرم أبحر (246 ريال نصف ساعة / 396 ريال الساعة)', duration: 1 }
         ],
         'lazurdi': [

@@ -397,7 +397,7 @@ export const BOATS = {
       { id: 'khor-saud', group: 'island', icon: 'island', name: N.khor, dur: D6, p: 1780, wPlus: 200, incl: 6, extra: 100 },
       { id: 'abu-tair', group: 'island', icon: 'island', name: N.abuTair, dur: D6, p: 2080, wPlus: 200, incl: 6, extra: 100 },
       { id: 'fishing-6', group: 'fishing', icon: 'fish', name: T('رحلة صيد', 'Fishing trip'), dur: D6, p: 1880, incl: 6, extra: 100 },
-      { id: 'sport-fishing', group: 'fishing', icon: 'fish', name: T('صيد رياضي', 'Sport fishing'), dur: D6, desc: T('حتى 6 أشخاص', 'Up to 6 guests'), p: 1480, max: 6 },
+      { id: 'sport-fishing', group: 'fishing', icon: 'fish', name: T('صيد رياضي', 'Sport fishing'), dur: D6, desc: T('حتى 6 أشخاص', 'Up to 6 guests'), p: 1980, max: 6 },
       creek(396, 246),
     ],
     addons: [
