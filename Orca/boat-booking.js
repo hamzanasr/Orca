@@ -487,7 +487,7 @@
       if (noteVal) qp.push('nt=' + encodeURIComponent(noteVal.slice(0, 200)));
       var calUrl = 'https://bookorca.com/api/cal?' + qp.join('&');
       msg.push('');
-      msg.push((ar ? '📅 إضافة للتقويم:\n' : '📅 Add to calendar:\n') + calUrl);
+      msg.push((ar ? '📅 تأكيد حجز ' + D.boat + ' (لفريق أوركا):\n' : '📅 Confirm ' + D.boat + ' booking (ORCA team):\n') + calUrl);
     }
     var href = 'https://wa.me/966568390147?text=' + encodeURIComponent(msg.join('\n'));
     $$('.bp-wa').forEach(function (a) { a.href = href; });
