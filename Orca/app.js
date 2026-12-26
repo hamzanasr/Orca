@@ -1370,6 +1370,26 @@ const tripNamesEn = {
     'creek-hourly': 'Obhur Creek Sightseeing (Hourly - Min. 2h)'
 };
 
+// Calculator vessel id → boat page slug, where the two differ
+const calcVesselSlugs = {
+    'qimat-al-fawz-pentos': 'Beneteau',
+    'baby-yacht-ambassador': 'baby-ambassador',
+    'baby-yacht-orax-40': 'baby-orax-40',
+    'seven-boat': 'seven-1',
+    'seven-boat-2': 'seven-2',
+    'seven-boat-3': 'seven-3',
+    'individual': 'individual-trips'
+};
+
+// Team link added to every booking message: opens the page that saves the booking in this boat's
+// calendar (worker/confirm.js). Date and time are filled in there when the customer has not set them.
+function teamConfirmLine(slug, boatName, isEn, extra) {
+    const qs = new URLSearchParams({ b: slug });
+    Object.entries(extra || {}).forEach(([k, v]) => { if (v) qs.set(k, v); });
+    const label = isEn ? `📅 Confirm ${boatName} booking (ORCA team):` : `📅 تأكيد حجز ${boatName} (لفريق أوركا):`;
+    return `\n\n${label}\nhttps://bookorca.com/api/cal?${qs}`;
+}
+
 const vesselDisplayNames = {
         'nardo': 'يخت ناردو VIP الفاخر (14 شخص)',
         'tam': 'يخت تام الفاخر (11 شخص)',
@@ -1613,6 +1633,30 @@ const vesselDisplayNames = {
                     `💰 العربون المطلوب: *${depositText}*\n\n` +
                     `يرجى تأكيد توافر الموعد. شكراً لك 🌊`;
             }
+        }
+
+        const priceDigits = (totalPriceDisplay.textContent.match(/\d[\d,]*/) || [''])[0].replace(/,/g, '');
+        if (isIndividual) {
+            messageText += teamConfirmLine('individual-trips', isEn ? 'Shared Seats' : 'رحلات المقاعد الفردية', isEn, {
+                tr: indTripType.value === 'fishing' ? 'shared-fishing' : 'shared-bayada',
+                pk: indPackageType.value === 'economic' ? 'eco' : indPackageType.value,
+                dy: indDayType.value === 'weekend' ? 'we' : 'wd',
+                g: indPeopleInput.value,
+                p: priceDigits
+            });
+        } else {
+            const vessel = vesselTypeSelect.value;
+            const tripId = tripTypeSelect.value;
+            const durText = durationCalc.querySelector('span').textContent;
+            const hours = (durText.match(/\d+(\.\d+)?/) || [/نصف|half/i.test(durText) ? '0.5' : /ساعة|hour/i.test(durText) ? '1' : ''])[0];
+            messageText += teamConfirmLine(calcVesselSlugs[vessel] || vessel, vesselDisplayNames[vessel] || vessel, isEn, {
+                h: hours,
+                tr: tripId.replace('bayadah', 'bayada').replace(/^(bayada|abu-tair|khor-saud|creek)-.+$/, '$1'),
+                pk: /-pkg2$/.test(tripId) ? 'vip' : '',
+                dy: dayTypeSelect.value === 'weekend' ? 'we' : 'wd',
+                g: numPeopleInput.value,
+                p: priceDigits
+            });
         }
 
         const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageText)}`;
@@ -5108,7 +5152,8 @@ function openBoatDetailsModal(boatKey) {
         const msg = isEn
             ? 'Hello, I would like to inquire and book ' + boat.name + ' with Orca Marine Trips.'
             : 'السلام عليكم، أود الاستفسار وحجز ' + boat.name + ' مع أوركا للرحلات البحرية.';
-        waBtn.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+        const slug = (boat.detailLink || '').split('/').pop();
+        waBtn.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg + (slug ? teamConfirmLine(slug, boat.name, isEn) : ''));
     }
 
     const shareBtn = document.getElementById('modalShareActionBtn');
