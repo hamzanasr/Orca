@@ -9,6 +9,7 @@
   var ar = D.lang !== 'en';
   var CUR = ar ? 'ريال' : 'SAR';
   var fmt = function (n) { return Number(n).toLocaleString('en-US') + ' ' + CUR; };
+  var teamLabel = ar ? '📅 تأكيد حجز ' + D.boat + ' (لفريق أوركا):\n' : '📅 Confirm ' + D.boat + ' booking (ORCA team):\n';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -470,15 +471,13 @@
     if (noteVal) msg.push((ar ? 'ملاحظات: ' : 'Notes: ') + noteVal);
     if (t) msg.push((ar ? 'الإجمالي التقديري: ' : 'Estimated total: ') + totalTxt);
     msg.push(D.url);
-    if (dateVal && state.startMin != null && t && D.slug) {
+    // Always add the team link. If the customer left the date or time empty, the team fills it in there.
+    if (t && D.slug) {
       var durH = currentDurationHours(t, p);
-      var qp = [
-        'b=' + encodeURIComponent(D.slug),
-        'd=' + encodeURIComponent(dateVal),
-        's=' + encodeURIComponent(fmtHHMM(state.startMin)),
-        'h=' + encodeURIComponent(String(durH)),
-        'tr=' + encodeURIComponent(t.id)
-      ];
+      var qp = ['b=' + encodeURIComponent(D.slug)];
+      if (dateVal) qp.push('d=' + encodeURIComponent(dateVal));
+      if (dateVal && state.startMin != null) qp.push('s=' + encodeURIComponent(fmtHHMM(state.startMin)));
+      qp.push('h=' + encodeURIComponent(String(durH)), 'tr=' + encodeURIComponent(t.id));
       if (p) qp.push('pk=' + encodeURIComponent(p.id));
       if ($('input[name="day"]', form)) qp.push('dy=' + (d === 'weekend' ? 'we' : 'wd'));
       if (D.cap || D.seats) qp.push('g=' + encodeURIComponent(String(guests)));
@@ -487,10 +486,18 @@
       if (noteVal) qp.push('nt=' + encodeURIComponent(noteVal.slice(0, 200)));
       var calUrl = 'https://bookorca.com/api/cal?' + qp.join('&');
       msg.push('');
-      msg.push((ar ? '📅 تأكيد حجز ' + D.boat + ' (لفريق أوركا):\n' : '📅 Confirm ' + D.boat + ' booking (ORCA team):\n') + calUrl);
+      msg.push(teamLabel + calUrl);
     }
     var href = 'https://wa.me/966568390147?text=' + encodeURIComponent(msg.join('\n'));
     $$('.bp-wa').forEach(function (a) { a.href = href; });
+  }
+
+  // The other "book now" buttons on the page (header, footer bar) name this boat too.
+  if (D.slug) {
+    var quick = [ar ? 'السلام عليكم، أرغب في حجز:' : 'Hello, I would like to book:', (ar ? 'القارب: ' : 'Boat: ') + D.boat, D.url, '', teamLabel + 'https://bookorca.com/api/cal?b=' + encodeURIComponent(D.slug)].join('\n');
+    $$('a[href^="https://wa.me/966568390147"]').forEach(function (a) {
+      if (!a.matches('.bp-wa, .social-icon, .contact-link')) a.href = 'https://wa.me/966568390147?text=' + encodeURIComponent(quick);
+    });
   }
 
   if (notesIn) {

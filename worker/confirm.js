@@ -2,7 +2,8 @@
 // saves the booking straight into that boat's own Google Calendar.
 // (Google's "add event" links can't be trusted to pick the calendar, so we write it ourselves.)
 //
-//   GET  /api/cal?b=<slug>&d=<date>&s=<time>&h=<hours>…  → confirmation page (never writes)
+//   GET  /api/cal?b=<slug>&d=<date>&s=<time>&h=<hours>…  → confirmation page (never writes);
+//        without d or s, the page asks the team for the date and time
 //   POST /api/cal  { q, code?, force?, nonce?, undo? }    → save / undo, team only
 //
 // The link also sits in the customer's chat, so saving needs the team code. Only the SHA-256 of a
@@ -49,7 +50,15 @@ const fmt = (ms, opts) => new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', 
 const fmtDay = (ms) => fmt(ms, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const fmtTime = (ms) => fmt(ms, { hour: 'numeric', minute: '2-digit' });
 
+// Trips the home-page calculator offers that a boat page may not list.
+const TRIP_NAMES = {
+  bayada: 'جزيرة بياضة', 'abu-tair': 'جزيرة أبو طير', 'khor-saud': 'خور سعود', creek: 'جولة الخور (شرم أبحر)',
+  fishing: 'رحلة صيد', 'fishing-6': 'رحلة صيد (6 ساعات)', 'fishing-8': 'رحلة صيد (8 ساعات)', 'fishing-10': 'رحلة صيد (10 ساعات)',
+  'fishing-12': 'رحلة صيد (12 ساعة)', 'sport-fishing': 'صيد رياضي', trolling: 'صيد الجر', mix: 'رحلة مشكّلة', 'fishing-add': 'بياضة + ساعة صيد',
+};
+
 // Link parameters → booking, or null when the link is broken or names an unknown boat.
+// A link without a date or time is fine: `missing` is set and the team fills them in on the page.
 export function parseBooking(params, CALENDARS, BOAT_META) {
   const get = (k) => (params.get(k) || '').trim();
   const slug = get('b');
@@ -57,12 +66,14 @@ export function parseBooking(params, CALENDARS, BOAT_META) {
   const start = get('s');
   const hours = parseFloat(get('h') || '1');
   if (!Object.prototype.hasOwnProperty.call(CALENDARS, slug)) return null;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(start)) return null;
+  const missing = !date || !start;
+  if (missing && ((date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || (start && !/^([01]\d|2[0-3]):[0-5]\d$/.test(start)))) return null;
+  if (!missing && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(start))) return null;
   if (!(hours > 0 && hours <= 24)) return null;
-  const startMs = Date.parse(`${date}T${start}:00+03:00`);
+  const startMs = missing ? 0 : Date.parse(`${date}T${start}:00+03:00`);
   if (Number.isNaN(startMs)) return null;
   // Reject dates such as 31 February, which would silently roll over to another day.
-  if (new Date(startMs + 3 * 3600000).toISOString().slice(0, 10) !== date) return null;
+  if (!missing && new Date(startMs + 3 * 3600000).toISOString().slice(0, 10) !== date) return null;
   const endMs = startMs + Math.round(hours * 60) * 60000;
 
   const meta = BOAT_META[slug] || {};
@@ -70,7 +81,7 @@ export function parseBooking(params, CALENDARS, BOAT_META) {
   const boat = meta.name || slug;
   const tripId = get('tr');
   const pkgId = get('pk');
-  const trip = tripId ? label(meta.trips, tripId) : '';
+  const trip = tripId ? label({ ...TRIP_NAMES, ...meta.trips }, tripId) : '';
   const pkg = pkgId ? label(meta.pkgs, pkgId) : '';
   const addons = get('ad').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30).map((raw) => {
     const [id, qty] = raw.split(':');
@@ -84,9 +95,9 @@ export function parseBooking(params, CALENDARS, BOAT_META) {
   const rows = [
     ['القارب', boat],
     trip && ['الرحلة', trip + (pkg ? ' — ' + pkg : '')],
-    ['التاريخ', fmtDay(startMs)],
-    ['الوقت', `${fmtTime(startMs)} – ${fmtTime(endMs)}`],
-    ['المدة', durationLabel(hours)],
+    !missing && ['التاريخ', fmtDay(startMs)],
+    !missing && ['الوقت', `${fmtTime(startMs)} – ${fmtTime(endMs)}`],
+    !missing && ['المدة', durationLabel(hours)],
     (day === 'we' || day === 'wd') && ['اليوم', day === 'we' ? 'ويكند' : 'وسط الأسبوع'],
     guests && ['عدد الأشخاص', guests],
     addons.length && ['الإضافات', addons.join('، ')],
@@ -95,7 +106,7 @@ export function parseBooking(params, CALENDARS, BOAT_META) {
   ].filter(Boolean);
 
   return {
-    slug, boat, startMs, endMs, rows,
+    slug, boat, startMs, endMs, rows, missing, date, start, hours: get('h') ? hours : 6,
     title: 'حجز: ' + boat + (trip ? ' — ' + trip : '') + (pkg ? ' (' + pkg + ')' : ''),
     key: JSON.stringify([slug, startMs, endMs, tripId, pkgId, guests, get('ad'), note, price]),
   };
@@ -130,7 +141,7 @@ async function handleSave(request, url, env, deps) {
   }
 
   const bk = parseBooking(new URLSearchParams(String(body.q || '')), deps.CALENDARS, deps.BOAT_META);
-  if (!bk) return json({ error: 'bad_link' }, 400, headers);
+  if (!bk || bk.missing) return json({ error: 'bad_link' }, 400, headers);
   const calId = deps.CALENDARS[bk.slug];
 
   try {
@@ -196,6 +207,7 @@ main{width:100%;max-width:460px;background:#fff;border-radius:16px;padding:24px;
 h1{font-size:24px;line-height:1.4;margin:0 0 4px}.sub{margin:0 0 16px;color:#4b5d6e}
 dl{margin:0 0 20px}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #e6ebf0}
 dt{color:#4b5d6e;flex:none}dd{margin:0;font-weight:700;text-align:left;overflow-wrap:anywhere}
+dl:empty{display:none}.when{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-bottom:8px}.when>div:first-child{grid-column:1/-1}
 label{display:block;font-weight:700;margin-bottom:6px}
 input{width:100%;font:inherit;font-size:18px;padding:12px;border:1px solid #8496a6;border-radius:10px;margin-bottom:12px;direction:ltr;text-align:center}
 button{width:100%;min-height:52px;font:inherit;font-size:18px;font-weight:700;border:0;border-radius:10px;background:#0a1f33;color:#fff;cursor:pointer}
@@ -210,15 +222,24 @@ var $=function(i){return document.getElementById(i)},go=$('go'),force=$('force')
 var nonce=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(b){return b.toString(16)}).join('-'),savedId='';
 function say(t,c){msg.textContent=t;msg.className=c;msg.hidden=false}
 function busy(b){go.disabled=force.disabled=undo.disabled=b}
+function query(){
+  if(!$('d'))return location.search.slice(1);
+  var h=parseFloat($('h').value);
+  if(!$('d').value||!$('s').value||!(h>0&&h<=24))return '';
+  var p=new URLSearchParams(location.search);p.set('d',$('d').value);p.set('s',$('s').value.slice(0,5));p.set('h',h);return p.toString();
+}
+function lock(b){['d','s','h'].forEach(function(i){if($(i))$(i).disabled=b})}
+['d','s','h'].forEach(function(i){if($(i))$(i).oninput=function(){go.hidden=false;force.hidden=true;msg.hidden=true}});
 function send(extra){
+  var q=query();if(!q){say('حدد التاريخ ووقت الانطلاق والمدة أول.','warn');return}
   busy(true);
-  var body=Object.assign({q:location.search.slice(1),code:code.value,nonce:nonce},extra);
+  var body=Object.assign({q:q,code:code.value,nonce:nonce},extra);
   fetch('/api/cal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json()}).then(function(j){
     busy(false);
     if(j.error!=='code_required'&&j.error!=='code_wrong')box.hidden=true;
-    if(j.undone){undo.hidden=true;go.hidden=false;say('تم إلغاء التسجيل، والموعد رجع متاح.','warn');return}
-    if(j.ok){savedId=j.id;go.hidden=true;undo.hidden=false;
+    if(j.undone){undo.hidden=true;force.hidden=true;go.hidden=false;lock(false);say('تم إلغاء التسجيل، والموعد رجع متاح.','warn');return}
+    if(j.ok){savedId=j.id;lock(true);go.hidden=true;undo.hidden=false;
       force.hidden=!j.already;force.textContent='سجّله كحجز ثاني';
       say(j.already?'هذا الحجز مسجّل من قبل في تقويم '+BOAT+'.':'تم تسجيل الحجز في تقويم '+BOAT+'.','ok');return}
     if(j.error==='code_required'){box.hidden=false;code.focus();say('اكتب رمز الفريق. ينكتب مرة وحدة على هذا الجهاز.','warn');return}
@@ -236,6 +257,9 @@ function page(bk) {
   const main = bk
     ? `<h1>${esc(bk.boat)}</h1><p class="sub">تأكيد الحجز في تقويم هذا القارب</p>
 <dl>${bk.rows.slice(1).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+${bk.missing ? `<div class="when"><div><label for="d">التاريخ</label><input id="d" type="date" value="${esc(bk.date)}"></div>
+<div><label for="s">وقت الانطلاق</label><input id="s" type="time" step="1800" value="${esc(bk.start)}"></div>
+<div><label for="h">المدة (ساعات)</label><input id="h" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="${bk.hours}"></div></div>` : ''}
 <div id="msg" role="status" hidden></div>
 <div id="codebox" hidden><label for="code">رمز الفريق</label><input id="code" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false"></div>
 <button id="go" type="button">تأكيد الحجز</button>
