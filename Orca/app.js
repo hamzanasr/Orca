@@ -1651,7 +1651,7 @@ const vesselDisplayNames = {
             const hours = (durText.match(/\d+(\.\d+)?/) || [/نصف|half/i.test(durText) ? '0.5' : /ساعة|hour/i.test(durText) ? '1' : ''])[0];
             messageText += teamConfirmLine(calcVesselSlugs[vessel] || vessel, vesselDisplayNames[vessel] || vessel, isEn, {
                 h: hours,
-                tr: tripId.replace('bayadah', 'bayada').replace(/^(bayada|abu-tair|creek)-.+$/, '$1'),
+                tr: tripId.replace('bayadah', 'bayada').replace(/^(bayada|abu-tair|khor-saud|creek)-.+$/, '$1'),
                 pk: /-pkg2$/.test(tripId) ? 'vip' : '',
                 dy: dayTypeSelect.value === 'weekend' ? 'we' : 'wd',
                 g: numPeopleInput.value,
