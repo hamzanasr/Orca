@@ -4,33 +4,16 @@
 //
 //   GET  /api/cal?b=<slug>&d=<date>&s=<time>&h=<hours>…  → confirmation page (never writes);
 //        without d or s, the page asks the team for the date and time
-//   POST /api/cal  { q, code?, force?, nonce?, undo? }    → save / undo, team only
+//   POST /api/cal  { q, force?, nonce?, undo? }           → save / undo
 //
-// The link also sits in the customer's chat, so saving needs the team code. Only the SHA-256 of a
-// random 16-character code is stored here (this repo is public: never use a short or guessable code).
-// To change the code: generate a new random one, replace the hash. Old devices are signed out.
-const TEAM_CODE_SHA256 = '53d5f5cfff46991d6ddcabf5d64391c324a01c655dd0fb43dbae9d80413590ca';
-const COOKIE = 'orca_team';
+// There is no login: anyone who has the link can save or undo that booking. The link also sits in the
+// customer's chat, so never return details of other bookings (names, titles) from here.
 const EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/';
 
 const enc = new TextEncoder();
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
 const sha256 = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-
-function sameText(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-async function sessionToken(env) {
-  const key = await crypto.subtle.importKey(
-    'raw', enc.encode(env.GOOGLE_PRIVATE_KEY || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-  );
-  return hex(await crypto.subtle.sign('HMAC', key, enc.encode('orca-team:' + TEAM_CODE_SHA256)));
-}
 
 function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -129,29 +112,18 @@ async function handleSave(request, url, env, deps) {
   if (!body || typeof body !== 'object') return json({ error: 'bad_request' }, 400);
   if (!env.GOOGLE_CLIENT_EMAIL || !env.GOOGLE_PRIVATE_KEY) return json({ error: 'not_configured' }, 503);
 
-  // Team only: a device that entered the code once keeps an HttpOnly cookie for a year.
-  const session = await sessionToken(env);
-  const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)orca_team=([a-f0-9]{64})/);
-  const headers = {};
-  if (!cookie || !sameText(cookie[1], session)) {
-    const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!code) return json({ error: 'code_required' }, 401);
-    if (!sameText(await sha256(code), TEAM_CODE_SHA256)) return json({ error: 'code_wrong' }, 401);
-    headers['Set-Cookie'] = `${COOKIE}=${session}; Path=/api/cal; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`;
-  }
-
   const bk = parseBooking(new URLSearchParams(String(body.q || '')), deps.CALENDARS, deps.BOAT_META);
-  if (!bk || bk.missing) return json({ error: 'bad_link' }, 400, headers);
+  if (!bk || bk.missing) return json({ error: 'bad_link' }, 400);
   const calId = deps.CALENDARS[bk.slug];
 
   try {
     const token = await deps.getAccessToken(env.GOOGLE_CLIENT_EMAIL.trim(), env.GOOGLE_PRIVATE_KEY.trim());
 
     if (body.undo) {
-      if (!/^orca[a-f0-9]{40}$/.test(String(body.undo))) return json({ error: 'bad_request' }, 400, headers);
+      if (!/^orca[a-f0-9]{40}$/.test(String(body.undo))) return json({ error: 'bad_request' }, 400);
       const del = await google(token, 'DELETE', calId, '/' + body.undo);
       if (!del.ok && del.status !== 410 && del.status !== 404) throw new Error('delete_' + del.status);
-      return json({ ok: true, undone: true }, 200, headers);
+      return json({ ok: true, undone: true }, 200);
     }
 
     // Same booking → same event id, so tapping twice can't create it twice. "Save anyway" adds a nonce.
@@ -166,17 +138,16 @@ async function handleSave(request, url, env, deps) {
     }));
     if (!list.ok) throw new Error('list_' + list.status);
     const overlaps = (list.data.items || []).filter((e) => e.status !== 'cancelled' && e.transparency !== 'transparent');
-    if (overlaps.some((e) => e.id === id)) return json({ ok: true, already: true, id }, 200, headers);
+    if (overlaps.some((e) => e.id === id)) return json({ ok: true, already: true, id }, 200);
     if (overlaps.length && !body.force) {
       return json({
         error: 'conflict',
         events: overlaps.slice(0, 5).map((e) => ({
-          title: e.summary || 'حجز بدون عنوان',
           when: e.start.dateTime
             ? `${fmtTime(Date.parse(e.start.dateTime))} – ${fmtTime(Date.parse(e.end.dateTime))}`
             : 'طول اليوم',
         })),
-      }, 409, headers);
+      }, 409);
     }
 
     const event = {
@@ -191,10 +162,10 @@ async function handleSave(request, url, env, deps) {
     // 409: this id was used before and then deleted (undo). Bring it back.
     if (saved.status === 409) saved = await google(token, 'PUT', calId, '/' + id, event);
     if (!saved.ok) throw new Error('save_' + saved.status);
-    return json({ ok: true, id }, 200, headers);
+    return json({ ok: true, id }, 200);
   } catch (err) {
     console.error('booking save failed', String((err && err.message) || err));
-    return json({ error: 'google_failed', detail: String((err && err.message) || '').slice(0, 60) }, 502, headers);
+    return json({ error: 'google_failed', detail: String((err && err.message) || '').slice(0, 60) }, 502);
   }
 }
 
@@ -218,7 +189,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #c9a24b;outline-offse
 .foot{margin:16px 0 0;font-size:14px;color:#4b5d6e}`;
 
 const SCRIPT = `
-var $=function(i){return document.getElementById(i)},go=$('go'),force=$('force'),undo=$('undo'),msg=$('msg'),box=$('codebox'),code=$('code');
+var $=function(i){return document.getElementById(i)},go=$('go'),force=$('force'),undo=$('undo'),msg=$('msg');
 var nonce=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(b){return b.toString(16)}).join('-'),savedId='';
 function say(t,c){msg.textContent=t;msg.className=c;msg.hidden=false}
 function busy(b){go.disabled=force.disabled=undo.disabled=b}
@@ -233,24 +204,20 @@ function lock(b){['d','s','h'].forEach(function(i){if($(i))$(i).disabled=b})}
 function send(extra){
   var q=query();if(!q){say('حدد التاريخ ووقت الانطلاق والمدة أول.','warn');return}
   busy(true);
-  var body=Object.assign({q:q,code:code.value,nonce:nonce},extra);
+  var body=Object.assign({q:q,nonce:nonce},extra);
   fetch('/api/cal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json()}).then(function(j){
     busy(false);
-    if(j.error!=='code_required'&&j.error!=='code_wrong')box.hidden=true;
     if(j.undone){undo.hidden=true;force.hidden=true;go.hidden=false;lock(false);say('تم إلغاء التسجيل، والموعد رجع متاح.','warn');return}
     if(j.ok){savedId=j.id;lock(true);go.hidden=true;undo.hidden=false;
       force.hidden=!j.already;force.textContent='سجّله كحجز ثاني';
       say(j.already?'هذا الحجز مسجّل من قبل في تقويم '+BOAT+'.':'تم تسجيل الحجز في تقويم '+BOAT+'.','ok');return}
-    if(j.error==='code_required'){box.hidden=false;code.focus();say('اكتب رمز الفريق. ينكتب مرة وحدة على هذا الجهاز.','warn');return}
-    if(j.error==='code_wrong'){box.hidden=false;code.focus();say('الرمز غير صحيح.','bad');return}
     if(j.error==='conflict'){go.hidden=true;force.hidden=false;force.textContent='سجّل رغم التعارض';
-      say('الموعد محجوز في تقويم '+BOAT+':\\n'+j.events.map(function(e){return '• '+e.title+' ('+e.when+')'}).join('\\n'),'bad');return}
+      say('الموعد محجوز في تقويم '+BOAT+':\\n'+j.events.map(function(e){return '• '+e.when}).join('\\n'),'bad');return}
     say('ما انحفظ الحجز. جرّب مرة ثانية.'+(j.detail?' ('+j.detail+')':''),'bad');
   }).catch(function(){busy(false);say('ما وصل رد من الموقع. اضغط مرة ثانية، والحجز ما يتكرر.','bad')});
 }
-go.onclick=function(){send({})};force.onclick=function(){send({force:true})};undo.onclick=function(){send({undo:savedId})};
-code.onkeydown=function(e){if(e.key==='Enter'&&!go.hidden)send({})};`;
+go.onclick=function(){send({})};force.onclick=function(){send({force:true})};undo.onclick=function(){send({undo:savedId})};`;
 
 function page(bk) {
   const nonce = crypto.randomUUID();
@@ -261,7 +228,6 @@ ${bk.missing ? `<div class="when"><div><label for="d">التاريخ</label><inp
 <div><label for="s">وقت الانطلاق</label><input id="s" type="time" step="1800" value="${esc(bk.start)}"></div>
 <div><label for="h">المدة (ساعات)</label><input id="h" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="${bk.hours}"></div></div>` : ''}
 <div id="msg" role="status" hidden></div>
-<div id="codebox" hidden><label for="code">رمز الفريق</label><input id="code" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false"></div>
 <button id="go" type="button">تأكيد الحجز</button>
 <button id="force" class="alt" type="button" hidden></button>
 <button id="undo" class="alt" type="button" hidden>تراجع عن التسجيل</button>
