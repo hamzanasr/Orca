@@ -4,12 +4,13 @@
 //
 //   GET  /api/cal?b=<slug>&d=<date>&s=<time>&h=<hours>…  → confirmation page (never writes);
 //        without d or s, the page asks the team for the date and time
-//   POST /api/cal  { q, code?, force?, nonce?, undo? }    → save / undo, team only
+//   POST /api/cal  { q, code?, items?, discount?, force?, nonce?, undo? } → save / undo, team only
 //
-// The link also sits in the customer's chat, so saving needs the team code. Only the SHA-256 of a
-// random 16-character code is stored here (this repo is public: never use a short or guessable code).
-// To change the code: generate a new random one, replace the hash. Old devices are signed out.
-const TEAM_CODE_SHA256 = '53d5f5cfff46991d6ddcabf5d64391c324a01c655dd0fb43dbae9d80413590ca';
+// The link also sits in the customer's chat, so saving needs the team code. ORCA chose a short code
+// that is easy to share. This repo is public and a short code can be worked out from its hash, so treat
+// it as a guard against accidents, not as a real secret. Wrong guesses are rate limited (wrangler.jsonc).
+// To change the code: replace the SHA-256 below. Old devices are signed out.
+const TEAM_CODE_SHA256 = 'e78f27ab3ef177a9926e6b90e572b9853ce6cf4d87512836e9ae85807ec9d7fe';
 const COOKIE = 'orca_team';
 const EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/';
 
@@ -38,6 +39,10 @@ function json(body, status = 200, headers = {}) {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   });
 }
+
+// Arabic keyboards type ٠-٩ (or ۰-۹).
+const latinDigits = (s) => String(s).replace(/[٠-٩۰-۹]/g, (c) => c.charCodeAt(0) & 15);
+const sar = (n) => n.toLocaleString('en-US') + ' ريال';
 
 function durationLabel(h) {
   if (h === 0.5) return 'نصف ساعة';
@@ -102,14 +107,44 @@ export function parseBooking(params, CALENDARS, BOAT_META) {
     guests && ['عدد الأشخاص', guests],
     addons.length && ['الإضافات', addons.join('، ')],
     note && ['ملاحظات', note],
-    /^\d{1,7}$/.test(price) && ['الإجمالي التقديري', Number(price).toLocaleString('en-US') + ' ريال'],
+    /^\d{1,7}$/.test(price) && ['الإجمالي التقديري', sar(Number(price))],
   ].filter(Boolean);
 
   return {
-    slug, boat, startMs, endMs, rows, missing, date, start, hours: get('h') ? hours : 6,
+    slug, boat, startMs, endMs, rows, missing, price: /^\d{1,7}$/.test(price) ? Number(price) : null, date, start, hours: get('h') ? hours : 6,
     title: 'حجز: ' + boat + (trip ? ' — ' + trip : '') + (pkg ? ' (' + pkg + ')' : ''),
     key: JSON.stringify([slug, startMs, endMs, tripId, pkgId, guests, get('ad'), note, price]),
   };
+}
+
+// Extra items and a discount the team adds on the page. They come in the POST body, never from the link,
+// so a customer can't put a discount in the link. Returns the booking with them, or null when invalid.
+export function applyExtras(bk, items, discount) {
+  const list = items == null ? [] : items;
+  if (!Array.isArray(list) || list.length > 20) return null;
+  const amount = (v, max) => (Number.isInteger(v) && v > 0 && v <= max ? v : 0);
+  const extra = [];
+  for (const it of list) {
+    const name = String((it && it.name) || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const value = amount(it && it.amount, 9999999);
+    if (!name || !value) return null;
+    extra.push([name, value]);
+  }
+  if (!extra.length && !discount) return bk;
+
+  const before = (bk.price || 0) + extra.reduce((sum, [, v]) => sum + v, 0);
+  const rows = [...bk.rows, ...extra.map(([name, v]) => ['بند إضافي - ' + name, sar(v)])];
+  let off = 0;
+  if (discount) {
+    const pct = discount.unit === 'pct';
+    const value = amount(discount.value, pct ? 100 : 9999999);
+    off = pct ? Math.round((before * value) / 100) : value;
+    // A discount needs a price to come off, and can't exceed it.
+    if (!value || bk.price === null || off > before) return null;
+    rows.push(['الخصم', sar(off) + (pct ? ` (${value}%)` : '')]);
+  }
+  if (bk.price !== null) rows.push(['الإجمالي النهائي', sar(before - off)]);
+  return { ...bk, rows, key: bk.key + JSON.stringify([extra, off]) };
 }
 
 async function google(token, method, calId, path, body) {
@@ -134,14 +169,20 @@ async function handleSave(request, url, env, deps) {
   const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)orca_team=([a-f0-9]{64})/);
   const headers = {};
   if (!cookie || !sameText(cookie[1], session)) {
-    const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const code = latinDigits(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!code) return json({ error: 'code_required' }, 401);
+    if (env.CODE_LIMIT) {
+      const { success } = await env.CODE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+      if (!success) return json({ error: 'code_limit' }, 429);
+    }
     if (!sameText(await sha256(code), TEAM_CODE_SHA256)) return json({ error: 'code_wrong' }, 401);
     headers['Set-Cookie'] = `${COOKIE}=${session}; Path=/api/cal; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`;
   }
 
-  const bk = parseBooking(new URLSearchParams(String(body.q || '')), deps.CALENDARS, deps.BOAT_META);
-  if (!bk || bk.missing) return json({ error: 'bad_link' }, 400, headers);
+  const parsed = parseBooking(new URLSearchParams(String(body.q || '')), deps.CALENDARS, deps.BOAT_META);
+  if (!parsed || parsed.missing) return json({ error: 'bad_link' }, 400, headers);
+  const bk = applyExtras(parsed, body.items, body.discount);
+  if (!bk) return json({ error: 'bad_extras' }, 400, headers);
   const calId = deps.CALENDARS[bk.slug];
 
   try {
@@ -210,9 +251,13 @@ dt{color:#4b5d6e;flex:none}dd{margin:0;font-weight:700;text-align:left;overflow-
 dl:empty{display:none}.when{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-bottom:8px}.when>div:first-child{grid-column:1/-1}
 label{display:block;font-weight:700;margin-bottom:6px}
 input{width:100%;font:inherit;font-size:18px;padding:12px;border:1px solid #8496a6;border-radius:10px;margin-bottom:12px;direction:ltr;text-align:center}
+select{width:100%;font:inherit;font-size:18px;padding:12px;border:1px solid #8496a6;border-radius:10px;margin-bottom:12px;background:#fff;color:inherit}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:0 12px}.pair .name{direction:rtl;text-align:right}
+.total{display:flex;justify-content:space-between;gap:16px;margin:6px 0 18px;padding:12px 0;border-top:2px solid #0a1f33;font-weight:700;font-size:20px}
 button{width:100%;min-height:52px;font:inherit;font-size:18px;font-weight:700;border:0;border-radius:10px;background:#0a1f33;color:#fff;cursor:pointer}
 button:disabled{opacity:.55;cursor:default}button.alt{background:#fff;color:#0a1f33;border:1px solid #8496a6;margin-top:10px}
-button:focus-visible,input:focus-visible{outline:3px solid #c9a24b;outline-offset:2px}
+button#add{min-height:44px;font-size:16px;margin:0 0 18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c9a24b;outline-offset:2px}
 #msg{border-radius:10px;padding:12px 14px;margin-bottom:14px;white-space:pre-line}
 .ok{background:#e4f5ea;color:#0f5a2c}.bad{background:#fdeceb;color:#8f1d15}.warn{background:#fff4d9;color:#6b4a00}
 .foot{margin:16px 0 0;font-size:14px;color:#4b5d6e}`;
@@ -222,28 +267,71 @@ var $=function(i){return document.getElementById(i)},go=$('go'),force=$('force')
 var nonce=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(b){return b.toString(16)}).join('-'),savedId='';
 function say(t,c){msg.textContent=t;msg.className=c;msg.hidden=false}
 function busy(b){go.disabled=force.disabled=undo.disabled=b}
-function query(){
-  if(!$('d'))return location.search.slice(1);
-  var h=parseFloat($('h').value);
-  if(!$('d').value||!$('s').value||!(h>0&&h<=24))return '';
-  var p=new URLSearchParams(location.search);p.set('d',$('d').value);p.set('s',$('s').value.slice(0,5));p.set('h',h);return p.toString();
+function num(el){
+  var t=el.value.replace(/[٠-٩۰-۹]/g,function(c){return c.charCodeAt(0)&15}).replace(/[,٬\\s]/g,'');
+  return t===''?0:/^\\d{1,7}$/.test(t)&&+t>0?+t:NaN;
 }
-function lock(b){['d','s','h'].forEach(function(i){if($(i))$(i).disabled=b})}
-['d','s','h'].forEach(function(i){if($(i))$(i).oninput=function(){go.hidden=false;force.hidden=true;msg.hidden=true}});
+function base(){return $('p')?num($('p')):PRICE}
+function query(){
+  var p=new URLSearchParams(location.search);
+  if($('p')&&base())p.set('p',base());
+  if($('d')){
+    var h=parseFloat($('h').value);
+    if(!$('d').value||!$('s').value||!(h>0&&h<=24))return '';
+    p.set('d',$('d').value);p.set('s',$('s').value.slice(0,5));p.set('h',h);
+  }
+  return p.toString();
+}
+// Items, discount and total as typed; err says what to fix.
+function extras(){
+  var o={items:[],discount:null,err:''},sum=base();
+  if(isNaN(sum)){o.err='اكتب سعر الرحلة رقم صحيح بالريال.';return o}
+  Array.from($('items').children).forEach(function(row){
+    var name=row.querySelector('.name').value.trim(),v=num(row.querySelector('.amt'));
+    if(!name&&v===0)return;
+    if(!name||!v){o.err='كل بند يحتاج اسم ومبلغ صحيح بالريال.';return}
+    o.items.push({name:name,amount:v});sum+=v;
+  });
+  if(o.err)return o;
+  var d=num($('disc')),pct=$('unit').value==='pct';
+  if(d!==0){
+    var off=pct?Math.round(sum*d/100):d;
+    if(isNaN(d)||(pct&&d>100)){o.err='اكتب الخصم رقم صحيح.';return o}
+    if(!base()){o.err='اكتب سعر الرحلة أول عشان ينحسب الخصم.';return o}
+    if(off>sum){o.err='الخصم أكبر من الإجمالي.';return o}
+    o.discount={value:d,unit:pct?'pct':'sar'};sum-=off;
+  }
+  o.total=base()?sum:null;return o;
+}
+function showTotal(){
+  var x=extras(),on=!x.err&&x.total!==null;
+  $('total').textContent=on?x.total.toLocaleString('en-US')+' ريال':'—';
+}
+function addItem(){
+  if($('items').children.length>=20)return null;
+  var row=$('item').content.firstElementChild.cloneNode(true);$('items').appendChild(row);return row;
+}
+function lock(b){document.querySelectorAll('#fields input,#fields select,#fields button').forEach(function(e){e.disabled=b})}
+$('fields').addEventListener('input',function(){go.hidden=false;force.hidden=true;msg.hidden=true;showTotal()});
+$('add').onclick=function(){var row=addItem();if(row)row.querySelector('.name').focus()};
+addItem();showTotal();
 function send(extra){
   var q=query();if(!q){say('حدد التاريخ ووقت الانطلاق والمدة أول.','warn');return}
+  var x=extras();if(x.err){say(x.err,'warn');return}
   busy(true);
-  var body=Object.assign({q:q,code:code.value,nonce:nonce},extra);
+  var body=Object.assign({q:q,code:code.value,nonce:nonce,items:x.items,discount:x.discount},extra);
   fetch('/api/cal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json()}).then(function(j){
     busy(false);
-    if(j.error!=='code_required'&&j.error!=='code_wrong')box.hidden=true;
+    if(['code_required','code_wrong','code_limit'].indexOf(j.error)<0)box.hidden=true;
     if(j.undone){undo.hidden=true;force.hidden=true;go.hidden=false;lock(false);say('تم إلغاء التسجيل، والموعد رجع متاح.','warn');return}
     if(j.ok){savedId=j.id;lock(true);go.hidden=true;undo.hidden=false;
       force.hidden=!j.already;force.textContent='سجّله كحجز ثاني';
       say(j.already?'هذا الحجز مسجّل من قبل في تقويم '+BOAT+'.':'تم تسجيل الحجز في تقويم '+BOAT+'.','ok');return}
     if(j.error==='code_required'){box.hidden=false;code.focus();say('اكتب رمز الفريق. ينكتب مرة وحدة على هذا الجهاز.','warn');return}
     if(j.error==='code_wrong'){box.hidden=false;code.focus();say('الرمز غير صحيح.','bad');return}
+    if(j.error==='code_limit'){box.hidden=false;say('محاولات كثيرة. انتظر دقيقة وجرّب مرة ثانية.','bad');return}
+    if(j.error==='bad_extras'){say('راجع البنود والخصم، فيه رقم غير صحيح.','bad');return}
     if(j.error==='conflict'){go.hidden=true;force.hidden=false;force.textContent='سجّل رغم التعارض';
       say('الموعد محجوز في تقويم '+BOAT+':\\n'+j.events.map(function(e){return '• '+e.title+' ('+e.when+')'}).join('\\n'),'bad');return}
     say('ما انحفظ الحجز. جرّب مرة ثانية.'+(j.detail?' ('+j.detail+')':''),'bad');
@@ -257,16 +345,24 @@ function page(bk) {
   const main = bk
     ? `<h1>${esc(bk.boat)}</h1><p class="sub">تأكيد الحجز في تقويم هذا القارب</p>
 <dl>${bk.rows.slice(1).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-${bk.missing ? `<div class="when"><div><label for="d">التاريخ</label><input id="d" type="date" value="${esc(bk.date)}"></div>
+<div id="fields">${bk.missing ? `<div class="when"><div><label for="d">التاريخ</label><input id="d" type="date" value="${esc(bk.date)}"></div>
 <div><label for="s">وقت الانطلاق</label><input id="s" type="time" step="1800" value="${esc(bk.start)}"></div>
 <div><label for="h">المدة (ساعات)</label><input id="h" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="${bk.hours}"></div></div>` : ''}
+${bk.price === null ? '<label for="p">سعر الرحلة (ريال)</label><input id="p" type="text" inputmode="numeric" autocomplete="off">' : ''}
+<div class="pair" aria-hidden="true"><label>بند إضافي (اختياري)</label><label>المبلغ (ريال)</label></div>
+<div id="items"></div>
+<template id="item"><div class="pair"><input class="name" type="text" maxlength="80" autocomplete="off" aria-label="اسم البند"><input class="amt" type="text" inputmode="numeric" autocomplete="off" aria-label="مبلغ البند بالريال"></div></template>
+<button id="add" class="alt" type="button">+ بند جديد</button>
+<div class="pair"><div><label for="disc">الخصم (اختياري)</label><input id="disc" type="text" inputmode="numeric" autocomplete="off"></div>
+<div><label for="unit">نوعه</label><select id="unit"><option value="sar">ريال</option><option value="pct">%</option></select></div></div>
+<div class="total"><span>الإجمالي النهائي</span><span id="total">—</span></div></div>
 <div id="msg" role="status" hidden></div>
-<div id="codebox" hidden><label for="code">رمز الفريق</label><input id="code" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false"></div>
+<div id="codebox" hidden><label for="code">رمز الفريق</label><input id="code" type="password" inputmode="numeric" autocomplete="current-password"></div>
 <button id="go" type="button">تأكيد الحجز</button>
 <button id="force" class="alt" type="button" hidden></button>
 <button id="undo" class="alt" type="button" hidden>تراجع عن التسجيل</button>
 <p class="foot">هذه الصفحة لفريق أوركا. إذا كنت عميلاً، فريقنا يأكد لك الموعد على واتساب.</p>
-<script nonce="${nonce}">var BOAT=${JSON.stringify(bk.boat).replace(/</g, '\\u003c')};${SCRIPT}</script>`
+<script nonce="${nonce}">var BOAT=${JSON.stringify(bk.boat).replace(/</g, '\\u003c')},PRICE=${bk.price || 0};${SCRIPT}</script>`
     : '<h1>الرابط غير صحيح</h1><p class="sub">بيانات الحجز ناقصة أو القارب غير معروف. اطلب من العميل يرسل الحجز من صفحة القارب مرة ثانية.</p>';
   return new Response(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
