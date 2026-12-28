@@ -227,3 +227,21 @@ html.bp-lock{overflow:hidden}
   .bp-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .bp-slot{min-height:42px;font-size:.8rem;padding:6px 4px}
 }
+
+/* Party questions and booking details */
+.bp-addon-wrap.is-moved{display:none}
+.bp-qs{display:flex;flex-direction:column;gap:20px}
+.bp-q{display:flex;flex-direction:column;gap:10px}
+.bp-q[hidden],.bp-qs [hidden],.bp-err[hidden]{display:none}
+.bp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bp-chips label{position:relative;cursor:pointer}
+.bp-chips input{position:absolute;opacity:0}
+.bp-chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--bp-line);border-radius:8px;background:#fff;font-size:.9rem;font-weight:700;color:var(--bp-ink)}
+.bp-chips input:checked+span{background:var(--bp-blue);border-color:var(--bp-blue);color:#fff}
+.bp-chips input:focus-visible+span{outline:2px solid var(--bp-teal);outline-offset:2px}
+.bp-write{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.bp-write .bp-input{flex:1 1 220px;width:auto}
+.bp-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;font-weight:700;color:var(--bp-ink);cursor:pointer}
+.bp-check input{width:20px;height:20px;accent-color:var(--bp-teal)}
+.bp-err{margin:12px 0 0;font-size:.88rem;font-weight:700;color:#B3261E}
+.bp-input[aria-invalid="true"]{border-color:#B3261E}

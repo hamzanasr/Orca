@@ -81,6 +81,8 @@
   var notesIn = $('textarea[name="notes"]', form);
   var pkgStep = $('[data-step="pkg"]', form);
   var addonStep = $('[data-step="addons"]', form);
+  var partyStep = $('[data-step="party"]', form);
+  var nameIn = $('input[name="name"]', form), phoneIn = $('input[name="phone"]', form), errEl = $('.bp-err', form);
   var state = {
     guests: guestsField ? +$('output', guestsField).textContent : null,
     hours: 1,
@@ -133,6 +135,78 @@
     if (!a.only || !t) return true;
     return a.only.indexOf(t.group) >= 0 || a.only.indexOf(t.id) >= 0;
   }
+
+  // ── Party questions ─────────────────────────────────────────────
+  function isParty(t) { return !!(t && t.id === 'party'); }
+  function addonBox(id) { return $('.bp-addon-wrap[data-addon="' + id + '"] input', form); }
+  function addonOn(id) { var cb = addonBox(id); return !!(cb && cb.checked); }
+  function picked(name) { var r = $('input[name="' + name + '"]:checked', form); return r ? r.value : ''; }
+  function typed(name) {
+    var el = $$('input[name="' + name + '"]', form).filter(function (i) { return !i.hidden && !i.closest('[hidden]'); })[0];
+    return el ? el.value.trim() : '';
+  }
+  function specialDinner(t) { return isParty(t) && addonOn('dinner') && picked('dinner-kind') === 'special'; }
+  function syncParty(t) {
+    if (!partyStep) return;
+    var on = isParty(t);
+    partyStep.hidden = !on;
+    // On the party trip, natural flowers are asked about under decoration instead of on their own card.
+    var fl = addonBox('flowers');
+    if (fl) {
+      fl.closest('.bp-addon-wrap').classList.toggle('is-moved', on);
+      if (on) fl.checked = addonOn('decor') && picked('party-flowers') === 'yes';
+    }
+    $$('[data-q]', partyStep).forEach(function (q) { q.hidden = !addonOn(q.dataset.q); });
+    var show = function (name, yes) { var el = $('input[name="' + name + '"]', partyStep); if (el) el.hidden = !yes; };
+    show('cake-other', picked('cake-kind') === 'other');
+    ['cake-text', 'bouquet-text'].forEach(function (n) { var c = $('input[name="' + n + '-on"]', partyStep); show(n, c && c.checked); });
+    var hint = $('[data-dinner-hint]', partyStep);
+    if (hint) { show('dinner-note', specialDinner(t)); hint.hidden = !specialDinner(t); }
+  }
+  // Answers as [label, text, link parameter, link value]; the same parameters are read in worker/confirm.js.
+  function partyAnswers(t) {
+    if (!isParty(t)) return [];
+    var out = [], add = function (label, text, key, val) { if (text) out.push([label, text, key, val || text]); };
+    add(ar ? 'نوع الحفلة' : 'Type of party', typed('party-type'), 'pt');
+    if (addonOn('cake')) {
+      var kind = picked('cake-kind'), r = $('input[name="cake-kind"]:checked', form);
+      var name = kind === 'other' ? typed('cake-other') : r.parentNode.textContent.trim();
+      add(ar ? 'نوع الكيك' : 'Cake flavour', name, 'ck', kind === 'other' ? name : kind);
+      add(ar ? 'الكتابة على الكيك' : 'Writing on the cake', typed('cake-text'), 'cw');
+    }
+    if (addonOn('decor')) add(ar ? 'لون البالون' : 'Balloon colour', typed('balloon'), 'bc');
+    if (specialDinner(t) || addonOn('dinner-special')) {
+      var note = typed('dinner-note'), sp = ar ? 'طلب خاص' : 'Special request';
+      add(ar ? 'نوع العشاء' : 'Dinner', sp + (note ? ': ' + note : ''), 'dn', 'special' + (note ? ':' + note : ''));
+    } else if (addonOn('dinner')) add(ar ? 'نوع العشاء' : 'Dinner', ar ? 'برجر' : 'Burger', 'dn', 'burger');
+    if (addonOn('bouquet')) add(ar ? 'الكتابة على الباقة' : 'Writing on the bouquet', typed('bouquet-text'), 'bw');
+    return out;
+  }
+
+  // ── Name and mobile (needed for every booking) ──────────────────
+  function phoneDigits() {
+    return phoneIn.value.replace(/[٠-٩۰-۹]/g, function (c) { return c.charCodeAt(0) & 15; }).replace(/[^0-9+]/g, '').replace(/(?!^)\+/g, '');
+  }
+  function contactError() {
+    if (!nameIn.value.trim()) return [nameIn, ar ? 'اكتب اسم اللي بيحجز.' : 'Write the name on the booking.'];
+    if (!/^\+?\d{9,15}$/.test(phoneDigits())) return [phoneIn, ar ? 'اكتب رقم جوال صحيح.' : 'Write a valid mobile number.'];
+    return null;
+  }
+  function showContactError(e) {
+    [nameIn, phoneIn].forEach(function (i) { i.setAttribute('aria-invalid', String(!!e && e[0] === i)); });
+    errEl.hidden = !e;
+    errEl.textContent = e ? e[1] : '';
+  }
+  $$('.bp-wa').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var e = contactError();
+      showContactError(e);
+      if (!e) return;
+      ev.preventDefault();
+      e[0].focus({ preventScroll: true });
+      e[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  });
 
   function setStepper(field, val, min, max, step, label) {
     var out = $('output', field);
@@ -395,6 +469,7 @@
       }
     });
     if (addonStep) addonStep.hidden = !$$('.bp-addon-wrap', form).some(function (w) { return !w.hidden; });
+    syncParty(t);
     // number only the steps that are showing (1, 2, 3… with no gaps)
     var n = 0;
     $$('.bp-step', form).forEach(function (st) { if (!st.hidden) { var num = $('.bp-num', st); if (num) num.textContent = ++n; } });
@@ -404,7 +479,7 @@
   }
 
   function render(t, p) {
-    var lines = [], total = 0, onRequest = false, chosen = [], addonParams = [];
+    var lines = [], total = 0, onRequest = false, pending = false, chosen = [], addonParams = [], answers = partyAnswers(t);
     var d = day();
     // trip and package cards show the price for the chosen day
     $$('.bp-card-price[data-we]', form).forEach(function (el) { el.textContent = d === 'weekend' ? el.dataset.we : el.dataset.wd; });
@@ -425,7 +500,7 @@
         var cb = $('input', w);
         if (!cb.checked) return;
         var a = addonsById[w.dataset.addon];
-        if (a.quote) { lines.push([a.name, ar ? 'عند الطلب' : 'On request']); chosen.push(a.name); addonParams.push(a.id); return; }
+        if (a.quote || (a.id === 'dinner' && specialDinner(t))) { pending = true; lines.push([a.name, a.quote && !isParty(t) ? (ar ? 'عند الطلب' : 'On request') : (ar ? 'تحددها الإدارة' : 'Set by management')]); chosen.push(a.name); addonParams.push(a.id); return; }
         var n = a.unit === 'person' ? guests : a.unit === 'hour' ? state.qty[a.id] : 1;
         var v = a.p * n;
         total += v;
@@ -434,6 +509,7 @@
         chosen.push(nm);
         addonParams.push(a.id + (a.unit === 'hour' && n > 1 ? ':' + n : ''));
       });
+      answers.forEach(function (q) { lines.push([q[0], q[1], true]); });
     }
     var ul = $('.bp-lines');
     ul.innerHTML = '';
@@ -443,6 +519,7 @@
     var noteVal = notesIn ? notesIn.value.trim() : '';
     lines.forEach(function (l) {
       var li = document.createElement('li');
+      if (l[2]) li.className = 'bp-line-note';
       var a = document.createElement('span'); a.textContent = l[0];
       var b = document.createElement('b'); b.textContent = l[1];
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
@@ -453,13 +530,16 @@
       var nb = document.createElement('b'); nb.textContent = noteVal;
       liN.appendChild(na); liN.appendChild(nb); ul.appendChild(liN);
     }
-    var totalTxt = !t ? '—' : (onRequest && total === 0 ? (ar ? 'عند الطلب' : 'On request') : fmt(total) + (onRequest ? ' +' : ''));
+    var totalTxt = !t ? '—' : (onRequest && total === 0 ? (ar ? 'عند الطلب' : 'On request') : fmt(total) + (onRequest || pending ? ' +' : ''));
     $$('.bp-total-val').forEach(function (el) { el.textContent = totalTxt; });
 
     // WhatsApp message
     var date = dateVal ? dateLabel(dateVal) : '';
     var msg = [];
     msg.push(ar ? 'السلام عليكم، أرغب في حجز:' : 'Hello, I would like to book:');
+    var nameVal = nameIn.value.trim(), phoneVal = phoneDigits();
+    if (nameVal) msg.push((ar ? 'الاسم: ' : 'Name: ') + nameVal);
+    if (phoneVal) msg.push((ar ? 'رقم الجوال: ' : 'Mobile: ') + phoneVal);
     msg.push((ar ? 'القارب: ' : 'Boat: ') + D.boat);
     if (t) msg.push((ar ? 'الرحلة: ' : 'Trip: ') + t.name + (p ? ' — ' + p.name : ''));
     if (t && (t.hourly || (p && p.hourly))) msg.push((ar ? 'المدة: ' : 'Duration: ') + hoursLabel(state.hours) + (ar ? ' ساعة' : ' h'));
@@ -468,8 +548,9 @@
     if ($('input[name="day"]', form)) msg.push((ar ? 'اليوم: ' : 'Day: ') + (d === 'weekend' ? (ar ? 'ويكند' : 'Weekend') : (ar ? 'وسط الأسبوع' : 'Weekday')));
     if (D.cap || D.seats) msg.push((D.seats ? (ar ? 'عدد المقاعد: ' : 'Seats: ') : (ar ? 'عدد الأشخاص: ' : 'Guests: ')) + guests);
     if (chosen.length) msg.push((ar ? 'الإضافات: ' : 'Add-ons: ') + chosen.join(ar ? '، ' : ', '));
+    answers.forEach(function (q) { msg.push(q[0] + ': ' + q[1]); });
     if (noteVal) msg.push((ar ? 'ملاحظات: ' : 'Notes: ') + noteVal);
-    if (t) msg.push((ar ? 'الإجمالي التقديري: ' : 'Estimated total: ') + totalTxt);
+    if (t) msg.push((ar ? 'الإجمالي التقديري: ' : 'Estimated total: ') + totalTxt + (pending ? (ar ? ' تكلفة الطلب الخاص' : ' cost of the special request') : ''));
     msg.push(D.url);
     // Always add the team link. If the customer left the date or time empty, the team fills it in there.
     if (t && D.slug) {
@@ -483,6 +564,9 @@
       if (D.cap || D.seats) qp.push('g=' + encodeURIComponent(String(guests)));
       if (addonParams.length) qp.push('ad=' + encodeURIComponent(addonParams.join(',')));
       if (total > 0 && !onRequest) qp.push('p=' + encodeURIComponent(String(Math.round(total))));
+      if (nameVal) qp.push('n=' + encodeURIComponent(nameVal));
+      if (phoneVal) qp.push('ph=' + encodeURIComponent(phoneVal));
+      answers.forEach(function (q) { qp.push(q[2] + '=' + encodeURIComponent(q[3])); });
       if (noteVal) qp.push('nt=' + encodeURIComponent(noteVal.slice(0, 200)));
       var calUrl = 'https://bookorca.com/api/cal?' + qp.join('&');
       msg.push('');
@@ -500,9 +584,11 @@
     });
   }
 
-  if (notesIn) {
-    notesIn.addEventListener('input', function () { render(trip(), pkg(trip())); });
-  }
+  form.addEventListener('input', function (e) {
+    if (!e.target.matches('textarea, input[type="text"], input[type="tel"]')) return;
+    if (!errEl.hidden) showContactError(contactError());
+    render(trip(), pkg(trip()));
+  });
   form.addEventListener('change', function (e) {
     var el = e.target;
     if (el.type === 'checkbox' && el.checked && el.dataset.group) {
@@ -573,6 +659,10 @@
     new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; upd(); }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
     new IntersectionObserver(function (es) { sumIn = es[0].isIntersecting; upd(); }).observe(summary);
   }
+
+  // The home-page calculator sends party bookings here: /boats/<slug>?trip=party#bp-book
+  var wanted = new URLSearchParams(location.search).get('trip');
+  $$('input[name="trip"]', form).forEach(function (r) { if (r.value === wanted) r.checked = true; });
 
   sync();
 })();

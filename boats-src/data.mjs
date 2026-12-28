@@ -153,7 +153,7 @@ export const BOATS = {
           { id: 'vip', name: T('باقة VIP', 'VIP package'), desc: T('نفس باقة VIP في بياضة + 300 ريال (حتى 10 أشخاص)', 'Same as the Bayada VIP + 300 SAR (up to 10 guests)'), tiers: [[6, 2980], [8, 3480], [10, 3980]], max: 10 },
         ],
       },
-      { ...creek(580, null), desc: T('من 4 عصراً إلى 12 ليلاً، مع قهوة وشاي مجاناً', '4 PM to midnight, free coffee and tea'), noGuests: false },
+      { ...creek(580, null), desc: T('متاحة على مدار 24 ساعة، مع قهوة وشاي مجاناً', 'Available 24 hours, free coffee and tea'), noGuests: false },
     ],
     addons: [
       extraHours(300, ['island']),
@@ -471,3 +471,14 @@ for (const [slug, boat] of Object.entries(BOATS)) {
     : standardAddons(380, false);
   boat.addons = [...(boat.addons || []), ...extras];
 }
+
+// Party or private occasion: same hours, prices and add-ons as the boat's creek cruise (boats without
+// a creek cruise have no price for it). Choosing it opens the party questions in the booking box.
+for (const boat of Object.values(BOATS)) {
+  const i = boat.trips.findIndex((t) => t.id === 'creek');
+  if (i < 0) continue;
+  boat.trips.splice(i + 1, 0, { ...boat.trips[i], id: 'party', icon: 'balloon', name: T('حفلة أو مناسبة خاصة', 'Party or private occasion') });
+}
+// Barbaros sells dinner by dish, so its special-request dinner is a card of its own.
+BOATS.barbaros.addons.splice(BOATS.barbaros.addons.findIndex((a) => a.id === 'sushi') + 1, 0,
+  { id: 'dinner-special', group: 'dinner', icon: 'food', name: T('عشاء بطلب خاص', 'Special-request dinner'), desc: T('الإدارة تحدد التكلفة', 'Management sets the cost'), quote: true, only: ['party'] });

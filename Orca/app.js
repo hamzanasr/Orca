@@ -786,6 +786,10 @@ document.addEventListener('DOMContentLoaded', () => {
             option.textContent = trip.name;
             tripTypeSelect.appendChild(option);
         });
+        // Parties cost the same as the creek cruise; their questions live on the boat's own page
+        if (trips.some(t => t.id.startsWith('creek'))) {
+            tripTypeSelect.appendChild(new Option(document.documentElement.lang === 'en' ? 'Party or private occasion (opens the boat page)' : 'حفلة أو مناسبة خاصة (تفتح صفحة القارب)', 'party'));
+        }
 
         // Ensure Barbaros creek minimum is 1 hour
         if (creekHoursInput) {
@@ -1437,6 +1441,22 @@ const vesselDisplayNames = {
         const isEn = (document.documentElement.lang === 'en' || document.documentElement.dir === 'ltr');
         let messageText = '';
 
+        // Name and mobile are needed for every booking
+        const nameInput = document.getElementById('customerName');
+        const phoneInput = document.getElementById('customerPhone');
+        const contactError = document.getElementById('customerError');
+        const customerName = nameInput.value.trim();
+        const customerPhone = phoneInput.value.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/[^0-9+]/g, '').replace(/(?!^)\+/g, '');
+        const badInput = !customerName ? nameInput : !/^\+?\d{9,15}$/.test(customerPhone) ? phoneInput : null;
+        contactError.classList.toggle('hidden', !badInput);
+        if (badInput) {
+            contactError.textContent = badInput === nameInput
+                ? (isEn ? 'Write the name on the booking.' : 'اكتب اسم اللي بيحجز.')
+                : (isEn ? 'Write a valid mobile number.' : 'اكتب رقم جوال صحيح.');
+            badInput.focus();
+            return;
+        }
+
         if (isIndividual) {
             const tripTypeName = indTripType.options[indTripType.selectedIndex].text;
             const dayName = indDayType.options[indDayType.selectedIndex].text;
@@ -1635,6 +1655,10 @@ const vesselDisplayNames = {
             }
         }
 
+        messageText += isEn
+            ? `\n\n👤 Name: *${customerName}*\n📱 Mobile: *${customerPhone}*`
+            : `\n\n👤 الاسم: *${customerName}*\n📱 رقم الجوال: *${customerPhone}*`;
+
         const priceDigits = (totalPriceDisplay.textContent.match(/\d[\d,]*/) || [''])[0].replace(/,/g, '');
         if (isIndividual) {
             messageText += teamConfirmLine('individual-trips', isEn ? 'Shared Seats' : 'رحلات المقاعد الفردية', isEn, {
@@ -1642,6 +1666,8 @@ const vesselDisplayNames = {
                 pk: indPackageType.value === 'economic' ? 'eco' : indPackageType.value,
                 dy: indDayType.value === 'weekend' ? 'we' : 'wd',
                 g: indPeopleInput.value,
+                n: customerName,
+                ph: customerPhone,
                 p: priceDigits
             });
         } else {
@@ -1655,6 +1681,8 @@ const vesselDisplayNames = {
                 pk: /-pkg2$/.test(tripId) ? 'vip' : '',
                 dy: dayTypeSelect.value === 'weekend' ? 'we' : 'wd',
                 g: numPeopleInput.value,
+                n: customerName,
+                ph: customerPhone,
                 p: priceDigits
             });
         }
@@ -1665,7 +1693,17 @@ const vesselDisplayNames = {
 
     // Event listeners and setup
     if (tripTypeSelect) {
-        tripTypeSelect.addEventListener('change', calculatePrice);
+        tripTypeSelect.addEventListener('change', () => {
+            if (tripTypeSelect.value === 'party') {
+                const vessel = vesselTypeSelect.value;
+                // Leave a priced trip selected in case the visitor comes back to this page
+                tripTypeSelect.selectedIndex = 0;
+                calculatePrice();
+                window.location.href = `boats/${calcVesselSlugs[vessel] || vessel}?trip=party#bp-book`;
+                return;
+            }
+            calculatePrice();
+        });
     }
     if (dayTypeSelect) {
         dayTypeSelect.addEventListener('change', calculatePrice);

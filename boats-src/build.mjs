@@ -15,7 +15,7 @@ import { sprite, icon } from './icons.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 10; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 11; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -32,6 +32,14 @@ const L = {
     day: 'اليوم', weekday: 'وسط الأسبوع', weekend: 'الويكند', date: 'التاريخ', time: 'وقت الانطلاق', hours: 'عدد الساعات', guestsLbl: 'عدد الأشخاص', seatsLbl: 'عدد المقاعد',
     perHour: 'للساعة', perPerson: 'للشخص', onRequest: 'عند الطلب', summary: 'ملخص الحجز', total: 'الإجمالي',
     wa: 'احجز عبر واتساب', call: 'اتصال', fine: 'السعر تقديري ويتأكد معك عبر واتساب قبل الدفع.', pickTrip: 'اختر رحلة لعرض السعر',
+    contact: 'بيانات الحجز', name: 'اسم اللي بيحجز', phone: 'رقم الجوال',
+    party: {
+      title: 'تفاصيل الحفلة', type: 'نوع الحفلة', typePh: 'مثال: عيد ميلاد، تخرج، خطوبة', yes: 'نعم', no: 'لا',
+      cake: 'نوع الكيك', cakes: { choc: 'شوكولاتة', van: 'فانيليا', red: 'ريد فيلفيت', other: 'خيار آخر' }, cakeOther: 'اكتب نوع الكيك',
+      cakeText: 'كتابة على الكيك', bouquetText: 'كتابة على الباقة', textPh: 'وش تبغى ينكتب؟', bouquet: 'باقة الورد',
+      balloon: 'لون البالون', balloonPh: 'مثال: ذهبي وأبيض', flowers: 'إضافة ورود طبيعية في التزيين؟',
+      dinner: 'نوع العشاء', burger: 'برجر', special: 'طلب خاص', dinnerPh: 'اكتب طلبك للعشاء', dinnerHint: 'تكلفة الطلب الخاص تحددها الإدارة وتتأكد معك قبل الدفع.',
+    },
     more: 'تفاصيل القارب وجدول الأسعار الكامل', fromShort: 'من', hourUnit: 'ساعة',
   },
   en: {
@@ -43,6 +51,14 @@ const L = {
     day: 'Day', weekday: 'Weekday', weekend: 'Weekend', date: 'Date', time: 'Start time', hours: 'Hours', guestsLbl: 'Guests', seatsLbl: 'Seats',
     perHour: 'per hour', perPerson: 'per guest', onRequest: 'On request', summary: 'Booking summary', total: 'Total',
     wa: 'Book on WhatsApp', call: 'Call', fine: 'Estimated price, confirmed with you on WhatsApp before payment.', pickTrip: 'Choose a trip to see the price',
+    contact: 'Your details', name: 'Name on the booking', phone: 'Mobile number',
+    party: {
+      title: 'Party details', type: 'Type of party', typePh: 'e.g. birthday, graduation, engagement', yes: 'Yes', no: 'No',
+      cake: 'Cake flavour', cakes: { choc: 'Chocolate', van: 'Vanilla', red: 'Red velvet', other: 'Other' }, cakeOther: 'Write the cake flavour',
+      cakeText: 'Writing on the cake', bouquetText: 'Writing on the bouquet', textPh: 'What should it say?', bouquet: 'Flower bouquet',
+      balloon: 'Balloon colour', balloonPh: 'e.g. gold and white', flowers: 'Add natural flowers to the decoration?',
+      dinner: 'Dinner', burger: 'Burger', special: 'Special request', dinnerPh: 'Write your dinner request', dinnerHint: 'Management sets the cost of special requests and confirms it with you before payment.',
+    },
     more: 'Boat details and full price list', fromShort: 'from', hourUnit: 'hr',
   },
 };
@@ -222,6 +238,29 @@ function stepper(name, label, min, max, val) {
                         </div>`;
 }
 
+// Questions for the party trip. Each block shows only when its add-on is ticked (boat-booking.js).
+function partyStep(lang, boat) {
+  if (!boat.trips.some((tr) => tr.id === 'party')) return '';
+  const t = L[lang], p = t.party;
+  const has = (id) => (boat.addons || []).find((a) => a.id === id);
+  const text = (name, ph, label, max = 60) => `<input type="text" name="${name}" class="bp-input" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}" aria-label="${esc(label)}">`;
+  const chips = (name, label, opts) => `<div class="bp-chips" role="radiogroup" aria-label="${esc(label)}">${opts.map(([v, txt], i) => `<label><input type="radio" name="${name}" value="${v}"${i === 0 ? ' checked' : ''}><span>${esc(txt)}</span></label>`).join('')}</div>`;
+  const writing = (name, label) => `<div class="bp-write"><label class="bp-check"><input type="checkbox" name="${name}-on"><span>${esc(label)}</span></label>${text(name, p.textPh, label)}</div>`;
+  const q = (id, label, body) => has(id) ? `<div class="bp-q" data-q="${id}" hidden><span class="bp-label">${esc(label)}</span>${body}</div>` : '';
+  const fl = has('flowers');
+  return `<fieldset class="bp-step" data-step="party" hidden>
+                        <legend><span class="bp-num"></span>${p.title}</legend>
+                        <div class="bp-qs">
+                            <div class="bp-q"><span class="bp-label">${p.type}</span>${text('party-type', p.typePh, p.type)}</div>
+                            ${q('cake', p.cake, chips('cake-kind', p.cake, Object.entries(p.cakes)) + text('cake-other', p.cakeOther, p.cakeOther) + writing('cake-text', p.cakeText))}
+                            ${q('decor', p.balloon, text('balloon', p.balloonPh, p.balloon) + (fl ? `<span class="bp-label">${esc(p.flowers)}</span>${chips('party-flowers', p.flowers, [['no', p.no], ['yes', `${p.yes} (+${fmt(fl.p)} ${t.cur})`]])}` : ''))}
+                            ${q('dinner', p.dinner, chips('dinner-kind', p.dinner, [['burger', p.burger], ['special', p.special]]) + text('dinner-note', p.dinnerPh, p.dinnerPh, 120) + `<small class="bp-hint" data-dinner-hint>${esc(p.dinnerHint)}</small>`)}
+                            ${q('dinner-special', p.special, text('dinner-note', p.dinnerPh, p.dinnerPh, 120) + `<small class="bp-hint">${esc(p.dinnerHint)}</small>`)}
+                            ${q('bouquet', p.bouquet, writing('bouquet-text', p.bouquetText))}
+                        </div>
+                    </fieldset>`;
+}
+
 function booking(lang, slug, boat, x) {
   const t = L[lang];
   const weekend = boat.trips.some((tr) => hasWeekend(tr) || (tr.pkgs || []).some(hasWeekend));
@@ -264,6 +303,15 @@ function booking(lang, slug, boat, x) {
                         <legend><span class="bp-num">${boat.trips.some((tr) => tr.pkgs) ? 4 : 3}</span>${t.s4} <small>(${t.optional})</small></legend>
                         <div class="bp-cards bp-addons">${addons.map((a) => addonCard(lang, a)).join('')}</div>
                     </fieldset>` : ''}
+                    ${partyStep(lang, boat)}
+                    <fieldset class="bp-step" data-step="contact">
+                        <legend><span class="bp-num"></span>${t.contact}</legend>
+                        <div class="bp-fields">
+                            <label class="bp-field"><span class="bp-label">${t.name}</span><input type="text" name="name" class="bp-input" maxlength="60" autocomplete="name" required></label>
+                            <label class="bp-field"><span class="bp-label">${t.phone}</span><input type="tel" name="phone" class="bp-input" maxlength="20" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" required></label>
+                        </div>
+                        <p class="bp-err" role="alert" hidden></p>
+                    </fieldset>
                     <fieldset class="bp-step" data-step="notes">
                         <legend><span class="bp-num">${(boat.trips.some((tr) => tr.pkgs) ? 4 : 3) + (addons.length ? 1 : 0)}</span>${t.notesLbl} <small>(${t.optional})</small></legend>
                         <textarea name="notes" class="bp-input bp-textarea" rows="3" maxlength="500" placeholder="${esc(t.notesPh)}" aria-label="${esc(t.notesLbl)}"></textarea>

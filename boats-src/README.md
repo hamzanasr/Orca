@@ -36,3 +36,9 @@ node boats-src/build.mjs orca-7    # one boat
 - `worker/confirm.js` (edit by hand): the 📅 link in the WhatsApp message (`/api/cal?b=<slug>&…`) opens a
   confirmation page that saves the booking straight into that boat's calendar. Saving needs the team code
   once per device; only its hash is in the file. It warns on conflicts, never saves twice, and can undo.
+  The team can change the date, time, duration and price there, and add preparation time after the trip
+  (the only gap between trips). After saving it shows a customer message to copy in Arabic or English. The
+  captain's number, boat location and bank account are typed on that page once and kept in the private
+  calendars (event `orcainfo0001`, 1 Jan 2000), never in this public repo.
+- Party trip (`party`): added in `data.mjs` to every boat with a creek cruise, at the same price. Its questions
+  are in `partyStep` (`build.mjs`) and `partyAnswers` (`boat-booking.js`); `confirm.js` reads the same parameters.

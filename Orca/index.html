@@ -3921,6 +3921,16 @@
                         </div>
                     </div>
 
+                    <div class="form-group">
+                        <label for="customerName"><i class="fa-solid fa-user"></i> اسم اللي بيحجز</label>
+                        <input type="text" id="customerName" maxlength="60" autocomplete="name" style="width:100%;padding:12px 14px;border:1px solid var(--gray-300,#cbd5e1);border-radius:10px;font:inherit;background:#fff">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone"><i class="fa-solid fa-phone"></i> رقم الجوال</label>
+                        <input type="tel" id="customerPhone" maxlength="20" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" style="width:100%;padding:12px 14px;border:1px solid var(--gray-300,#cbd5e1);border-radius:10px;font:inherit;background:#fff">
+                    </div>
+                    <p class="hidden" id="customerError" role="alert" style="margin:0 0 12px;color:#B3261E;font-weight:700"></p>
+
                     <button type="button" id="whatsappSubmitBtn" class="btn btn-whatsapp btn-full btn-large">
                         <i class="fa-brands fa-whatsapp"></i> احجز الآن عبر واتساب
                     </button>
@@ -4435,6 +4445,6 @@
         <div id="caption"></div>
     </div>
 
-    <script src="app.min.js?v=30" defer></script>
+    <script src="app.min.js?v=31" defer></script>
 </body>
 </html>
