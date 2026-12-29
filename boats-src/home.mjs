@@ -12,6 +12,7 @@ import { BOATS } from './data.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const CSS_V = 1; // bump after editing Orca/home-cards.css
+const CARD_V = { 'fares-777': 2 }; // covers are cached for 30 days: bump a boat's number after replacing its cover
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -62,7 +63,7 @@ for (const [lang, file, up] of [['ar', 'index.html', ''], ['en', 'en/index.html'
     body = body.replace(/<img class="slide active" ([^>]*?)src="([^"]+)"([^>]*)>/, (m, a, src, b) => {
       const orig = src.includes('images/cards/') ? (m.match(/data-orig="([^"]+)"/) || [])[1] : src.replace(/^(\.\.\/)+/, '');
       let rest = (a + b).replace(/\s*data-orig="[^"]*"/, '').replace(/\s*style="[^"]*"/, '').replace(/width="\d+"/, 'width="800"').replace(/height="\d+"/, 'height="800"');
-      return `<img class="slide active" src="${up}images/cards/${slug}.webp" data-orig="${orig}" ${rest.trim()}>`;
+      return `<img class="slide active" src="${up}images/cards/${slug}.webp${CARD_V[slug] ? '?v=' + CARD_V[slug] : ''}" data-orig="${orig}" ${rest.trim()}>`;
     });
     // 2. price line right after the name row
     body = body.replace(/\s*<!-- BP:PRICE -->[\s\S]*?<!-- \/BP:PRICE -->/, '');
