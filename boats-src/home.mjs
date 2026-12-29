@@ -12,7 +12,7 @@ import { BOATS } from './data.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
-const CSS_V = 2; // bump after editing Orca/home-cards.css, home.css or home.js, or prices in data.mjs
+const CSS_V = 3; // bump after editing Orca/home-cards.css, home.css or home.js, or prices in data.mjs
 const CARD_V = { 'fares-777': 2 }; // covers are cached for 30 days: bump a boat's number after replacing its cover
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

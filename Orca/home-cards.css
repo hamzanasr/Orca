@@ -69,4 +69,4 @@
   .card-price-line .cpl-tag{font-size:.86rem}
   .minimalist-boat-card .quick-spec-badge{font-size:.86rem;gap:5px}
 }
-@media (max-width:350px){.minimalist-boat-card .card-action-buttons{flex-direction:column}.minimalist-boat-card .card-action-buttons .btn:not(.btn-share-icon){width:100%;flex:none}}
+@media (max-width:350px){.minimalist-boat-card .card-action-buttons{grid-template-columns:1fr!important}.minimalist-boat-card .card-action-buttons .btn:not(.btn-share-icon){width:100%;flex:none}}
