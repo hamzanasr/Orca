@@ -661,8 +661,12 @@
   }
 
   // The home-page calculator sends party bookings here: /boats/<slug>?trip=party#bp-book
-  var wanted = new URLSearchParams(location.search).get('trip');
+  // The home-page search adds the date and guests: ?trip=creek&date=2027-01-05&guests=6#bp-book
+  var asked = new URLSearchParams(location.search), wanted = asked.get('trip');
   $$('input[name="trip"]', form).forEach(function (r) { if (r.value === wanted) r.checked = true; });
+  if (guestsField && +asked.get('guests') > 0) state.guests = Math.round(+asked.get('guests'));
+  var askedDate = asked.get('date') || '';
+  if (dateIn && /^\d{4}-\d\d-\d\d$/.test(askedDate) && askedDate >= dateIn.min) { dateIn.value = askedDate; onDate(); }
 
   sync();
 })();

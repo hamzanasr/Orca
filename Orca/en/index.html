@@ -38,6 +38,8 @@
     <link rel="preload" href="../font/fontawesome.min.css?v=7" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="../font/fontawesome.min.css?v=7"></noscript>
     <!-- Asynchronous Non-blocking Stylesheet -->
+    <link rel="preload" as="image" href="../images/hero/home-hero-m.webp" type="image/webp" media="(max-width:720px)" fetchpriority="high">
+    <link rel="preload" as="image" href="../images/hero/home-hero-en.webp" type="image/webp" media="(min-width:721px)" fetchpriority="high">
     <link rel="preload" href="../style.min.css?v=10" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="../style.min.css?v=10"></noscript>
     <!-- Inlined Critical Above-The-Fold CSS -->
@@ -78,9 +80,10 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../home-cards.css?v=1">
+    <link rel="stylesheet" href="../home-cards.css?v=2">
+    <link rel="stylesheet" href="../home.css?v=2">
 </head>
-<body>
+<body class="home">
 
     <!-- Navigation Overlay -->
     <div class="nav-overlay" id="navOverlay"></div>
@@ -124,11 +127,37 @@
 
 
     <!-- Hero Section -->
-    <section id="hero" class="hero-section" style="background-image: linear-gradient(160deg, rgba(7,20,40,0.78) 0%, rgba(11,45,94,0.52) 100%), url('../images/large-yacht/large-yacht-rental-jeddah-10.webp');">
+    <section id="hero" class="hero-section">
+        <picture class="hero-photo">
+            <source media="(max-width:720px)" srcset="../images/hero/home-hero-m.webp" width="828" height="1461">
+            <img src="../images/hero/home-hero-en.webp" alt="" width="2000" height="800" fetchpriority="high" decoding="async">
+        </picture>
         <div class="container hero-content">
             <div class="hero-badge animate-up"><i class="fa-solid fa-anchor"></i> Jeddah — Red Sea</div>
             <h1 class="hero-title animate-up delay-1">Luxury Marine Trips<br>with <span class="hero-brand">ORCA</span></h1>
             <p class="hero-subtitle animate-up delay-2">Exceptional yachts and boats for Bayada, island cruises, and fishing in the Red Sea.<br>Bayada trips from 1,280 SAR &amp; instant booking via WhatsApp.</p>
+            <!-- Boat search: filters the fleet below (home.js) -->
+            <form class="trip-search" id="tripSearch" action="#packages" role="search" aria-label="Find a boat">
+                <label class="ts-field"><span>Trip</span>
+                    <select name="trip" id="tsTrip">
+                        <option value="bayada">Bayada Island trip</option>
+                        <option value="abu-tair">Abu Tair Island trip</option>
+                        <option value="khor-saud">Khor Saud trip</option>
+                        <option value="creek">Obhur creek cruise</option>
+                        <option value="fishing">Fishing trip</option>
+                        <option value="party">Party or private occasion</option>
+                    </select>
+                </label>
+                <label class="ts-field"><span>Date</span><input type="date" name="date" id="tsDate"></label>
+                <div class="ts-field ts-guests"><label for="tsGuests">Guests</label>
+                    <div class="ts-stepper">
+                        <button type="button" data-step="-1" aria-label="Fewer">−</button>
+                        <input type="number" name="guests" id="tsGuests" value="4" min="1" max="170" inputmode="numeric">
+                        <button type="button" data-step="1" aria-label="More">+</button>
+                    </div>
+                </div>
+                <button type="submit" class="ts-go">Find a boat</button>
+            </form>
             <div class="hero-buttons animate-up delay-3">
                 <a href="#calculator" onclick="openCalculatorModal()" class="btn btn-primary btn-large">
                     <i class="fa-solid fa-calculator"></i> Calculate Trip Price
@@ -137,11 +166,6 @@
                     <i class="fa-solid fa-ship"></i> Explore Our Fleet
                 </a>
             </div>
-        </div>
-        <div class="hero-wave">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z" class="shape-fill"></path>
-            </svg>
         </div>
     </section>
 
@@ -292,10 +316,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('barbaros')">
+                                <a href="boats/barbaros#bp-book" class="btn btn-card-book" data-calc="barbaros">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('barbaros', 'boats/barbaros')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -370,10 +394,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('orca-7')">
+                                <a href="boats/orca-7#bp-book" class="btn btn-card-book" data-calc="orca-7">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('orca-7', 'boats/orca-7')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -440,10 +464,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('fares-777')">
+                                <a href="boats/fares-777#bp-book" class="btn btn-card-book" data-calc="fares-777">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('fares-777', 'boats/fares-777')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -512,10 +536,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('mori')">
+                                <a href="boats/mori#bp-book" class="btn btn-card-book" data-calc="mori">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('mori', 'boats/mori')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -579,10 +603,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('nardo')">
+                                <a href="boats/nardo#bp-book" class="btn btn-card-book" data-calc="nardo">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('nardo', 'boats/nardo')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -646,10 +670,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('tam')">
+                                <a href="boats/tam#bp-book" class="btn btn-card-book" data-calc="tam">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('tam', 'boats/tam')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -718,10 +742,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('qimat-al-fawz-pentos')">
+                                <a href="boats/Beneteau#bp-book" class="btn btn-card-book" data-calc="qimat-al-fawz-pentos">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('pentos', 'boats/Beneteau')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -790,10 +814,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('baby-yacht-orax-40')">
+                                <a href="boats/baby-orax-40#bp-book" class="btn btn-card-book" data-calc="baby-yacht-orax-40">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('baby-orax-40', 'boats/baby-orax-40')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -862,10 +886,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('baby-yacht-ambassador')">
+                                <a href="boats/baby-ambassador#bp-book" class="btn btn-card-book" data-calc="baby-yacht-ambassador">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('baby-ambassador', 'boats/baby-ambassador')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -934,10 +958,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('atlas')">
+                                <a href="boats/atlas#bp-book" class="btn btn-card-book" data-calc="atlas">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('atlas', 'boats/atlas')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1006,10 +1030,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('lazurdi')">
+                                <a href="boats/lazurdi#bp-book" class="btn btn-card-book" data-calc="lazurdi">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('lazurdi', 'boats/lazurdi')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1076,10 +1100,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('shaheen')">
+                                <a href="boats/shaheen#bp-book" class="btn btn-card-book" data-calc="shaheen">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('shaheen', 'boats/shaheen')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1150,10 +1174,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('nardo')">
+                                <a href="boats/nardo#bp-book" class="btn btn-card-book" data-calc="nardo">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('nardo', 'boats/nardo')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1222,10 +1246,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('atlas')">
+                                <a href="boats/atlas#bp-book" class="btn btn-card-book" data-calc="atlas">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('atlas', 'boats/atlas')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1294,10 +1318,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('al-jawhari')">
+                                <a href="boats/al-jawhari#bp-book" class="btn btn-card-book" data-calc="al-jawhari">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('baby-al-jawhari', 'boats/al-jawhari')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1361,10 +1385,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('tam')">
+                                <a href="boats/tam#bp-book" class="btn btn-card-book" data-calc="tam">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('tam', 'boats/tam')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1432,10 +1456,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('jood-007')">
+                                <a href="boats/jood-007#bp-book" class="btn btn-card-book" data-calc="jood-007">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('jood-007', 'boats/jood-007')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1504,10 +1528,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('baby-yacht-ambassador')">
+                                <a href="boats/baby-ambassador#bp-book" class="btn btn-card-book" data-calc="baby-yacht-ambassador">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('baby-ambassador', 'boats/baby-ambassador')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1574,10 +1598,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('fares-777')">
+                                <a href="boats/fares-777#bp-book" class="btn btn-card-book" data-calc="fares-777">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('fares-777', 'boats/fares-777')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1642,10 +1666,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('my-lady')">
+                                <a href="boats/my-lady#bp-book" class="btn btn-card-book" data-calc="my-lady">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('my-lady', 'boats/my-lady')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1714,10 +1738,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('baby-yacht-orax-40')">
+                                <a href="boats/baby-orax-40#bp-book" class="btn btn-card-book" data-calc="baby-yacht-orax-40">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('baby-orax-40', 'boats/baby-orax-40')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1786,10 +1810,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('qimat-al-fawz-pentos')">
+                                <a href="boats/Beneteau#bp-book" class="btn btn-card-book" data-calc="qimat-al-fawz-pentos">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('pentos', 'boats/Beneteau')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1860,10 +1884,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('speed-al-jawhari')">
+                                <a href="boats/speed-al-jawhari#bp-book" class="btn btn-card-book" data-calc="speed-al-jawhari">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('speed-al-jawhari', 'boats/speed-al-jawhari')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -1938,10 +1962,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('orca-7')">
+                                <a href="boats/orca-7#bp-book" class="btn btn-card-book" data-calc="orca-7">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('orca-7', 'boats/orca-7')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2010,10 +2034,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('lazurdi')">
+                                <a href="boats/lazurdi#bp-book" class="btn btn-card-book" data-calc="lazurdi">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('lazurdi', 'boats/lazurdi')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2078,10 +2102,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('yamaha-jet')">
+                                <a href="boats/yamaha-jet#bp-book" class="btn btn-card-book" data-calc="yamaha-jet">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('yamaha-jet', 'boats/yamaha-jet')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2154,10 +2178,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('al-ameed')">
+                                <a href="boats/al-ameed#bp-book" class="btn btn-card-book" data-calc="al-ameed">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('al-ameed', 'boats/al-ameed')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2225,10 +2249,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('norseen-large')">
+                                <a href="boats/norseen-large#bp-book" class="btn btn-card-book" data-calc="norseen-large">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('norseen-large', 'boats/norseen-large')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2304,10 +2328,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('large-yacht')">
+                                <a href="boats/large-yacht#bp-book" class="btn btn-card-book" data-calc="large-yacht">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('large-yacht', 'boats/large-yacht')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2372,10 +2396,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('aqua')">
+                                <a href="boats/aqua#bp-book" class="btn btn-card-book" data-calc="aqua">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('aqua', 'boats/aqua')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2446,10 +2470,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('asr-al-bihar')">
+                                <a href="boats/asr-al-bihar#bp-book" class="btn btn-card-book" data-calc="asr-al-bihar">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('asr-al-bihar', 'boats/asr-al-bihar')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2517,10 +2541,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('dolphin')">
+                                <a href="boats/dolphin#bp-book" class="btn btn-card-book" data-calc="dolphin">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('dolphin', 'boats/dolphin')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2586,10 +2610,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('casa')">
+                                <a href="boats/casa#bp-book" class="btn btn-card-book" data-calc="casa">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('casa', 'boats/casa')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2648,10 +2672,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('hyper-elite')">
+                                <a href="boats/hyper-elite#bp-book" class="btn btn-card-book" data-calc="hyper-elite">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('hyper-elite', 'boats/hyper-elite')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2718,10 +2742,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('sea-ray')">
+                                <a href="boats/sea-ray#bp-book" class="btn btn-card-book" data-calc="sea-ray">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('sea-ray', 'boats/sea-ray')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2797,10 +2821,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('qimat-al-fawz')">
+                                <a href="boats/qimat-al-fawz#bp-book" class="btn btn-card-book" data-calc="qimat-al-fawz">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('qimat-al-fawz', 'boats/qimat-al-fawz')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2864,10 +2888,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('seven-boat')">
+                                <a href="boats/seven-1#bp-book" class="btn btn-card-book" data-calc="seven-boat">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('seven-1', 'boats/seven-1')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -2933,10 +2957,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('seven-boat-2')">
+                                <a href="boats/seven-2#bp-book" class="btn btn-card-book" data-calc="seven-boat-2">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('seven-2', 'boats/seven-2')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3001,10 +3025,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('seven-boat-3')">
+                                <a href="boats/seven-3#bp-book" class="btn btn-card-book" data-calc="seven-boat-3">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('seven-3', 'boats/seven-3')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3071,10 +3095,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('shaheen')">
+                                <a href="boats/shaheen#bp-book" class="btn btn-card-book" data-calc="shaheen">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('shaheen', 'boats/shaheen')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3143,10 +3167,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('bahr')">
+                                <a href="boats/bahr#bp-book" class="btn btn-card-book" data-calc="bahr">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('bahr', 'boats/bahr')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3211,10 +3235,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('al-noor-al-azraq')">
+                                <a href="boats/al-noor-al-azraq#bp-book" class="btn btn-card-book" data-calc="al-noor-al-azraq">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('al-noor-al-azraq', 'boats/al-noor-al-azraq')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3286,10 +3310,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('jaguar')">
+                                <a href="boats/jaguar#bp-book" class="btn btn-card-book" data-calc="jaguar">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('jaguar', 'boats/jaguar')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3354,10 +3378,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('ghazal-obhur')">
+                                <a href="boats/ghazal-obhur#bp-book" class="btn btn-card-book" data-calc="ghazal-obhur">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('ghazal-obhur', 'boats/ghazal-obhur')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3422,10 +3446,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('bin-shuraiq')">
+                                <a href="boats/bin-shuraiq#bp-book" class="btn btn-card-book" data-calc="bin-shuraiq">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('bin-shuraiq', 'boats/bin-shuraiq')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3490,10 +3514,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('shawq-al-layl')">
+                                <a href="boats/shawq-al-layl#bp-book" class="btn btn-card-book" data-calc="shawq-al-layl">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('shawq-al-layl', 'boats/shawq-al-layl')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -3569,10 +3593,10 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     <span>Boat Page</span>
                                 </a>
-                                <button type="button" class="btn btn-outline btn-card-book" onclick="openCalculatorModal('individual')">
+                                <a href="boats/individual-trips#bp-book" class="btn btn-card-book" data-calc="individual">
                                     <i class="fa-solid fa-calculator"></i>
                                     <span>Book</span>
-                                </button>
+                                </a>
                                 <button type="button" class="btn btn-share-icon" onclick="shareBoatDirect('individual', 'boats/individual-trips')" title="Share Boat Link" aria-label="Share Boat Link">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
@@ -4469,5 +4493,7 @@
     </div>
 
     <script src="../app.min.js?v=31" defer></script>
+    <script src="../home-fleet.js?v=2" defer></script>
+    <script src="../home.js?v=2" defer></script>
 </body>
 </html>

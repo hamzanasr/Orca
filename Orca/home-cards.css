@@ -1,53 +1,72 @@
-/* Home page boat cards, wavesapp-style: square photo, name, price per hour, guests and marina.
+/* Home page boat cards: photo, name, price, guests and marina, then one clear "Book" button.
    Loaded after style.min.css by Orca/index.html and Orca/en/index.html (see boats-src/home.mjs). */
 
-/* Grid: 4 across on desktop, 3 / 2 on tablets, 1 on phones */
+/* Grid: 4 across on desktop, 3 on tablets, 2 on phones. "is-flat" = search results / all boats in one grid */
 .packages-grid,
 #cat-featured .packages-grid,
 #cat-yachts .packages-grid,
-#cat-individual-trips .packages-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:stretch;align-items:stretch}
-@media (max-width:1180px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:880px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media (max-width:560px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+#cat-individual-trips .packages-grid,
+.is-flat .packages-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:stretch;align-items:stretch}
+@media (max-width:1100px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid,.is-flat .packages-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (max-width:760px){.packages-grid,#cat-featured .packages-grid,#cat-yachts .packages-grid,#cat-individual-trips .packages-grid,.is-flat .packages-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 /* Card */
-.minimalist-boat-card{position:relative;padding:10px;border-radius:14px;border:1px solid #EDF1F5;box-shadow:0 2px 14px rgba(11,37,69,.07);height:100%}
-.minimalist-boat-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(11,37,69,.12);border-color:#DCE6EE}
+.minimalist-boat-card{position:relative;display:flex;flex-direction:column;padding:0;border:0;border-radius:14px;background:#fff;box-shadow:none;overflow:hidden;height:100%}
+.minimalist-boat-card:hover{transform:none;box-shadow:none}
 
-/* Square photo with rounded corners inside the card */
-.minimalist-boat-card .package-slider{aspect-ratio:1/1!important;height:auto!important;width:100%;border-radius:10px;overflow:hidden;background:#E3ECF2}
-.minimalist-boat-card .package-slider .slide{aspect-ratio:auto;width:100%;height:100%;object-fit:cover;object-position:center}
-.minimalist-boat-card .package-slider .slider-btn{width:32px;height:32px;font-size:.8rem;opacity:0;transition:opacity .2s}
+/* Photo: fills the top of the card and opens the boat's page */
+.minimalist-boat-card .package-slider{aspect-ratio:1/1!important;height:auto!important;width:100%;border-radius:0;overflow:hidden;background:#DDE8EF;cursor:pointer}
+.minimalist-boat-card .package-slider .slide{aspect-ratio:auto;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.minimalist-boat-card:hover .package-slider .slide.active{transform:scale(1.04)}}
+.minimalist-boat-card .package-slider .slider-btn{width:36px;height:36px;font-size:.8rem;opacity:0;transition:opacity .2s}
 .minimalist-boat-card:hover .package-slider .slider-btn,.minimalist-boat-card .package-slider:focus-within .slider-btn{opacity:1}
-@media (hover:none){.minimalist-boat-card .package-slider .slider-btn{opacity:.9}}
+@media (hover:none){.minimalist-boat-card .package-slider .slider-btn{display:none}}
+.minimalist-boat-card .slider-counter{border-radius:6px;font-size:.78rem}
 
-/* Badge: a small pill over the photo, one line */
-.minimalist-boat-card>.package-badge{position:absolute;top:18px;inset-inline-start:18px;inset-inline-end:auto;z-index:4;max-width:calc(100% - 36px);font-size:.72rem;padding:4px 10px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+/* Label over the photo */
+.minimalist-boat-card>.package-badge{position:absolute;top:12px;inset-inline-start:12px;inset-inline-end:auto;z-index:4;max-width:calc(100% - 72px);padding:4px 10px;border-radius:6px;background:#0B2545!important;color:#fff!important;font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+.minimalist-boat-card>.package-badge i{display:none}
 
 /* Body */
-.minimalist-boat-card .card-compact-body{padding:12px 4px 2px;gap:8px}
+.minimalist-boat-card .card-compact-body{flex:1;display:flex;flex-direction:column;padding:16px;gap:8px}
 .minimalist-boat-card .card-header-row{display:block}
-.minimalist-boat-card .card-header-row .package-name{font-size:1.05rem;line-height:1.4;color:#0B3C6B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.minimalist-boat-card .card-header-row .package-name{font-size:1.12rem;font-weight:700;line-height:1.45;color:#0B2545;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
 .minimalist-boat-card .card-cat-tag{display:none}
 
 /* Price line: "ابتداء من 480 ر.س / للساعة" */
-.card-price-line{margin:0;font-size:.85rem;color:#5B6B7C;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
-.card-price-line strong{font-size:1.15rem;font-weight:800;color:#0B2545}
-.card-price-line .cpl-unit{font-weight:700;color:#0B2545}
-.card-price-line .cpl-tag{flex-basis:100%;font-size:.74rem;color:#0FA3B1;font-weight:700}
+.card-price-line{margin:0;font-size:.94rem;color:#4A5B6E;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px}
+.card-price-line strong{font-size:1.3rem;font-weight:700;color:#0B2545;font-variant-numeric:tabular-nums}
+.card-price-line .cpl-unit{font-weight:600;color:#0B2545}
+.card-price-line .cpl-tag{flex-basis:100%;font-size:.92rem;color:#0B6E8F;font-weight:600}
 
-/* Guests and marina as plain lines, no boxes */
-.minimalist-boat-card .boat-quick-specs{flex-direction:column;align-items:flex-start;gap:4px}
-.minimalist-boat-card .quick-spec-badge{background:none;border:0;padding:0;font-size:.8rem;font-weight:600;color:#3B4A5A;border-radius:0}
-.minimalist-boat-card .quick-spec-badge i{color:#0FA3B1;width:16px;text-align:center}
+/* Guests and marina as plain lines */
+.minimalist-boat-card .boat-quick-specs{flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+.minimalist-boat-card .quick-spec-badge{background:none;border:0;padding:0;font-size:.92rem;font-weight:500;color:#334559;border-radius:0}
+.minimalist-boat-card .quick-spec-badge i{color:#0B6E8F;width:16px;text-align:center}
 .minimalist-boat-card .quick-spec-badge.highlight-feature{display:none}
 
 /* The long price table lives on the boat page now */
 .minimalist-boat-card .card-pricing-block{display:none}
 
-/* Buttons pinned to the bottom so cards in a row line up */
-.minimalist-boat-card .card-action-buttons{margin-top:auto;padding-top:6px;display:flex;gap:6px}
-.minimalist-boat-card .card-action-buttons .btn{min-height:40px;padding:8px 10px;font-size:.84rem;border-radius:8px}
-.minimalist-boat-card .card-action-buttons .btn-boat-page{flex:1}
-.minimalist-boat-card .card-action-buttons .btn-card-book{flex:1}
-.minimalist-boat-card .card-action-buttons .btn-share-icon{flex:0 0 40px;width:40px;padding:0}
+/* Book (full width) first, the boat's page under it, share on the photo */
+.minimalist-boat-card .card-action-buttons{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:2px}
+.minimalist-boat-card .card-action-buttons .btn{min-height:46px;padding:9px 12px;font-size:1rem;gap:7px}
+.minimalist-boat-card .card-action-buttons .btn i{display:none}
+.minimalist-boat-card .card-action-buttons .btn-card-book{order:1;flex:1 0 100%;border:0;background:#0B2545!important;color:#fff!important}
+.minimalist-boat-card .card-action-buttons .btn-card-book:hover{background:#1B4478!important}
+.minimalist-boat-card .card-action-buttons .btn-boat-page{order:2;flex:1 0 100%;min-height:40px;padding:6px;background:none!important;color:#0B2545!important;border:0;box-shadow:none!important;font-size:.95rem;font-weight:600;text-decoration:underline;text-decoration-color:#B9C8D6;text-underline-offset:6px}
+.minimalist-boat-card .card-action-buttons .btn-boat-page:hover{text-decoration-color:#0B2545}
+.minimalist-boat-card .card-action-buttons .btn-share-icon{position:absolute;top:8px;inset-inline-end:8px;z-index:4;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0B2545}
+.minimalist-boat-card .card-action-buttons .btn-share-icon i{display:block}
+
+@media (max-width:760px){
+  .minimalist-boat-card>.package-badge{display:none}
+  .minimalist-boat-card .card-compact-body{padding:12px;gap:5px}
+  .minimalist-boat-card .card-header-row .package-name{font-size:1rem;min-height:2.9em}
+  .card-price-line{font-size:.86rem}
+  .card-price-line strong{font-size:1.16rem}
+  .card-price-line .cpl-from{flex-basis:100%}
+  .card-price-line .cpl-tag{font-size:.86rem}
+  .minimalist-boat-card .quick-spec-badge{font-size:.86rem;gap:5px}
+}
+@media (max-width:350px){.minimalist-boat-card .card-action-buttons{flex-direction:column}.minimalist-boat-card .card-action-buttons .btn:not(.btn-share-icon){width:100%;flex:none}}

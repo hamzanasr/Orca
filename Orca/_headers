@@ -36,6 +36,12 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /home-cards.css
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/home.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/home.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/home-fleet.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /images/cards/*
   Cache-Control: public, max-age=2592000
 
