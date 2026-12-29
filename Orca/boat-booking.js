@@ -693,7 +693,6 @@
       var iso = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2);
       var db = document.createElement('button');
       db.type = 'button'; db.className = 'bp-day'; db.dataset.date = iso;
-      db.setAttribute('aria-label', dateLabel(iso));
       [['span', di === 0 ? (ar ? 'اليوم' : 'Today') : dd.toLocaleDateString(loc, { weekday: ar ? 'long' : 'short' })],
        ['strong', String(dd.getDate())],
        ['span', dd.toLocaleDateString(loc, { month: ar ? 'long' : 'short' })]].forEach(function (x) {
