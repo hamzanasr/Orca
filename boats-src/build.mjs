@@ -15,7 +15,7 @@ import { sprite, icon } from './icons.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 12; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 13; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -285,8 +285,8 @@ function booking(lang, slug, boat, x) {
                     <fieldset class="bp-step">
                         <legend><span class="bp-num">${boat.trips.some((tr) => tr.pkgs) ? 3 : 2}</span>${t.s3}</legend>
                         <div class="bp-fields">
-                            <label class="bp-field"><span class="bp-label">${t.date}</span><input type="date" name="date" class="bp-input"></label>
-                            ${weekend ? `<div class="bp-field"><span class="bp-label">${t.day}</span><div class="bp-seg" role="radiogroup"><label><input type="radio" name="day" value="weekday" checked><span>${t.weekday}</span></label><label><input type="radio" name="day" value="weekend"><span>${t.weekend}</span></label></div></div>` : ''}
+                            <div class="bp-field bp-field-date"><label class="bp-label" for="bp-date">${t.date}</label><input type="date" name="date" id="bp-date" class="bp-input"></div>
+                            ${weekend ? `<div class="bp-field bp-field-day"><span class="bp-label">${t.day}</span><div class="bp-seg" role="radiogroup"><label><input type="radio" name="day" value="weekday" checked><span>${t.weekday}</span></label><label><input type="radio" name="day" value="weekend"><span>${t.weekend}</span></label></div></div>` : ''}
                             ${guestsOn ? stepper('guests', boat.seats ? t.seatsLbl : t.guestsLbl, boat.minGuests || 1, maxG, defG) : ''}
                             ${boat.trips.some((tr) => tr.hourly) ? stepper('hours', t.hours, 1, 12, 1) : ''}
                         </div>

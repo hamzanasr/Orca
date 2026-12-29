@@ -73,7 +73,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../boat-booking.css?v=12">
+    <link rel="stylesheet" href="../boat-booking.css?v=13">
 </head>
 <body class="boat-detail-page">
         <!-- Navigation Overlay -->
@@ -175,8 +175,8 @@
                     <fieldset class="bp-step">
                         <legend><span class="bp-num">2</span>التفاصيل</legend>
                         <div class="bp-fields">
-                            <label class="bp-field"><span class="bp-label">التاريخ</span><input type="date" name="date" class="bp-input"></label>
-                            <div class="bp-field"><span class="bp-label">اليوم</span><div class="bp-seg" role="radiogroup"><label><input type="radio" name="day" value="weekday" checked><span>وسط الأسبوع</span></label><label><input type="radio" name="day" value="weekend"><span>الويكند</span></label></div></div>
+                            <div class="bp-field bp-field-date"><label class="bp-label" for="bp-date">التاريخ</label><input type="date" name="date" id="bp-date" class="bp-input"></div>
+                            <div class="bp-field bp-field-day"><span class="bp-label">اليوم</span><div class="bp-seg" role="radiogroup"><label><input type="radio" name="day" value="weekday" checked><span>وسط الأسبوع</span></label><label><input type="radio" name="day" value="weekend"><span>الويكند</span></label></div></div>
                             <div class="bp-field" data-field="guests">
                             <span class="bp-label">عدد الأشخاص</span>
                             <span class="bp-qty"><button type="button" class="bp-step-btn" data-step="-1" aria-label="-"><svg class="bp-i" aria-hidden="true"><use href="#i-minus"/></svg></button><output name="guests">6</output><button type="button" class="bp-step-btn" data-step="1" aria-label="+"><svg class="bp-i" aria-hidden="true"><use href="#i-plus"/></svg></button></span>
@@ -428,6 +428,6 @@
 
     <!-- JS script -->
     <script src="../boat-detail.min.js?v=7" defer></script>
-    <script src="../boat-booking.js?v=12" defer></script>
+    <script src="../boat-booking.js?v=13" defer></script>
 </body>
 </html>

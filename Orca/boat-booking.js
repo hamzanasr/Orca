@@ -199,6 +199,13 @@
   }
   $$('.bp-wa').forEach(function (a) {
     a.addEventListener('click', function (ev) {
+      // The phone bar walks the customer through what is still missing, one tap at a time.
+      var step = a.closest('.bp-mbar') && nextStep();
+      if (step && step.el) {
+        ev.preventDefault();
+        step.el.scrollIntoView({ block: step.block || 'center', behavior: calm ? 'auto' : 'smooth' });
+        return;
+      }
       var e = contactError();
       showContactError(e);
       if (!e) return;
@@ -207,6 +214,24 @@
       e[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
   });
+
+  // ── Phone bar: the label names the next thing to do ─────────────
+  var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var book = $('#bp-book'), bookSeen = false;
+  var barBtn = $('.bp-mbar .bp-wa'), barText = barBtn ? barBtn.lastChild : null, barWa = barText ? barText.textContent : '';
+  function nextStep() {
+    if (!bookSeen) return { el: book, block: 'start', text: ar ? 'اختار رحلتك' : 'Choose your trip' };
+    if (dateIn && !dateIn.value) return { el: $('.bp-field-date', form), text: ar ? 'اختر التاريخ' : 'Choose a date' };
+    if (timeField && state.startMin == null && $('.bp-slot', timeField)) return { el: timeField, text: ar ? 'اختر الوقت' : 'Choose a time' };
+    if (contactError()) return { text: ar ? 'أكمل بياناتك' : 'Add your details' };
+    return null;
+  }
+  function syncBar() {
+    if (!barText) return;
+    var s = nextStep();
+    barText.textContent = s ? ' ' + s.text : barWa;
+    barBtn.classList.toggle('is-step', !!s);
+  }
 
   function setStepper(field, val, min, max, step, label) {
     var out = $('output', field);
@@ -235,6 +260,8 @@
     var pad = mm < 10 ? '0' + mm : String(mm);
     return h12 + ':' + pad + ' ' + (ar ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM'));
   }
+  var DAY_PARTS = ar ? ['آخر الليل', 'الصباح', 'بعد الظهر', 'المساء'] : ['Late night', 'Morning', 'Afternoon', 'Evening'];
+  function partOf(min) { return Math.floor(min / 360); }
   function fmtDur(h) {
     if (h === 0.5) return ar ? 'نصف ساعة' : '30 min';
     if (h === 1) return ar ? 'ساعة' : '1 hr';
@@ -395,6 +422,25 @@
     } else {
       metaEl.textContent = ar ? (avail.length + ' وقت متاح · مدة الرحلة ' + fmtDur(durH)) : (avail.length + ' times available · ' + fmtDur(durH));
     }
+    // A long list of times is split into parts of the day, one part showing at a time.
+    var parts = null;
+    if (!cfg.periods && avail.length > 12) {
+      parts = DAY_PARTS.map(function (d, i) { return { i: i, name: d, n: avail.filter(function (c) { return partOf(c.m) === i; }).length }; }).filter(function (x) { return x.n; });
+      var has = function (i) { return parts.some(function (x) { return x.i === i; }); };
+      if (state.part == null || !has(state.part)) state.part = state.startMin != null ? partOf(state.startMin) : has(2) ? 2 : parts[0].i;
+      if (parts.length > 1) {
+        var tabs = document.createElement('div');
+        tabs.className = 'bp-parts';
+        parts.forEach(function (x) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'bp-part' + (x.i === state.part ? ' is-on' : '');
+          b.dataset.part = String(x.i); b.setAttribute('aria-pressed', String(x.i === state.part));
+          b.textContent = x.name;
+          tabs.appendChild(b);
+        });
+        slotsEl.appendChild(tabs);
+      }
+    }
     avail.forEach(function (cand) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -402,6 +448,7 @@
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', state.startMin === cand.m ? 'true' : 'false');
       btn.dataset.min = String(cand.m);
+      if (parts && partOf(cand.m) !== state.part) btn.hidden = true;
       if (cand.label) {
         var st = document.createElement('strong');
         st.textContent = cand.label;
@@ -574,6 +621,7 @@
     }
     var href = 'https://wa.me/966568390147?text=' + encodeURIComponent(msg.join('\n'));
     $$('.bp-wa').forEach(function (a) { a.href = href; });
+    syncBar();
   }
 
   // The other "book now" buttons on the page (header, footer bar) name this boat too.
@@ -597,6 +645,13 @@
     sync();
   });
   form.addEventListener('click', function (e) {
+    var partBtn = e.target.closest('.bp-part');
+    if (partBtn) {
+      state.part = +partBtn.dataset.part;
+      renderSlots(trip(), pkg(trip()));
+      var on = $('.bp-part.is-on', form); if (on) on.focus({ preventScroll: true });
+      return;
+    }
     var slotBtn = e.target.closest('.bp-slot');
     if (slotBtn && !slotBtn.disabled && slotBtn.dataset.min != null) {
       var m = +slotBtn.dataset.min;
@@ -629,6 +684,51 @@
     dateIn.min = today.toISOString().slice(0, 10);
     var dayHint = document.createElement('small'); dayHint.className = 'bp-hint bp-day-hint';
     dateIn.parentNode.appendChild(dayHint);
+    // Two weeks of days to tap, and the calendar for any other date (the same input, laid over the last tile).
+    var loc = ar ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB';
+    var dayRow = document.createElement('div'), dayList = document.createElement('div'), other = document.createElement('div');
+    dayRow.className = 'bp-days'; dayList.className = 'bp-day-list'; other.className = 'bp-day bp-day-other';
+    for (var di = 0; di < 14; di++) {
+      var dd = new Date(dateIn.min + 'T12:00:00'); dd.setDate(dd.getDate() + di);
+      var iso = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2);
+      var db = document.createElement('button');
+      db.type = 'button'; db.className = 'bp-day'; db.dataset.date = iso;
+      db.setAttribute('aria-label', dateLabel(iso));
+      [['span', di === 0 ? (ar ? 'اليوم' : 'Today') : dd.toLocaleDateString(loc, { weekday: ar ? 'long' : 'short' })],
+       ['strong', String(dd.getDate())],
+       ['span', dd.toLocaleDateString(loc, { month: ar ? 'long' : 'short' })]].forEach(function (x) {
+        var n = document.createElement(x[0]); n.textContent = x[1]; db.appendChild(n);
+      });
+      dayList.appendChild(db);
+    }
+    var otherTxt = document.createElement('span');
+    otherTxt.className = 'bp-day-txt';
+    dateIn.parentNode.insertBefore(dayRow, dateIn);
+    other.appendChild(otherTxt); other.appendChild(dateIn);
+    dayRow.appendChild(dayList); dayRow.appendChild(other);
+    dayList.addEventListener('click', function (e) {
+      var b = e.target.closest('.bp-day');
+      if (!b) return;
+      dateIn.value = b.dataset.date;
+      onDate();
+    });
+    dateIn.addEventListener('click', function () { try { dateIn.showPicker(); } catch (e) { /* the browser opens it by itself */ } });
+    var markDay = function () {
+      var hit = null;
+      $$('.bp-day', dayList).forEach(function (b) {
+        var on = b.dataset.date === dateIn.value;
+        b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on));
+        if (on) hit = b;
+      });
+      var far = dateIn.value && !hit;
+      other.classList.toggle('is-on', !!far);
+      otherTxt.textContent = far ? new Date(dateIn.value + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long' }) : (ar ? 'تاريخ آخر' : 'Other date');
+      if (hit) {
+        var a = hit.getBoundingClientRect(), z = dayList.getBoundingClientRect();
+        if (a.left < z.left || a.right > z.right) dayList.scrollLeft += a.left + a.width / 2 - z.left - z.width / 2;
+      }
+    };
+    markDay();
     var onDate = function () {
       var seg = $$('input[name="day"]', form);
       if (dateIn.value && dateIn.value < dateIn.min) dateIn.value = dateIn.min;
@@ -640,25 +740,31 @@
         dayHint.classList.toggle('is-we', we && seg.length > 0);
         fetchAvailability(dateIn.value);
       } else { dayHint.textContent = ''; state.startMin = null; }
+      markDay();
       sync();
     };
     dateIn.addEventListener('input', onDate);
     dateIn.addEventListener('change', onDate);
     $$('input[name="day"]', form).forEach(function (r) {
       r.addEventListener('change', function () {
-        if (dateIn.value && isWeekend(dateIn.value) !== (r.value === 'weekend')) { dateIn.value = ''; dayHint.textContent = ''; }
+        if (dateIn.value && isWeekend(dateIn.value) !== (r.value === 'weekend')) { dateIn.value = ''; dayHint.textContent = ''; markDay(); }
       });
     });
   }
 
-  // Mobile bar: show once the gallery has scrolled away, hide while the summary is on screen.
-  var bar = $('.bp-mbar'), summary = $('.bp-summary'), hero = $('.bp-hero');
+  // Phone bar: there from the start, hidden once the summary's own button is reached.
+  var bar = $('.bp-mbar'), summary = $('.bp-summary');
   if (bar && 'IntersectionObserver' in window) {
-    var heroOut = false, sumIn = false;
-    var upd = function () { bar.classList.toggle('is-on', heroOut && !sumIn); };
-    new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; upd(); }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
-    new IntersectionObserver(function (es) { sumIn = es[0].isIntersecting; upd(); }).observe(summary);
-  }
+    new IntersectionObserver(function (es) {
+      var x = es[es.length - 1];
+      bar.classList.toggle('is-on', !x.isIntersecting && x.boundingClientRect.top > 0);
+    }, { rootMargin: '0px 0px -70px 0px' }).observe($('.bp-wa', summary));
+    new IntersectionObserver(function (es) {
+      var x = es[es.length - 1];
+      bookSeen = x.isIntersecting || x.boundingClientRect.top < 0;
+      syncBar();
+    }, { rootMargin: '0px 0px -45% 0px' }).observe(book);
+  } else bookSeen = true;
 
   // The home-page calculator sends party bookings here: /boats/<slug>?trip=party#bp-book
   // The home-page search adds the date and guests: ?trip=creek&date=2027-01-05&guests=6#bp-book
