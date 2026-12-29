@@ -405,3 +405,5 @@ html.bp-lock{overflow:hidden}
 }
 @media (min-width:641px){.bp-pkgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:992px){html{scroll-padding-bottom:100px}}
+/* The cover photo of Fares 777 has lettering at the top edge: keep it square so nothing is cut. */
+.bp-stage:has(.bp-main[src*="fares-777"]){aspect-ratio:1/1}
