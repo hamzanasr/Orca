@@ -1,7 +1,7 @@
 /* Home page: boat search (trip + date + guests), category tabs, card links and the calculator's boat picker.
    Prices and capacity come from home-fleet.js, written by boats-src/home.mjs. The price rules are the same
    as tripPrice() in boat-booking.js, so a card shows what the boat's page will show.
-   Without JavaScript every category stays open and every link still works. */
+   Every category is open and the tabs jump to one; a search melts them into one filtered grid. */
 (function () {
   'use strict';
   var FLEET = window.ORCA_FLEET, fleetEl = document.getElementById('packages');
@@ -19,11 +19,9 @@
     return { el: el, link: link, href: link.getAttribute('href'), slug: link.getAttribute('href').split('/').pop(), book: $('.btn-card-book', el), line: line, lineHtml: line.innerHTML };
   });
 
-  // ── Tabs: one category at a time ────────────────────────────────
-  var allTab = document.createElement('a');
-  allTab.href = '#packages'; allTab.className = 'tab-btn'; allTab.textContent = ar ? 'كل القوارب' : 'All boats';
-  tabsEl.appendChild(allTab);
+  // ── Tabs: every category is open; a tab jumps to its category ────
   var tabs = $$('.tab-btn', tabsEl);
+  var smooth = function () { return matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'; };
 
   function markTab(tab) {
     tabs.forEach(function (t) {
@@ -45,16 +43,34 @@
     });
     note.hidden = true;
   }
-  function showCategory(id) {
+  var flat = false;
+  function showSections() {
     resetCards();
+    flat = false;
     fleetEl.classList.remove('is-flat');
-    sections.forEach(function (s) { s.hidden = s.id !== id; });
-    markTab(tabs.filter(function (t) { return t.getAttribute('href') === '#' + id; })[0]);
+    sections.forEach(function (s) { s.hidden = false; });
     refreshLayout();
+  }
+  function tabFor(id) { return tabs.filter(function (t) { return t.getAttribute('href') === '#' + id; })[0]; }
+  function goTo(id) {
+    if (flat) showSections();
+    var sec = document.getElementById(id);
+    if (sec) sec.scrollIntoView({ block: 'start', behavior: smooth() });
+    markTab(tabFor(id));
+  }
+  // Light up the tab of the category in view.
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) {
+      if (flat) return;
+      es.forEach(function (e) { if (e.isIntersecting) markTab(tabFor(e.target.id)); });
+    }, { rootMargin: '-120px 0px -60% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
   }
   // One flat grid, each boat once. `match` returns null to leave a boat out, or {order}.
   function showFlat(match) {
     var seen = {}, shown = 0;
+    flat = true;
+    markTab(null);
     fleetEl.classList.add('is-flat');
     sections.forEach(function (s) { s.hidden = false; });
     cards.forEach(function (c) {
@@ -66,15 +82,13 @@
     refreshLayout();
     return shown;
   }
-  function showAll() { resetCards(); showFlat(function () { return {}; }); markTab(allTab); }
-
   // Capture phase: app.js also listens on the tabs (it scrolls to the category).
   tabsEl.addEventListener('click', function (e) {
     var tab = e.target.closest('.tab-btn');
     if (!tab) return;
     e.preventDefault(); e.stopPropagation();
     clearUrl();
-    if (tab === allTab) showAll(); else showCategory(tab.getAttribute('href').slice(1));
+    goTo(tab.getAttribute('href').slice(1));
   }, true);
 
   // ── Search ──────────────────────────────────────────────────────
@@ -152,7 +166,7 @@
       : (ar ? 'لا يوجد قارب لهذا الاختيار: ' : 'No boat fits: ') + what + (ar ? '. قلّل العدد أو اختر رحلة أخرى.' : '. Try fewer guests or another trip.');
     var back = document.createElement('button');
     back.type = 'button'; back.textContent = ar ? 'إلغاء البحث' : 'Clear search';
-    back.addEventListener('click', function () { clearUrl(); showCategory(sections[0].id); });
+    back.addEventListener('click', function () { clearUrl(); showSections(); tabsEl.scrollIntoView({ block: 'start', behavior: smooth() }); });
     note.appendChild(txt); note.appendChild(back);
     note.hidden = false;
     history.replaceState(null, '', location.pathname + '?' + query());
@@ -218,8 +232,9 @@
     var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
     var sec = el && el.closest('.category-section');
     if (!sec) return false;
-    showCategory(sec.id);
-    (el === sec ? tabsEl : el).scrollIntoView({ block: 'start' });
+    if (flat) showSections();
+    el.scrollIntoView({ block: 'start' });
+    markTab(tabFor(sec.id));
     return true;
   }
   window.addEventListener('hashchange', openHash);
@@ -229,5 +244,5 @@
     if (+saved.get('guests')) guestsIn.value = +saved.get('guests');
     if ((saved.get('date') || '') >= dateIn.min) { dateIn.value = saved.get('date'); dateIn.dispatchEvent(new Event('change')); }
     search(!location.hash);
-  } else if (!openHash()) showCategory(sections[0].id);
+  } else if (!openHash()) showSections();
 })();
