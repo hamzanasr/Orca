@@ -13,6 +13,8 @@ node boats-src/build.mjs orca-7    # one boat
   (between `BP:LEGACY` markers): update it by hand too, together with the JSON-LD offers in `<head>`.
 - `extracted.json`: titles, badges, marinas and photo lists taken once from the old pages (`extract.mjs`).
   To add or reorder photos, edit this file and rebuild.
+- `meta.mjs`: `<title>`, meta description and og: tags of the Arabic pages, written from `data.mjs` on every build,
+  so Google shows the same prices as the booking box. English titles and descriptions are edited in the page.
 - `icons.mjs`: the line icons.
 - `reviews.mjs`: the rating (out of 5) and customer comments shown under the title and in the
   "تقييمات العملاء" section of each page. A boat not listed shows "no ratings yet". Add comments here and rebuild.

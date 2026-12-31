@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BOATS, AMENITIES, TILE_AMENITIES, DEFAULT_DEPOSIT } from './data.mjs';
+import { writeMeta } from './meta.mjs';
 import { sprite, icon } from './icons.mjs';
 import { REVIEWS } from './reviews.mjs';
 
@@ -498,6 +499,7 @@ for (const [lang, dir] of [['ar', path.join(SITE, 'boats')], ['en', path.join(SI
     const slug = f.replace(/\.html$/, '');
     if (only.length && !only.includes(slug)) continue;
     convert(path.join(dir, f), lang, slug);
+    if (lang === 'ar') writeMeta(slug);
     n++;
   }
 }
