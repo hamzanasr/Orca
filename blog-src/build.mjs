@@ -11,7 +11,7 @@ const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const OUT = path.join(SITE, 'blog');
 const URL_BASE = 'https://bookorca.com';
-const TODAY = '2026-10-23';
+const TODAY = '2026-12-31';
 const WA_NUM = '966568390147';
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -88,7 +88,7 @@ const ICON = {
 // ---------------------------------------------------------------- validation
 const BLOCKS = ['p', 'h3', 'ul', 'ol', 'callout', 'table', 'steps', 'checklist', 'quiz', 'picker', 'calc', 'compare', 'timeline', 'stats', 'boats', 'quote', 'reveal', 'cta'];
 const INTERACTIVE = ['checklist', 'quiz', 'picker', 'calc'];
-const KNOWN_PRICES = new Set([...[...fs.readFileSync(path.join(SRC, 'BOAT-PAGES.md'), 'utf8').matchAll(/(\d{1,2},\d{3}|\d{3,5})/g)].map((m) => +m[1].replace(',', '')), 180, 200, 250, 280, 300, 320, 350, 380, 400, 450, 480, 500, 580, 680, 700, 980, 1000, 1180, 1280, 1380, 1480, 1580, 1780, 1880, 1980, 2080, 2180, 2280, 2380, 2480, 2580, 2680, 2780, 2980, 3080, 3280, 3380, 3480, 3680, 3980, 4280, 4380, 6500, 6980, 7480, 19500, 29980]);
+const KNOWN_PRICES = new Set([...[...fs.readFileSync(path.join(SRC, 'BOAT-PAGES.md'), 'utf8').matchAll(/(\d{1,2},\d{3}|\d{3,5})/g)].map((m) => +m[1].replace(',', '')), 180, 200, 250, 280, 300, 320, 350, 380, 400, 450, 480, 500, 580, 680, 700, 980, 1000, 1180, 1280, 1380, 1480, 1580, 1780, 1880, 1980, 2080, 2180, 2280, 2380, 2480, 2580, 2680, 2780, 2980, 3080, 3280, 3380, 3480, 3680, 3980, 4280, 4380, 6500, 6980, 7480, 19500, 29980, 396, 1700, 1400, 1880, 2000, 2200, 2580, 2800, 2880, 3700, 5000, 6000, 6900, 11280, 12000, 12280, 14000, 16800, 18300, 22200, 24200]);
 
 function validate(a, file) {
   const E = [], W = [];
@@ -428,7 +428,7 @@ ${sections}
     </aside>
   </div>
   <section class="related" aria-labelledby="h-rel"><div class="container"><h2 id="h-rel">اقرأ أيضاً</h2><div class="cards">${related.map((s) => card(all[s])).join('')}</div></div></section>
-  <section class="band" aria-labelledby="h-band"><div class="container"><div><h2 id="h-band">خطّط رحلتك القادمة مع أوركا</h2><p>26 قارباً ويختاً في جدة لرحلات بياضة وأبو طير وخور أبحر والصيد والمناسبات. فريق الحجز يرد عليك عبر واتساب على مدار الساعة.</p></div><div class="w-row"><a class="btn btn-wa" href="${esc(waLink(wa))}" target="_blank" rel="noopener">${ICON.wa}<span>احجز رحلتك الآن</span></a><a class="btn btn-ghost" href="/#packages">تصفح الأسطول</a></div></div></section>
+  <section class="band" aria-labelledby="h-band"><div class="container"><div><h2 id="h-band">خطّط رحلتك القادمة مع أوركا</h2><p>36 قارباً ويختاً في جدة لرحلات بياضة وأبو طير وخور أبحر والصيد والمناسبات. فريق الحجز يرد عليك عبر واتساب على مدار الساعة.</p></div><div class="w-row"><a class="btn btn-wa" href="${esc(waLink(wa))}" target="_blank" rel="noopener">${ICON.wa}<span>احجز رحلتك الآن</span></a><a class="btn btn-ghost" href="/#packages">تصفح الأسطول</a></div></div></section>
 </main>
 <div class="mbar"><a class="btn btn-wa" href="${esc(waLink(wa))}" target="_blank" rel="noopener">${ICON.wa}<span>احجز عبر واتساب</span></a><a class="btn btn-ghost" href="/#calculator">احسب السعر</a></div>
 <button class="to-top" type="button" aria-label="العودة لأعلى الصفحة">${ICON.up}</button>

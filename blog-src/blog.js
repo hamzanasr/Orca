@@ -169,6 +169,7 @@
           var b = ORCA_FLEET[k], cap = b.cap;
           if (!cap) return;
           if (t === 'bayada' && b.bayadaCap) cap = b.bayadaCap;
+          if (t === 'abuTair' && b.abuTairCap) cap = b.abuTairCap;
           if (n > cap) return;
           var price = priceFor(b[t], n);
           if (!price) return;
