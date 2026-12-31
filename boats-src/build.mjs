@@ -487,8 +487,9 @@ function convert(file, lang, slug) {
   // Assets: one stylesheet + one script, cache-busted by ASSET_V.
   html = html.replace(/\s*<link rel="stylesheet" href="(\.\.\/)+boat-booking\.css\?v=\d+">/g, '');
   html = html.replace(/\s*<script src="(\.\.\/)+boat-booking\.js\?v=\d+" defer><\/script>/g, '');
+  html = html.replace(/\s*<script src="\/track\.js\?v=\d+" defer><\/script>/g, '');
   html = html.replace('</head>', `    <link rel="stylesheet" href="${up}boat-booking.css?v=${ASSET_V}">\n</head>`);
-  html = html.replace('</body>', `    <script src="${up}boat-booking.js?v=${ASSET_V}" defer></script>\n</body>`);
+  html = html.replace('</body>', `    <script src="${up}boat-booking.js?v=${ASSET_V}" defer></script>\n    <script src="/track.js?v=1" defer></script>\n</body>`);
   fs.writeFileSync(file, html);
 }
 

@@ -1236,4 +1236,51 @@
     <priority>0.7</priority>
   </url>
   <!-- BLOG:END -->
+<!-- EN-BLOG:START -->
+  <url>
+    <loc>https://bookorca.com/en/blog/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/yacht-rental-jeddah-price</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/bayada-island-jeddah</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/jeddah-boat-trip-price</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/obhur-creek-boat-ride</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/fishing-trip-jeddah</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/snorkeling-jeddah</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/yacht-party-jeddah</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bookorca.com/en/blog/sunset-dinner-cruise-jeddah</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <!-- EN-BLOG:END -->
 </urlset>

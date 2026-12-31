@@ -318,6 +318,7 @@ ${extra}<link rel="icon" href="/favicon.ico" sizes="any">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <script src="/blog/blog.js?v=${JS_V}" defer></script>
+<script src="/track.js?v=1" defer></script>
 </head>`;
 }
 

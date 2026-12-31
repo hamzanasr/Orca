@@ -46,3 +46,11 @@ node boats-src/build.mjs orca-7    # one boat
   calendars (event `orcainfo0001`, 1 Jan 2000), never in this public repo.
 - Party trip (`party`): added in `data.mjs` to every boat with a creek cruise, at the same price. Its questions
   are in `partyStep` (`build.mjs`) and `partyAnswers` (`boat-booking.js`); `confirm.js` reads the same parameters.
+
+## Visit and WhatsApp click counters
+
+- `Orca/track.js` is on every page (added by this folder's `build.mjs`, the two blog builders, and by hand on the home and
+  terms pages). It counts one visit per browser session and every WhatsApp or phone click, with the source (ChatGPT, Google…)
+  and the page. No cookies, IP or personal data. After editing it, bump `?v=` everywhere it is linked.
+- `worker/stats.js` (edit by hand): `/api/e` receives events, `/api/stats` is the Arabic report for the team (same team code as
+  the booking page). Totals live in one SQLite Durable Object (`STATS` in `wrangler.jsonc`). Without that binding nothing is counted.

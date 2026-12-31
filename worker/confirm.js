@@ -263,6 +263,22 @@ async function readContact(token, calId, bankCal) {
   }
 }
 
+// Team only: a device that entered the code once keeps an HttpOnly cookie for a year.
+// → { headers } to add to the reply, or { error, status }.
+export async function teamGate(request, env, rawCode, cookiePath) {
+  const session = await sessionToken(env);
+  const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)orca_team=([a-f0-9]{64})/);
+  if (cookie && sameText(cookie[1], session)) return { headers: {} };
+  const code = latinDigits(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) return { error: 'code_required', status: 401 };
+  if (env.CODE_LIMIT) {
+    const { success } = await env.CODE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+    if (!success) return { error: 'code_limit', status: 429 };
+  }
+  if (!sameText(await sha256(code), TEAM_CODE_SHA256)) return { error: 'code_wrong', status: 401 };
+  return { headers: { 'Set-Cookie': `${COOKIE}=${session}; Path=${cookiePath}; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict` } };
+}
+
 async function handleSave(request, url, env, deps) {
   if (request.headers.get('Origin') !== url.origin) return json({ error: 'forbidden' }, 403);
   let body;
@@ -270,20 +286,9 @@ async function handleSave(request, url, env, deps) {
   if (!body || typeof body !== 'object') return json({ error: 'bad_request' }, 400);
   if (!env.GOOGLE_CLIENT_EMAIL || !env.GOOGLE_PRIVATE_KEY) return json({ error: 'not_configured' }, 503);
 
-  // Team only: a device that entered the code once keeps an HttpOnly cookie for a year.
-  const session = await sessionToken(env);
-  const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)orca_team=([a-f0-9]{64})/);
-  const headers = {};
-  if (!cookie || !sameText(cookie[1], session)) {
-    const code = latinDigits(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!code) return json({ error: 'code_required' }, 401);
-    if (env.CODE_LIMIT) {
-      const { success } = await env.CODE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
-      if (!success) return json({ error: 'code_limit' }, 429);
-    }
-    if (!sameText(await sha256(code), TEAM_CODE_SHA256)) return json({ error: 'code_wrong' }, 401);
-    headers['Set-Cookie'] = `${COOKIE}=${session}; Path=/api/cal; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`;
-  }
+  const gate = await teamGate(request, env, body.code, '/api/cal');
+  if (gate.error) return json({ error: gate.error }, gate.status);
+  const { headers } = gate;
 
   const parsed = parseBooking(new URLSearchParams(String(body.q || '')), deps.CALENDARS, deps.BOAT_META);
   if (!parsed || (parsed.missing && !body.contact)) return json({ error: 'bad_link' }, 400, headers);
