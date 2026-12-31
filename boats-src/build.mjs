@@ -11,11 +11,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BOATS, AMENITIES, TILE_AMENITIES, DEFAULT_DEPOSIT } from './data.mjs';
 import { sprite, icon } from './icons.mjs';
+import { REVIEWS } from './reviews.mjs';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(SRC, '..', 'Orca');
 const EXTRACTED = JSON.parse(fs.readFileSync(path.join(SRC, 'extracted.json'), 'utf8'));
-const ASSET_V = 14; // bump after editing boat-booking.css / boat-booking.js
+const ASSET_V = 15; // bump after editing boat-booking.css / boat-booking.js
 const WA_NUM = '966568390147';
 const PHONE = '0531403454';
 
@@ -41,6 +42,9 @@ const L = {
       dinner: 'نوع العشاء', burger: 'برجر', special: 'طلب خاص', dinnerPh: 'اكتب طلبك للعشاء', dinnerHint: 'تكلفة الطلب الخاص تحددها الإدارة وتتأكد معك قبل الدفع.',
     },
     more: 'تفاصيل القارب وجدول الأسعار الكامل', fromShort: 'من', hourUnit: 'ساعة',
+    reviews: 'تقييمات العملاء', outOf: 'من 5', rated: (r) => `التقييم ${r} من 5`, noReviews: 'لا توجد تقييمات بعد',
+    noReviewsSub: 'كن أول من يقيّم رحلته على هذا القارب.', ratedSub: 'تقييم عملاء أوركا لرحلاتهم على هذا القارب.',
+    rateBtn: 'شارك تجربتك', rateMsg: (b) => `مرحباً، أبغى أقيّم رحلتي على ${b}:`,
   },
   en: {
     dir: 'ltr', cur: 'SAR', from: 'From', marina: 'Departure:', marinaTbd: 'Confirmed on booking',
@@ -60,6 +64,9 @@ const L = {
       dinner: 'Dinner', burger: 'Burger', special: 'Special request', dinnerPh: 'Write your dinner request', dinnerHint: 'Management sets the cost of special requests and confirms it with you before payment.',
     },
     more: 'Boat details and full price list', fromShort: 'from', hourUnit: 'hr',
+    reviews: 'Guest reviews', outOf: 'out of 5', rated: (r) => `Rated ${r} out of 5`, noReviews: 'No reviews yet',
+    noReviewsSub: 'Be the first to rate a trip on this boat.', ratedSub: 'How Orca guests rate their trips on this boat.',
+    rateBtn: 'Share your experience', rateMsg: (b) => `Hi, I'd like to review my trip on ${b}:`,
   },
 };
 
@@ -181,12 +188,49 @@ function info(lang, slug, boat, x) {
   return `<div class="bp-info">
                 ${x.badge ? `<span class="bp-badge">${esc(x.badge)}</span>` : ''}
                 <h1 class="bp-title">${titleHtml(x.title)}</h1>
+                ${ratingLine(lang, slug)}
                 <p class="bp-marina">${icon('pin')}<span>${t.marina}</span> <strong>${esc(marina)}</strong></p>
                 ${from != null ? `<p class="bp-from">${t.from} <strong>${fmt(from)} ${t.cur}</strong>${perUnit}</p>` : ''}
                 <div class="bp-tiles" style="--n:${tiles.length}">${tileHtml}</div>
                 ${amenHtml}
                 <a class="bp-btn bp-btn-primary" href="#bp-book">${t.choose}</a>
             </div>`;
+}
+
+// ------------------------------------------------------------------ reviews (boats-src/reviews.mjs)
+const stars = (r, cls = 'bp-stars') => `<span class="${cls}" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => icon('star', `bp-i${i <= Math.round(r) ? ' is-on' : ''}`)).join('')}</span>`;
+const score = (r) => Number(r).toFixed(1);
+
+function ratingLine(lang, slug) {
+  const rv = REVIEWS[slug];
+  if (!rv?.rating) return '';
+  return `<a class="bp-rating" href="#bp-reviews" aria-label="${esc(L[lang].rated(score(rv.rating)))}">${stars(rv.rating)}<strong>${score(rv.rating)}</strong><span>${L[lang].outOf}</span></a>`;
+}
+
+function reviews(lang, slug, x) {
+  const t = L[lang];
+  const rv = REVIEWS[slug];
+  const name = x.title.replace(/\s*\([^()]*\)\s*$/, '');
+  const wa = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(t.rateMsg(name))}`;
+  const items = (rv?.items || []).map((c) => `<li class="bp-review">
+                        <div class="bp-review-head"><strong>${esc(c.name)}</strong>${c.rating ? stars(c.rating) : ''}${c.date ? `<time datetime="${esc(c.date)}">${esc(c.date)}</time>` : ''}</div>
+                        <p dir="auto">${esc(c.text)}</p>
+                    </li>`).join('');
+  const summary = rv?.rating
+    ? `<div class="bp-rv-score"><strong>${score(rv.rating)}</strong><div>${stars(rv.rating)}<span>${t.rated(score(rv.rating))}</span></div></div>
+                    <p class="bp-rv-sub">${t.ratedSub}</p>`
+    : `<div class="bp-rv-score is-empty">${stars(0)}<strong>${t.noReviews}</strong></div>
+                    <p class="bp-rv-sub">${t.noReviewsSub}</p>`;
+  return `<section class="bp-reviews" id="bp-reviews" aria-labelledby="bp-reviews-title">
+            <h2 class="bp-h2" id="bp-reviews-title">${t.reviews}</h2>
+            <div class="bp-rv-grid">
+                <div class="bp-rv-card">
+                    ${summary}
+                    <a class="bp-btn bp-btn-ghost" href="${esc(wa)}" target="_blank" rel="noopener">${icon('whatsapp')} ${t.rateBtn}</a>
+                </div>
+                ${items ? `<ul class="bp-rv-list">${items}</ul>` : ''}
+            </div>
+        </section>`;
 }
 
 function tripCard(lang, trip, i) {
@@ -364,7 +408,7 @@ function clientData(lang, slug, boat, x) {
 }
 
 function block(lang, slug, boat, x, up) {
-  const icons = ['share', 'chevron', 'pin', 'users', 'captain', 'grid', 'minus', 'plus', 'check', 'close', 'info', 'whatsapp', 'calendar', 'clock',
+  const icons = ['share', 'chevron', 'pin', 'users', 'captain', 'grid', 'minus', 'plus', 'check', 'close', 'info', 'whatsapp', 'calendar', 'clock', 'star',
     ...(boat.amenities || []).map((k) => AMENITIES[k].icon),
     ...boat.trips.map((tr) => tr.icon || 'anchor'),
     ...(boat.addons || []).map((a) => a.icon || 'plus')];
@@ -376,6 +420,7 @@ function block(lang, slug, boat, x, up) {
             ${info(lang, slug, boat, x)}
         </section>
         ${booking(lang, slug, boat, x)}
+        ${reviews(lang, slug, x)}
         ${amenDialog(lang, boat)}
         <script type="application/json" id="bp-data">${json}</script>
         <!-- BP:END -->`;
@@ -456,6 +501,8 @@ for (const [lang, dir] of [['ar', path.join(SITE, 'boats')], ['en', path.join(SI
     n++;
   }
 }
+const unknown = Object.keys(REVIEWS).filter((s) => !BOATS[s]);
+if (unknown.length) throw new Error('reviews.mjs: unknown boat ' + unknown.join(', '));
 const missing = Object.keys(EXTRACTED).filter((s) => !BOATS[s]);
 if (missing.length) throw new Error('missing data: ' + missing.join(', '));
 console.log(`built ${n} boat pages`);
