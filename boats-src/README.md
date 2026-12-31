@@ -14,6 +14,8 @@ node boats-src/build.mjs orca-7    # one boat
 - `extracted.json`: titles, badges, marinas and photo lists taken once from the old pages (`extract.mjs`).
   To add or reorder photos, edit this file and rebuild.
 - `icons.mjs`: the line icons.
+- `reviews.mjs`: the rating (out of 5) and customer comments shown under the title and in the
+  "تقييمات العملاء" section of each page. A boat not listed shows "no ratings yet". Add comments here and rebuild.
 - `Orca/boat-booking.css` and `Orca/boat-booking.js`: styles and behaviour. After editing them, bump
   `ASSET_V` in `build.mjs` and rebuild.
 
