@@ -262,7 +262,7 @@
           "presets": [
             {
               "label": "اليخت الكبير (ساعتان)",
-              "price": 3960,
+              "price": 4000,
               "max": 30,
               "flat": true
             },

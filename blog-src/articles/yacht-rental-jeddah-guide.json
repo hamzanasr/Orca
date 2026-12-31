@@ -233,7 +233,7 @@
           "presets": [
             {
               "label": "قمة الفوز (9)",
-              "price": 1280,
+              "price": 1480,
               "max": 9,
               "incl": 6,
               "extra": 100
@@ -247,7 +247,7 @@
             },
             {
               "label": "الجوهري VIP (11)",
-              "price": 1880,
+              "price": 2480,
               "max": 11,
               "tiers": [
                 [

@@ -67,7 +67,7 @@
         { "t": "calc", "kind": "split", "title": "حاسبة: كم يدفع كل شخص في رحلة أبو طير؟", "people": 8, "presets": [
           { "label": "سيفين 1", "price": 1580, "max": 9, "incl": 6, "extra": 100 },
           { "label": "نورسين الكبير", "price": 2080, "max": 14, "incl": 7, "extra": 100 },
-          { "label": "الجوهري VIP", "price": 2180, "max": 11, "tiers": [[6, 2180], [11, 2380]] },
+          { "label": "الجوهري VIP", "price": 2780, "max": 11, "tiers": [[6, 2180], [11, 2380]] },
           { "label": "بينتوس VIP", "price": 2280, "max": 12, "incl": 6, "extra": 100 },
           { "label": "اوريكس 40", "price": 4380, "max": 10, "flat": true },
           { "label": "موري VIP", "price": 7480, "max": 15, "incl": 10, "extra": 150 }
