@@ -13,6 +13,8 @@ node boats-src/build.mjs orca-7    # one boat
   (between `BP:LEGACY` markers): update it by hand too, together with the JSON-LD offers in `<head>`.
 - `extracted.json`: titles, badges, marinas and photo lists taken once from the old pages (`extract.mjs`).
   To add or reorder photos, edit this file and rebuild.
+- `meta.mjs`: `<title>`, meta description and og: tags of the Arabic pages, written from `data.mjs` on every build,
+  so Google shows the same prices as the booking box. English titles and descriptions are edited in the page.
 - `icons.mjs`: the line icons.
 - `reviews.mjs`: the rating (out of 5) and customer comments shown under the title and in the
   "تقييمات العملاء" section of each page. A boat not listed shows "no ratings yet". Add comments here and rebuild.
@@ -44,3 +46,11 @@ node boats-src/build.mjs orca-7    # one boat
   calendars (event `orcainfo0001`, 1 Jan 2000), never in this public repo.
 - Party trip (`party`): added in `data.mjs` to every boat with a creek cruise, at the same price. Its questions
   are in `partyStep` (`build.mjs`) and `partyAnswers` (`boat-booking.js`); `confirm.js` reads the same parameters.
+
+## Visit and WhatsApp click counters
+
+- `Orca/track.js` is on every page (added by this folder's `build.mjs`, the two blog builders, and by hand on the home and
+  terms pages). It counts one visit per browser session and every WhatsApp or phone click, with the source (ChatGPT, Google…)
+  and the page. No cookies, IP or personal data. After editing it, bump `?v=` everywhere it is linked.
+- `worker/stats.js` (edit by hand): `/api/e` receives events, `/api/stats` is the Arabic report for the team (same team code as
+  the booking page). Totals live in one SQLite Durable Object (`STATS` in `wrangler.jsonc`). Without that binding nothing is counted.

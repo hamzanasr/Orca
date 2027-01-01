@@ -105,3 +105,7 @@ Calc presets must use real prices from FACTS.md.
 5. Re-read your Arabic once for grammar, repetition and flow before moving on.
 
 Do not run the full build (no arguments) and do not edit any file other than your own article JSON files.
+
+## English guides
+
+English guides are Markdown files in `blog-src/en/`, built by `node blog-src/build-en.mjs` into `Orca/en/blog/` (`--check` validates only). New file: add its slug to `ORDER`. Each has a header (title, seo, description, kw, boats, image, wa), one `> answer:` paragraph, `##` sections and a `## FAQ`. Prices are checked against `boats-src/data.mjs`; worked-out totals go in `TOTALS`. When a price changes, update the Arabic articles, these files, and rebuild both.

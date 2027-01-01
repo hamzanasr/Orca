@@ -5,6 +5,9 @@
 //   GOOGLE_CLIENT_EMAIL
 //   GOOGLE_PRIVATE_KEY
 import { handleCal } from './confirm.js';
+import { handleEvent, handleStats } from './stats.js';
+
+export { Stats } from './stats.js'; // Durable Object with the visit counters
 
 const CALENDARS = {
   "Beneteau": "535a8b320473fa9fdd701a348769d288dd309c7309c40abba44bc53ed90ccd3c@group.calendar.google.com",
@@ -200,6 +203,8 @@ export default {
     if (url.pathname === '/api/cal') {
       return handleCal(request, url, env, { CALENDARS, BOAT_META, getAccessToken });
     }
+    if (url.pathname === '/api/e') return handleEvent(request, url, env);
+    if (url.pathname === '/api/stats') return handleStats(request, url, env);
     if (url.pathname === '/api/health') {
       const configured = Boolean((env.GOOGLE_CLIENT_EMAIL || '').trim() && (env.GOOGLE_PRIVATE_KEY || '').trim());
       return jsonResp({ ok: true, configured, boats: Object.keys(CALENDARS).length }, 200, 0);

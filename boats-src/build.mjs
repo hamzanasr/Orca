@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BOATS, AMENITIES, TILE_AMENITIES, DEFAULT_DEPOSIT } from './data.mjs';
+import { writeMeta } from './meta.mjs';
 import { sprite, icon } from './icons.mjs';
 import { REVIEWS } from './reviews.mjs';
 
@@ -486,8 +487,9 @@ function convert(file, lang, slug) {
   // Assets: one stylesheet + one script, cache-busted by ASSET_V.
   html = html.replace(/\s*<link rel="stylesheet" href="(\.\.\/)+boat-booking\.css\?v=\d+">/g, '');
   html = html.replace(/\s*<script src="(\.\.\/)+boat-booking\.js\?v=\d+" defer><\/script>/g, '');
+  html = html.replace(/\s*<script src="\/track\.js\?v=\d+" defer><\/script>/g, '');
   html = html.replace('</head>', `    <link rel="stylesheet" href="${up}boat-booking.css?v=${ASSET_V}">\n</head>`);
-  html = html.replace('</body>', `    <script src="${up}boat-booking.js?v=${ASSET_V}" defer></script>\n</body>`);
+  html = html.replace('</body>', `    <script src="${up}boat-booking.js?v=${ASSET_V}" defer></script>\n    <script src="/track.js?v=1" defer></script>\n</body>`);
   fs.writeFileSync(file, html);
 }
 
@@ -498,6 +500,7 @@ for (const [lang, dir] of [['ar', path.join(SITE, 'boats')], ['en', path.join(SI
     const slug = f.replace(/\.html$/, '');
     if (only.length && !only.includes(slug)) continue;
     convert(path.join(dir, f), lang, slug);
+    if (lang === 'ar') writeMeta(slug);
     n++;
   }
 }
