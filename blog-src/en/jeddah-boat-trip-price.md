@@ -41,7 +41,7 @@ Filling the boat matters more than finding a discount. Four people pay nearly tw
 
 - **Cabin and air conditioning.** [Tam](/en/boats/tam) and [Nardo](/en/boats/nardo) are comfortable in summer, and they cost more than an open boat.
 - **Capacity.** A boat for 14 costs more in total but often less per person.
-- **Extras in the package.** VIP packages on Al-Ameed and Norseen Large add 300 SAR for water toys and natural bait. VVIP adds 350 SAR and includes drinks, snacks, fishing gear and GoPro filming.
+- **Extras in the package.** VIP packages on Al-Ameed and Norseen Large add 300 SAR for water toys and natural bait. VVIP adds 350 SAR and includes drinks, snacks and fishing gear.
 - **Day of the week.** Many boats add 200 to 300 SAR on weekends.
 - **Destination.** Abu Tair normally adds 300 SAR to the Bayada price.
 
