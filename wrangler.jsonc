@@ -5,10 +5,14 @@
   "observability": {
     "enabled": true
   },
-  // Wrong team codes on /api/cal: 5 tries a minute per IP.
+  // CODE_LIMIT: wrong team codes, 5 tries a minute per IP. EVENT_LIMIT: visit counter events (/api/e).
   "ratelimits": [
-    { "name": "CODE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+    { "name": "CODE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "EVENT_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
   ],
+  // Visit and WhatsApp click totals (worker/stats.js).
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }],
   "assets": {
     "directory": "Orca",
     "binding": "ASSETS",
