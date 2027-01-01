@@ -22,6 +22,5 @@ export const REVIEWS = {
   'baby-orax-40': top(),
   'baby-ambassador': top(),
   atlas: top(),
-  lazurdi: top(),
   shaheen: top(),
 };

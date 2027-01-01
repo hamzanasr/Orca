@@ -1,12 +1,12 @@
 title: Snorkeling in Jeddah: Best Spots by Boat, Prices and Safety
 seo: Snorkeling Jeddah: Where to Go, Prices and Gear (2026)
-description: Snorkel the Red Sea from Jeddah at Bayada and Abu Tair. Private boat trips from 1,280 SAR for 6 hours, shared seats from 250 SAR, gear and safety tips.
+description: Snorkel the Red Sea from Jeddah at Bayada and Abu Tair. Private boat trips from 1,280 SAR for 6 hours, shared seats from 299 SAR, gear and safety tips.
 kw: snorkeling jeddah, snorkelling jeddah, red sea snorkeling jeddah, jeddah coral reef, snorkeling trip jeddah
 boats: seven-1, atlas, barbaros, al-jawhari
 image: images/atlas/@
 wa: Hello, I read your snorkeling guide and would like to book a trip
 
-> answer: The easiest places to snorkel from Jeddah are the reefs around **Bayada and Abu Tair**, both reached by boat. A private 6-hour trip starts at **1,280 SAR** for 6 guests to Bayada and **1,580 SAR** to Abu Tair. A shared seat to Bayada costs from 250 SAR. You need no certificate, only basic comfort in the water.
+> answer: The easiest places to snorkel from Jeddah are the reefs around **Bayada and Abu Tair**, both reached by boat. A private 6-hour trip starts at **1,280 SAR** for 6 guests to Bayada and **1,580 SAR** to Abu Tair. A shared seat to Bayada costs from 299 SAR. You need no certificate, only basic comfort in the water.
 
 ## Where can you snorkel near Jeddah?
 
@@ -14,7 +14,7 @@ wa: Hello, I read your snorkeling guide and would like to book a trip
 |---|---|---|
 | Bayada | 1,280 SAR per boat | Shallow turquoise water over sand, with coral along the deeper edges. Best for a first try. |
 | Abu Tair | 1,580 SAR per boat | Further out and quieter. Good for people who already enjoy snorkelling. |
-| Shared trip to Bayada | 250 SAR per person | The low-cost way to go alone or as a couple. |
+| Shared trip to Bayada | 299 SAR per person | The low-cost way to go alone or as a couple. |
 
 On a sandbar, the middle is beautiful but empty: sand and clear water. The fish are at the **edges**, where the bottom drops and coral begins. Ask the captain for a snorkelling stop there. They pick the spot from the wind and current of the day.
 
@@ -68,7 +68,7 @@ Snorkelling happens at the surface and needs no training. Scuba diving goes deep
 ## FAQ
 
 ### How much does snorkeling cost in Jeddah?
-From 250 SAR per person on a shared boat, or 1,280 SAR for a private 6-hour trip that includes 6 guests.
+From 299 SAR per person on a shared boat, or 1,280 SAR for a private 6-hour trip that includes 6 guests.
 
 ### Can I snorkel if I cannot swim well?
 Yes, in shallow water, wearing a life jacket, with a partner beside you. Tell the captain before you enter the water.

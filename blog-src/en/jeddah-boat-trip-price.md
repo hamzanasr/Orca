@@ -1,12 +1,12 @@
 title: Jeddah Boat Trip Prices: What You Pay for Every Type of Trip
 seo: Jeddah Boat Trip Price Guide 2026: Private and Shared
-description: Boat trip prices in Jeddah: 180 SAR for a 30-minute creek ride, 250 SAR for a shared island seat, 1,280 SAR for a private 6-hour trip, plus the extras.
+description: Boat trip prices in Jeddah: 180 SAR for a 30-minute creek ride, 299 SAR for a shared island seat, 1,280 SAR for a private 6-hour trip, plus the extras.
 kw: jeddah boat trip price, boat trip jeddah, boat ride jeddah price, jeddah boat tour, cheap boat trip jeddah
 boats: seven-2, individual-trips, al-ameed, norseen-large
 image: images/seven-2/@
 wa: Hello, I read your boat trip price guide and would like a quote
 
-> answer: The cheapest boat trip in Jeddah is a **30-minute creek ride at 180 SAR** for a boat of up to 9 people. A shared seat to Bayada Island is **250 SAR per person**, a private 6-hour island trip starts at **1,280 SAR**, and a private fishing trip starts at **1,180 SAR** for 8 hours.
+> answer: The cheapest boat trip in Jeddah is a **30-minute creek ride at 180 SAR** for a boat of up to 9 people. A shared seat to Bayada Island is **299 SAR per person**, a private 6-hour island trip starts at **1,280 SAR**, and a private fishing trip starts at **1,180 SAR** for 8 hours.
 
 ## How much is each type of boat trip?
 
@@ -14,11 +14,11 @@ wa: Hello, I read your boat trip price guide and would like a quote
 |---|---|---|---|
 | Creek ride | 30 minutes | 180 SAR per boat | A quick outing with children |
 | Creek ride | 1 hour | 350 SAR per boat | Sunset, small celebrations |
-| Shared seat to Bayada | shared trip | 250 SAR per person | Solo travellers and couples |
+| Shared seat to Bayada | shared trip | 299 SAR per person | Solo travellers and couples |
 | Private trip to Bayada or Khor Saud | 6 hours | 1,280 SAR per boat | Families and friends |
 | Private trip to Abu Tair | 6 hours | 1,580 SAR per boat | A quieter day out |
 | Fishing from south Jeddah | 8 hours | 1,180 SAR per boat | Groups of 2 to 8 anglers |
-| Jet boat to Bayada or Khor Saud | 6 hours | 1,780 SAR per boat | Up to 6 thrill seekers |
+| Jet boat to Khor Saud | 6 hours | 1,980 SAR per boat | Up to 6 thrill seekers |
 
 Starting prices are for weekdays. The private island and fishing prices include 6 guests, and each extra guest is 100 SAR up to the boat's limit.
 
@@ -28,7 +28,7 @@ People often divide the starting price by the maximum capacity, which gives a nu
 
 | Group | Boat to Bayada | Total | Per person |
 |---|---|---|---|
-| 2 | Shared economy seats | 500 | 250 |
+| 2 | Shared economy seats | 598 | 299 |
 | 4 | Seven 2 | 1,280 | 320 |
 | 6 | Seven 2 | 1,280 | 213 |
 | 9 | Seven 2 | 1,580 | 176 |
@@ -41,7 +41,7 @@ Filling the boat matters more than finding a discount. Four people pay nearly tw
 
 - **Cabin and air conditioning.** [Tam](/en/boats/tam) and [Nardo](/en/boats/nardo) are comfortable in summer, and they cost more than an open boat.
 - **Capacity.** A boat for 14 costs more in total but often less per person.
-- **Extras in the package.** VIP packages on Al-Ameed and Norseen Large add 300 SAR for water toys and natural bait. VVIP adds 350 SAR and includes drinks, snacks, fishing gear and GoPro filming.
+- **Extras in the package.** VIP packages on Al-Ameed and Norseen Large add 300 SAR for water toys and natural bait. VVIP adds 350 SAR and includes drinks, snacks and fishing gear.
 - **Day of the week.** Many boats add 200 to 300 SAR on weekends.
 - **Destination.** Abu Tair normally adds 300 SAR to the Bayada price.
 

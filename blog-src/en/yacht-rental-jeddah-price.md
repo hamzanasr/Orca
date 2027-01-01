@@ -76,7 +76,7 @@ Everyone must show an **original ID, or the digital ID in Tawakkalna or Absher**
 From 350 SAR per hour on a standard boat for up to 9 guests, 450 to 680 SAR on baby yachts, and 1,880 to 6,900 SAR on large yachts in Obhur creek.
 
 ### Is the price per person or for the whole boat?
-For the whole boat. Some boats include 6 or 7 guests and charge 100 SAR for each additional person. Only shared trips are sold per seat, from 250 SAR.
+For the whole boat. Some boats include 6 or 7 guests and charge 100 SAR for each additional person. Only shared trips are sold per seat, from 299 SAR.
 
 ### Do yacht rentals in Jeddah include a captain?
 Yes. ORCA trips sail with a captain, who also decides whether the sea is safe on the day.

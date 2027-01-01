@@ -25,7 +25,6 @@
   "fares-777":       { "creek": 680, "half": 350, "bayada": {"p": 2580, "incl": 6, "extra": 100}, "abuTair": {"p": 2880, "incl": 6, "extra": 100} },
   "my-lady":         { "creek": 580, "half": 300, "bayada": {"tiers": [[11,2480]]}, "abuTair": {"tiers": [[11,2780]]} },
   "orca-7":          { "creek": 396, "half": 246, "bayada": {"p": 1780, "incl": 6, "extra": 100}, "abuTair": {"p": 2080, "incl": 6, "extra": 100}, "fishing": {"p": 1880, "incl": 6, "extra": 100}, "fishingNote": "صيد 6 ساعات" },
-  "lazurdi":         { "creek": 580, "bayada": {"p": 1780} },
   "yamaha-jet":      { "creek": 780, "bayada": {"p": 2480} },
   "asr-al-bihar":    { "creek": 1880, "bayada": {"p": 11280}, "abuTair": {"p": 12280} },
   "casa":            { "creek": 2000, "bayada": {"p": 12000}, "bayadaCap": 18, "abuTair": {"p": 14000}, "abuTairCap": 18 },

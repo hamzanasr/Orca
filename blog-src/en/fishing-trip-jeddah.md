@@ -14,7 +14,7 @@ There are three styles, and they suit different people.
 
 - **Bottom fishing** is the usual choice. The boat stops over a reef or drop-off and you fish straight down with bait. Beginners catch fish this way.
 - **Trolling** means dragging lures behind a moving boat for fast hunters such as kingfish and tuna.
-- **Shared trips** sell single seats from 250 SAR, which is handy if you are alone or want to try it once.
+- **Shared trips** sell single seats from 299 SAR, which is handy if you are alone or want to try it once.
 
 ## How much does a fishing boat cost in Jeddah?
 
@@ -63,7 +63,7 @@ Send the date, the number of anglers, the hours you want and your experience lev
 On the Red Sea Marina boats, tackle, ice and water are included. On other boats, ask when booking.
 
 ### Can beginners join a fishing trip in Jeddah?
-Yes. Bottom fishing needs no experience. An 8-hour trip on a private boat, or a shared seat from 250 SAR, is a good start.
+Yes. Bottom fishing needs no experience. An 8-hour trip on a private boat, or a shared seat from 299 SAR, is a good start.
 
 ### Do I need a fishing licence?
 Rules for recreational fishing can change, so ask the team when you book, and check the Ministry's current guidance if you bring your own gear.

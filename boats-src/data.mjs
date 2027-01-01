@@ -79,7 +79,7 @@ const tow = { id: 'tow', icon: 'donut', name: T('لعبة السحب المائ�
 const extraHours = (p, only) => ({ id: 'hours', icon: 'clock', name: T('ساعات إضافية', 'Extra hours'), desc: T('بحد أدنى ساعتين', 'Minimum 2 hours'), p, unit: 'hour', minQty: 2, maxQty: 6, only });
 const vipPkgs = (only) => [
   { id: 'vip', group: 'pkg', icon: 'star', name: T('باقة المميز VIP', 'VIP package'), desc: T('ألعاب سحب في بياضة وطعم صيد طبيعي', 'Towable rides at Bayada and natural fishing bait'), p: 300, only },
-  { id: 'vvip', group: 'pkg', icon: 'crown', name: T('باقة مميز بلس VVIP', 'VVIP package'), desc: T('VIP + مشروبات باردة ومأكولات خفيفة وعدة صيد وتصوير GoPro', 'VIP + cold drinks, snacks, fishing kit and GoPro filming'), p: 350, only },
+  { id: 'vvip', group: 'pkg', icon: 'crown', name: T('باقة مميز بلس VVIP', 'VVIP package'), desc: T('VIP + مشروبات باردة ومأكولات خفيفة وعدة صيد', 'VIP + cold drinks, snacks and a fishing kit'), p: 350, only },
 ];
 
 const creek = (p, half, extra = {}) => ({ id: 'creek', group: 'creek', icon: 'anchor', name: N.creek, hourly: true, p, half, minH: half ? 0.5 : 1, maxH: 6, noGuests: true, ...extra });
@@ -406,17 +406,6 @@ export const BOATS = {
     ],
   },
 
-  lazurdi: {
-    cap: 6,
-    amenities: ['jet', 'shade', 'sound', 'seating', 'ladder', 'lifejacket'],
-    trips: [
-      { id: 'bayada', group: 'island', icon: 'island', name: N.bayada, dur: D6, p: 1780, wPlus: 200 },
-      { id: 'khor-saud', group: 'island', icon: 'island', name: N.khor, dur: D6, p: 1780, wPlus: 200 },
-      creek(580, null),
-    ],
-    addons: [],
-  },
-
   'yamaha-jet': {
     cap: 6,
     amenities: ['shade', 'seating', 'ladder', 'lifejacket'],
@@ -449,9 +438,9 @@ export const BOATS = {
     ].map((t) => ({
       ...t,
       pkgs: [
-        { id: 'eco', name: T('الباقة الاقتصادية', 'Economy'), desc: T('أدوات الصيد الأساسية والثلج والوقود', 'Basic fishing gear, ice and fuel'), perPerson: true, p: 250 },
-        { id: 'vip', name: T('الباقة المميزة VIP', 'VIP'), desc: T('ألعاب بياضة + الطعم الطبيعي للصيد', 'Bayada games + natural bait'), perPerson: true, p: 280 },
-        { id: 'vvip', name: T('الباقة الفاخرة VVIP', 'VVIP'), desc: T('VIP + مشروبات ومأكولات خفيفة وعدة صيد احترافية وتصوير GoPro', 'VIP + drinks, snacks, pro fishing kit and GoPro filming'), perPerson: true, p: 320 },
+        { id: 'eco', name: T('الباقة الاقتصادية', 'Economy'), desc: T('أدوات الصيد الأساسية والثلج والوقود', 'Basic fishing gear, ice and fuel'), perPerson: true, p: 299 },
+        { id: 'vip', name: T('الباقة المميزة VIP', 'VIP'), desc: T('ألعاب بياضة + الطعم الطبيعي للصيد', 'Bayada games + natural bait'), perPerson: true, p: 399 },
+        { id: 'vvip', name: T('الباقة الفاخرة VVIP', 'VVIP'), desc: T('VIP + مشروبات ومأكولات خفيفة وعدة صيد احترافية', 'VIP + drinks, snacks and a pro fishing kit'), perPerson: true, p: 499 },
       ],
     })),
     addons: [],

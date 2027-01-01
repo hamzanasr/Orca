@@ -12,7 +12,7 @@ const EXTRACTED = JSON.parse(fs.readFileSync(path.join(ROOT, 'boats-src/extracte
 const NAMES = {
   barbaros: 'قارب بارباروسا VIP', mori: 'يخت موري VIP', 'al-jawhari': 'يخت الجوهري', 'qimat-al-fawz': 'قارب قمة الفوز 2025',
   'baby-ambassador': 'بيبي يخت امباسادور 36 قدم', 'baby-orax-40': 'بيبي يخت اوريكس 40 قدم', 'orca-7': 'طراد أوركا 7 الرياضي',
-  lazurdi: 'جت بوت لازوردي', 'yamaha-jet': 'جت بوت ياماها', 'seven-1': 'قارب سيفين 1', 'shawq-al-layl': 'قارب شوق الليل',
+  'yamaha-jet': 'جت بوت ياماها', 'seven-1': 'قارب سيفين 1', 'shawq-al-layl': 'قارب شوق الليل',
   tam: 'يخت تام الفاخر', nardo: 'يخت ناردو الفاخر', aqua: 'يخت أكوا الفاخر', atlas: 'يخت أطلس وبس', 'jood-007': 'بيبي يخت جود 007', 'speed-al-jawhari': 'سبيد بوت الجوهري',
 };
 const MARINA = [['الأمانة', 'مرسى الأمانة لليخوت'], ['البحر الأحمر', 'مرسى البحر الأحمر'], ['الأحلام', 'مرسى الأحلام'], ['اللؤلؤة', 'مرسى اللؤلؤة'], ['جنوب', 'مراسي جنوب جدة']];
@@ -35,8 +35,8 @@ function price(t) {
 export function boatMeta(slug) {
   const b = BOATS[slug], x = EXTRACTED[slug].ar;
   if (slug === 'individual-trips') return {
-    title: 'رحلات بياضة وصيد فردية في جدة: المقعد من 250 ريال | أوركا',
-    desc: 'احجز مقعدك في رحلة بياضة أو صيد مشتركة من جدة: اقتصادية 250 ريال، VIP بـ 280، وVVIP بـ 320 للشخص. الانطلاق من مرسى البحر الأحمر والحجز عبر واتساب.',
+    title: 'رحلات بياضة وصيد فردية في جدة: المقعد من 299 ريال | أوركا',
+    desc: 'احجز مقعدك في رحلة بياضة أو صيد مشتركة من جدة: اقتصادية 299 ريال، VIP بـ 399، وVVIP بـ 499 للشخص. الانطلاق من مرسى البحر الأحمر والحجز عبر واتساب.',
   };
   const name = NAMES[slug] || x.title;
   const get = (re) => b.trips.find((t) => re.test(t.id));

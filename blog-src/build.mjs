@@ -273,7 +273,7 @@ function renderCalc(b, M) {
     return `<div class="widget" data-calc="boats">${head('أداة: أي قارب يناسب مجموعتك؟', 'حدد نوع الرحلة وعدد الأشخاص، وستظهر لك القوارب المناسبة من أسطول أوركا مرتبة من الأوفر.')}${pillsHtml('trip', 'نوع الرحلة', trips.map((x, i) => ({ ...x, on: i === on })))}${rng('people', 1, 70, b.people || 8, 'عدد الأشخاص')}${result}</div>`;
   }
   if (b.kind === 'seats') {
-    return `<div class="widget" data-calc="seats" data-cfg="${esc(JSON.stringify({ boatPrice: b.boatPrice || 1280, boatCap: b.boatCap || 9, boatIncl: b.boatIncl || 6, boatExtra: b.boatExtra ?? 100 }))}">${head('المقعد الفردي أم القارب الخاص؟', 'قارن تكلفة المقاعد الفردية لمجموعتك مع حجز قارب كامل لبياضة.')}${pillsHtml('tier', 'فئة المقعد', [{ v: 250, label: 'اقتصادي 250' }, { v: 280, label: 'VIP 280' }, { v: 320, label: 'VVIP 320' }])}${rng('people', 1, 12, b.people || 4, 'عدد الأشخاص')}${result}</div>`;
+    return `<div class="widget" data-calc="seats" data-cfg="${esc(JSON.stringify({ boatPrice: b.boatPrice || 1280, boatCap: b.boatCap || 9, boatIncl: b.boatIncl || 6, boatExtra: b.boatExtra ?? 100 }))}">${head('المقعد الفردي أم القارب الخاص؟', 'قارن تكلفة المقاعد الفردية لمجموعتك مع حجز قارب كامل لبياضة.')}${pillsHtml('tier', 'فئة المقعد', [{ v: 299, label: 'اقتصادي 299' }, { v: 399, label: 'VIP 399' }, { v: 499, label: 'VVIP 499' }])}${rng('people', 1, 12, b.people || 4, 'عدد الأشخاص')}${result}</div>`;
   }
   return '';
 }
@@ -429,7 +429,7 @@ ${sections}
     </aside>
   </div>
   <section class="related" aria-labelledby="h-rel"><div class="container"><h2 id="h-rel">اقرأ أيضاً</h2><div class="cards">${related.map((s) => card(all[s])).join('')}</div></div></section>
-  <section class="band" aria-labelledby="h-band"><div class="container"><div><h2 id="h-band">خطّط رحلتك القادمة مع أوركا</h2><p>36 قارباً ويختاً في جدة لرحلات بياضة وأبو طير وخور أبحر والصيد والمناسبات. فريق الحجز يرد عليك عبر واتساب على مدار الساعة.</p></div><div class="w-row"><a class="btn btn-wa" href="${esc(waLink(wa))}" target="_blank" rel="noopener">${ICON.wa}<span>احجز رحلتك الآن</span></a><a class="btn btn-ghost" href="/#packages">تصفح الأسطول</a></div></div></section>
+  <section class="band" aria-labelledby="h-band"><div class="container"><div><h2 id="h-band">خطّط رحلتك القادمة مع أوركا</h2><p>35 قارباً ويختاً في جدة لرحلات بياضة وأبو طير وخور أبحر والصيد والمناسبات. فريق الحجز يرد عليك عبر واتساب على مدار الساعة.</p></div><div class="w-row"><a class="btn btn-wa" href="${esc(waLink(wa))}" target="_blank" rel="noopener">${ICON.wa}<span>احجز رحلتك الآن</span></a><a class="btn btn-ghost" href="/#packages">تصفح الأسطول</a></div></div></section>
 </main>
 <div class="mbar"><a class="btn btn-wa" href="${esc(waLink(wa))}" target="_blank" rel="noopener">${ICON.wa}<span>احجز عبر واتساب</span></a><a class="btn btn-ghost" href="/#calculator">احسب السعر</a></div>
 <button class="to-top" type="button" aria-label="العودة لأعلى الصفحة">${ICON.up}</button>
