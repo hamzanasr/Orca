@@ -406,17 +406,6 @@ export const BOATS = {
     ],
   },
 
-  lazurdi: {
-    cap: 6,
-    amenities: ['jet', 'shade', 'sound', 'seating', 'ladder', 'lifejacket'],
-    trips: [
-      { id: 'bayada', group: 'island', icon: 'island', name: N.bayada, dur: D6, p: 1780, wPlus: 200 },
-      { id: 'khor-saud', group: 'island', icon: 'island', name: N.khor, dur: D6, p: 1780, wPlus: 200 },
-      creek(580, null),
-    ],
-    addons: [],
-  },
-
   'yamaha-jet': {
     cap: 6,
     amenities: ['shade', 'seating', 'ladder', 'lifejacket'],
@@ -449,9 +438,9 @@ export const BOATS = {
     ].map((t) => ({
       ...t,
       pkgs: [
-        { id: 'eco', name: T('الباقة الاقتصادية', 'Economy'), desc: T('أدوات الصيد الأساسية والثلج والوقود', 'Basic fishing gear, ice and fuel'), perPerson: true, p: 250 },
-        { id: 'vip', name: T('الباقة المميزة VIP', 'VIP'), desc: T('ألعاب بياضة + الطعم الطبيعي للصيد', 'Bayada games + natural bait'), perPerson: true, p: 280 },
-        { id: 'vvip', name: T('الباقة الفاخرة VVIP', 'VVIP'), desc: T('VIP + مشروبات ومأكولات خفيفة وعدة صيد احترافية وتصوير GoPro', 'VIP + drinks, snacks, pro fishing kit and GoPro filming'), perPerson: true, p: 320 },
+        { id: 'eco', name: T('الباقة الاقتصادية', 'Economy'), desc: T('أدوات الصيد الأساسية والثلج والوقود', 'Basic fishing gear, ice and fuel'), perPerson: true, p: 299 },
+        { id: 'vip', name: T('الباقة المميزة VIP', 'VIP'), desc: T('ألعاب بياضة + الطعم الطبيعي للصيد', 'Bayada games + natural bait'), perPerson: true, p: 399 },
+        { id: 'vvip', name: T('الباقة الفاخرة VVIP', 'VVIP'), desc: T('VIP + مشروبات ومأكولات خفيفة وعدة صيد احترافية', 'VIP + drinks, snacks and a pro fishing kit'), perPerson: true, p: 499 },
       ],
     })),
     addons: [],

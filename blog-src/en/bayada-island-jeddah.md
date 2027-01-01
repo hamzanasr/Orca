@@ -1,12 +1,12 @@
 title: Bayada Island, Jeddah: How to Get There, Prices and What to Expect
 seo: Bayada Island Jeddah: Trip Prices, Boats and Tips (2026)
-description: Bayada Island is a white sandbar off north Jeddah, about 40 minutes by boat. Private trips from 1,280 SAR, shared seats from 250 SAR, and what to bring.
+description: Bayada Island is a white sandbar off north Jeddah, about 40 minutes by boat. Private trips from 1,280 SAR, shared seats from 299 SAR, and what to bring.
 kw: bayada island jeddah, bayadah island, bayada island trip, bayada island price, jeddah island boat trip
 boats: seven-1, jood-007, norseen-large, al-jawhari
 image: images/al-jawhari/@
 wa: Hello, I read your Bayada Island guide and would like to book a trip
 
-> answer: Bayada (also spelled Bayadah) is a **white sandbar with shallow turquoise water** off north Jeddah. You can only reach it by boat, in roughly 40 minutes depending on the boat and the sea. A standard trip lasts 6 hours and costs from **1,280 SAR for a private boat** (6 guests included) or **250 SAR for one shared seat**.
+> answer: Bayada (also spelled Bayadah) is a **white sandbar with shallow turquoise water** off north Jeddah. You can only reach it by boat, in roughly 40 minutes depending on the boat and the sea. A standard trip lasts 6 hours and costs from **1,280 SAR for a private boat** (6 guests included) or **299 SAR for one shared seat**.
 
 ## What is Bayada Island?
 
@@ -18,8 +18,8 @@ There is nothing built there: **no restaurant, no umbrellas and no toilets on th
 
 | Option | Guests | Weekday price, 6 hours |
 |---|---|---|
-| Shared seat, economy | per person | 250 |
-| Shared seat, VIP / VVIP | per person | 280 / 320 |
+| Shared seat, economy | per person | 299 |
+| Shared seat, VIP / VVIP | per person | 399 / 499 |
 | [Seven 1](/en/boats/seven-1), Bahr or Al-Noor Al-Azraq | up to 9 | 1,280 (6 included, +100 each) |
 | [Al-Ameed](/en/boats/al-ameed) | up to 11 | 1,480 (6 included, +100 each) |
 | [Norseen Large](/en/boats/norseen-large) | up to 14 | 1,780 (7 included, +100 each) |
@@ -66,7 +66,7 @@ Bayada is the classic first trip. **Khor Saud** costs the same on most boats, so
 About 40 minutes, depending on the boat, the marina and the sea.
 
 ### Can you visit Bayada without renting a whole boat?
-Yes. Shared seats start at 250 SAR per person from Red Sea Marina.
+Yes. Shared seats start at 299 SAR per person from Red Sea Marina.
 
 ### Are there toilets on Bayada Island?
 Not on the sandbar. Barbaros, Al-Jawhari, Atlas Wa Bas and Qimat Al-Fawz list a restroom on board, so choose one of them if it matters to your group.

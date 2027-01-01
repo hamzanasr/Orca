@@ -36,7 +36,7 @@ for (const s of Object.keys(FLEET)) {
 }
 const tripPrice = (t) => (t.tiers ? t.tiers[0][1] : t.p);
 function boatPrice(s) {
-  if (s === 'individual-trips') return 'From 250 SAR per seat';
+  if (s === 'individual-trips') return 'From 299 SAR per seat';
   const trips = BOATS[s].trips || [], out = [];
   const creek = trips.find((t) => t.id === 'creek'), bay = trips.find((t) => t.id === 'bayada'), fish = trips.find((t) => /fish/.test(t.id));
   if (creek) out.push(`Creek ${n(creek.first || creek.p)} SAR/hour`);

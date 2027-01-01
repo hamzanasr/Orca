@@ -1,5 +1,7 @@
 # Permanent redirects from the old .html URLs (already indexed by Bing/Google) to the clean canonical URLs.
 # Replaces Cloudflare's default temporary 307 so search engines move ranking signals to the clean URLs.
+/boats/lazurdi /boats/yamaha-jet 301
+/en/boats/lazurdi /en/boats/yamaha-jet 301
 /boats/Beneteau.html /boats/Beneteau 301
 /boats/al-ameed.html /boats/al-ameed 301
 /boats/al-jawhari.html /boats/al-jawhari 301
@@ -289,12 +291,6 @@
 /images/%D8%A7%D9%84%D9%8A%D8%AE%D8%AA%20%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1/8.webp /images/large-yacht/large-yacht-rental-jeddah-8.webp 301
 /images/%D8%A7%D9%84%D9%8A%D8%AE%D8%AA%20%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1/333333333333.jpeg /images/large-yacht/large-yacht-rental-jeddah-9.jpg 301
 /images/%D8%A7%D9%84%D9%8A%D8%AE%D8%AA%20%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1/333333333333.webp /images/large-yacht/large-yacht-rental-jeddah-9.webp 301
-/images/%D9%84%D8%A7%D8%B2%D9%88%D8%B1%D8%AF%D9%8A/1.webp /images/lazurdi/lazurdi-jet-boat-rental-jeddah-1.webp 301
-/images/%D9%84%D8%A7%D8%B2%D9%88%D8%B1%D8%AF%D9%8A/2.webp /images/lazurdi/lazurdi-jet-boat-rental-jeddah-2.webp 301
-/images/%D9%84%D8%A7%D8%B2%D9%88%D8%B1%D8%AF%D9%8A/3.webp /images/lazurdi/lazurdi-jet-boat-rental-jeddah-3.webp 301
-/images/%D9%84%D8%A7%D8%B2%D9%88%D8%B1%D8%AF%D9%8A/4.webp /images/lazurdi/lazurdi-jet-boat-rental-jeddah-4.webp 301
-/images/%D9%84%D8%A7%D8%B2%D9%88%D8%B1%D8%AF%D9%8A/5.webp /images/lazurdi/lazurdi-jet-boat-rental-jeddah-5.webp 301
-/images/%D9%84%D8%A7%D8%B2%D9%88%D8%B1%D8%AF%D9%8A/6.webp /images/lazurdi/lazurdi-jet-boat-rental-jeddah-6.webp 301
 /images/%D9%85%D9%88%D8%B1%D9%8A/1.webp /images/mori/mori-yacht-rental-jeddah-1.webp 301
 /images/%D9%85%D9%88%D8%B1%D9%8A/10.webp /images/mori/mori-yacht-rental-jeddah-10.webp 301
 /images/%D9%85%D9%88%D8%B1%D9%8A/11.webp /images/mori/mori-yacht-rental-jeddah-11.webp 301

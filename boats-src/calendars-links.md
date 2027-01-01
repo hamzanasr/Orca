@@ -25,7 +25,6 @@
 | قارب جاكور | `jaguar` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=c06eaa2561e6ba1ca02374b8ac5dc9eb59f084d827b0809a63a3c9d2c75dcf1d%40group.calendar.google.com) |
 | بيبي يخت جود 007 | `jood-007` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=21dbf7740933035ef20dd53efb4cd4aaa47ca2c02fb1bf3866d491dceb6d0429%40group.calendar.google.com) |
 | اليخت الكبير الفاخر | `large-yacht` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=bcf6b115ed4a2bee80cdd31ec0fb2f893e951fa3f9974aca878048ad6bb6f068%40group.calendar.google.com) |
-| جت بوت لازوردي | `lazurdi` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=3bc08fd3e65d3f02021aaa9b8fc38f6b368902298893ef16826160d4fb6371a6%40group.calendar.google.com) |
 | يخت موري VIP | `mori` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=4d84cea6a3949a75b8bacac02d1a73a9d103622c662242480fb13bcaea7d19e8%40group.calendar.google.com) |
 | ميني يخت ماي ليدي | `my-lady` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=b4d3a86aa7cd01961544f186830c2f1e35580250176bd5034108f4ccbb96b2d0%40group.calendar.google.com) |
 | يخت ناردو | `nardo` | [إضافة لتقويم Google](https://calendar.google.com/calendar/u/0/r?cid=30560cbd3a2a5f14cb9f8686d2a10d73818b1d3b08029daf218b143097ba9000%40group.calendar.google.com) |
